@@ -53,7 +53,8 @@ service OsmiService {
 
   rpc GetOrderConfirmation(GetOrderConfirmationRequest) returns (OrderConfirmationResponse) {
   option (google.api.http) = {
-    get: "/v1/orders/{order_id}/confirmation"
+    post: "/v1/orders/{order_id}/confirmation"
+    body: "*"
   };
 }
 
@@ -453,6 +454,9 @@ message TicketResponse {
   string user_name = 13;
   google.protobuf.Timestamp created_at = 14;
   google.protobuf.Timestamp used_at = 15;
+  // Returned only by an authenticated, ownership-checked individual ticket read.
+  // Never include this credential in public or paginated responses.
+  string qr_credential = 16;
   reserved 100 to 199;
 }
 
@@ -1010,11 +1014,14 @@ message OrderResponse {
   string currency = 5;
   repeated TicketResponse tickets = 6;
   google.protobuf.Timestamp created_at = 7;
+  // Returned once on creation; its hash is stored with the order.
+  string checkout_proof = 8;
 }
 
 message GetOrderConfirmationRequest {
   string order_id = 1;
   string payment_intent_id = 2;
+  string checkout_proof = 3;
 }
 
 message OrderConfirmationItem {
@@ -1041,6 +1048,7 @@ message OrderConfirmationResponse {
 message CreatePaymentIntentRequest {
   string order_id = 1;
   string currency = 2;
+  string checkout_proof = 3;
 }
 
 message PaymentIntentResponse {

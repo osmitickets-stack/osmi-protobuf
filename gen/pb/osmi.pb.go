@@ -1294,6 +1294,9 @@ type TicketResponse struct {
 	UserName      string                 `protobuf:"bytes,13,opt,name=user_name,json=userName,proto3" json:"user_name,omitempty"`
 	CreatedAt     *timestamppb.Timestamp `protobuf:"bytes,14,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
 	UsedAt        *timestamppb.Timestamp `protobuf:"bytes,15,opt,name=used_at,json=usedAt,proto3" json:"used_at,omitempty"`
+	// Returned only by an authenticated, ownership-checked individual ticket read.
+	// Never include this credential in public or paginated responses.
+	QrCredential  string `protobuf:"bytes,16,opt,name=qr_credential,json=qrCredential,proto3" json:"qr_credential,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1431,6 +1434,13 @@ func (x *TicketResponse) GetUsedAt() *timestamppb.Timestamp {
 		return x.UsedAt
 	}
 	return nil
+}
+
+func (x *TicketResponse) GetQrCredential() string {
+	if x != nil {
+		return x.QrCredential
+	}
+	return ""
 }
 
 type TicketListResponse struct {
@@ -5700,14 +5710,16 @@ func (x *OrderItem) GetQuantity() int32 {
 }
 
 type OrderResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	PublicId      string                 `protobuf:"bytes,1,opt,name=public_id,json=publicId,proto3" json:"public_id,omitempty"`
-	CustomerId    string                 `protobuf:"bytes,2,opt,name=customer_id,json=customerId,proto3" json:"customer_id,omitempty"`
-	Status        string                 `protobuf:"bytes,3,opt,name=status,proto3" json:"status,omitempty"`
-	TotalAmount   float64                `protobuf:"fixed64,4,opt,name=total_amount,json=totalAmount,proto3" json:"total_amount,omitempty"`
-	Currency      string                 `protobuf:"bytes,5,opt,name=currency,proto3" json:"currency,omitempty"`
-	Tickets       []*TicketResponse      `protobuf:"bytes,6,rep,name=tickets,proto3" json:"tickets,omitempty"`
-	CreatedAt     *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	state       protoimpl.MessageState `protogen:"open.v1"`
+	PublicId    string                 `protobuf:"bytes,1,opt,name=public_id,json=publicId,proto3" json:"public_id,omitempty"`
+	CustomerId  string                 `protobuf:"bytes,2,opt,name=customer_id,json=customerId,proto3" json:"customer_id,omitempty"`
+	Status      string                 `protobuf:"bytes,3,opt,name=status,proto3" json:"status,omitempty"`
+	TotalAmount float64                `protobuf:"fixed64,4,opt,name=total_amount,json=totalAmount,proto3" json:"total_amount,omitempty"`
+	Currency    string                 `protobuf:"bytes,5,opt,name=currency,proto3" json:"currency,omitempty"`
+	Tickets     []*TicketResponse      `protobuf:"bytes,6,rep,name=tickets,proto3" json:"tickets,omitempty"`
+	CreatedAt   *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	// Returned once on creation; its hash is stored with the order.
+	CheckoutProof string `protobuf:"bytes,8,opt,name=checkout_proof,json=checkoutProof,proto3" json:"checkout_proof,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -5791,10 +5803,18 @@ func (x *OrderResponse) GetCreatedAt() *timestamppb.Timestamp {
 	return nil
 }
 
+func (x *OrderResponse) GetCheckoutProof() string {
+	if x != nil {
+		return x.CheckoutProof
+	}
+	return ""
+}
+
 type GetOrderConfirmationRequest struct {
 	state           protoimpl.MessageState `protogen:"open.v1"`
 	OrderId         string                 `protobuf:"bytes,1,opt,name=order_id,json=orderId,proto3" json:"order_id,omitempty"`
 	PaymentIntentId string                 `protobuf:"bytes,2,opt,name=payment_intent_id,json=paymentIntentId,proto3" json:"payment_intent_id,omitempty"`
+	CheckoutProof   string                 `protobuf:"bytes,3,opt,name=checkout_proof,json=checkoutProof,proto3" json:"checkout_proof,omitempty"`
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
 }
@@ -5839,6 +5859,13 @@ func (x *GetOrderConfirmationRequest) GetOrderId() string {
 func (x *GetOrderConfirmationRequest) GetPaymentIntentId() string {
 	if x != nil {
 		return x.PaymentIntentId
+	}
+	return ""
+}
+
+func (x *GetOrderConfirmationRequest) GetCheckoutProof() string {
+	if x != nil {
+		return x.CheckoutProof
 	}
 	return ""
 }
@@ -6032,6 +6059,7 @@ type CreatePaymentIntentRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	OrderId       string                 `protobuf:"bytes,1,opt,name=order_id,json=orderId,proto3" json:"order_id,omitempty"`
 	Currency      string                 `protobuf:"bytes,2,opt,name=currency,proto3" json:"currency,omitempty"`
+	CheckoutProof string                 `protobuf:"bytes,3,opt,name=checkout_proof,json=checkoutProof,proto3" json:"checkout_proof,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -6076,6 +6104,13 @@ func (x *CreatePaymentIntentRequest) GetOrderId() string {
 func (x *CreatePaymentIntentRequest) GetCurrency() string {
 	if x != nil {
 		return x.Currency
+	}
+	return ""
+}
+
+func (x *CreatePaymentIntentRequest) GetCheckoutProof() string {
+	if x != nil {
+		return x.CheckoutProof
 	}
 	return ""
 }
@@ -6485,7 +6520,7 @@ const file_osmi_proto_rawDesc = "" +
 	"\x10GetTicketRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\"2\n" +
 	"\x15GetTicketStatsRequest\x12\x19\n" +
-	"\bevent_id\x18\x01 \x01(\tR\aeventId\"\x8f\x04\n" +
+	"\bevent_id\x18\x01 \x01(\tR\aeventId\"\xb4\x04\n" +
 	"\x0eTicketResponse\x12\x1b\n" +
 	"\tticket_id\x18\x01 \x01(\tR\bticketId\x12\x16\n" +
 	"\x06status\x18\x02 \x01(\tR\x06status\x12\x12\n" +
@@ -6506,7 +6541,8 @@ const file_osmi_proto_rawDesc = "" +
 	"\tuser_name\x18\r \x01(\tR\buserName\x129\n" +
 	"\n" +
 	"created_at\x18\x0e \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x123\n" +
-	"\aused_at\x18\x0f \x01(\v2\x1a.google.protobuf.TimestampR\x06usedAtJ\x05\bd\x10\xc8\x01\"\xbe\x01\n" +
+	"\aused_at\x18\x0f \x01(\v2\x1a.google.protobuf.TimestampR\x06usedAt\x12#\n" +
+	"\rqr_credential\x18\x10 \x01(\tR\fqrCredentialJ\x05\bd\x10\xc8\x01\"\xbe\x01\n" +
 	"\x12TicketListResponse\x12.\n" +
 	"\atickets\x18\x01 \x03(\v2\x14.osmi.TicketResponseR\atickets\x12\x1f\n" +
 	"\vtotal_count\x18\x02 \x01(\x05R\n" +
@@ -6968,7 +7004,7 @@ const file_osmi_proto_rawDesc = "" +
 	"\rcustomer_name\x18\x04 \x01(\tR\fcustomerName\"M\n" +
 	"\tOrderItem\x12$\n" +
 	"\x0eticket_type_id\x18\x01 \x01(\tR\fticketTypeId\x12\x1a\n" +
-	"\bquantity\x18\x02 \x01(\x05R\bquantity\"\x8f\x02\n" +
+	"\bquantity\x18\x02 \x01(\x05R\bquantity\"\xb6\x02\n" +
 	"\rOrderResponse\x12\x1b\n" +
 	"\tpublic_id\x18\x01 \x01(\tR\bpublicId\x12\x1f\n" +
 	"\vcustomer_id\x18\x02 \x01(\tR\n" +
@@ -6978,10 +7014,12 @@ const file_osmi_proto_rawDesc = "" +
 	"\bcurrency\x18\x05 \x01(\tR\bcurrency\x12.\n" +
 	"\atickets\x18\x06 \x03(\v2\x14.osmi.TicketResponseR\atickets\x129\n" +
 	"\n" +
-	"created_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\"d\n" +
+	"created_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x12%\n" +
+	"\x0echeckout_proof\x18\b \x01(\tR\rcheckoutProof\"\x8b\x01\n" +
 	"\x1bGetOrderConfirmationRequest\x12\x19\n" +
 	"\border_id\x18\x01 \x01(\tR\aorderId\x12*\n" +
-	"\x11payment_intent_id\x18\x02 \x01(\tR\x0fpaymentIntentId\"\xe2\x01\n" +
+	"\x11payment_intent_id\x18\x02 \x01(\tR\x0fpaymentIntentId\x12%\n" +
+	"\x0echeckout_proof\x18\x03 \x01(\tR\rcheckoutProof\"\xe2\x01\n" +
 	"\x15OrderConfirmationItem\x12$\n" +
 	"\x0eticket_type_id\x18\x01 \x01(\tR\fticketTypeId\x12(\n" +
 	"\x10ticket_type_name\x18\x02 \x01(\tR\x0eticketTypeName\x12\x1a\n" +
@@ -7000,10 +7038,11 @@ const file_osmi_proto_rawDesc = "" +
 	"\rcustomer_name\x18\x05 \x01(\tR\fcustomerName\x12!\n" +
 	"\ftotal_amount\x18\x06 \x01(\x01R\vtotalAmount\x12\x1a\n" +
 	"\bcurrency\x18\a \x01(\tR\bcurrency\x121\n" +
-	"\x05items\x18\b \x03(\v2\x1b.osmi.OrderConfirmationItemR\x05items\"S\n" +
+	"\x05items\x18\b \x03(\v2\x1b.osmi.OrderConfirmationItemR\x05items\"z\n" +
 	"\x1aCreatePaymentIntentRequest\x12\x19\n" +
 	"\border_id\x18\x01 \x01(\tR\aorderId\x12\x1a\n" +
-	"\bcurrency\x18\x02 \x01(\tR\bcurrency\"\x9c\x01\n" +
+	"\bcurrency\x18\x02 \x01(\tR\bcurrency\x12%\n" +
+	"\x0echeckout_proof\x18\x03 \x01(\tR\rcheckoutProof\"\x9c\x01\n" +
 	"\x15PaymentIntentResponse\x12#\n" +
 	"\rclient_secret\x18\x01 \x01(\tR\fclientSecret\x12*\n" +
 	"\x11payment_intent_id\x18\x02 \x01(\tR\x0fpaymentIntentId\x12\x16\n" +
@@ -7061,7 +7100,7 @@ const file_osmi_proto_rawDesc = "" +
 	"\x14CUSTOMER_SEGMENT_NEW\x10\x01\x12\x1f\n" +
 	"\x1bCUSTOMER_SEGMENT_OCCASIONAL\x10\x02\x12\x1c\n" +
 	"\x18CUSTOMER_SEGMENT_REGULAR\x10\x03\x12\x18\n" +
-	"\x14CUSTOMER_SEGMENT_VIP\x10\x042\xc9!\n" +
+	"\x14CUSTOMER_SEGMENT_VIP\x10\x042\xcc!\n" +
 	"\vOsmiService\x12t\n" +
 	"\x13CreatePaymentIntent\x12 .osmi.CreatePaymentIntentRequest\x1a\x1b.osmi.PaymentIntentResponse\"\x1e\x82\xd3\xe4\x93\x02\x18:\x01*\"\x13/v1/payments/intent\x12e\n" +
 	"\rCreatePayment\x12\x1a.osmi.CreatePaymentRequest\x1a\x1f.osmi.PaymentProcessingResponse\"\x17\x82\xd3\xe4\x93\x02\x11:\x01*\"\f/v1/payments\x12R\n" +
@@ -7069,8 +7108,8 @@ const file_osmi_proto_rawDesc = "" +
 	"\vHealthCheck\x12\v.osmi.Empty\x1a\x14.osmi.HealthResponse\"\x12\x82\xd3\xe4\x93\x02\f\x12\n" +
 	"/v1/health\x12S\n" +
 	"\vCreateOrder\x12\x18.osmi.CreateOrderRequest\x1a\x13.osmi.OrderResponse\"\x15\x82\xd3\xe4\x93\x02\x0f:\x01*\"\n" +
-	"/v1/orders\x12\x86\x01\n" +
-	"\x14GetOrderConfirmation\x12!.osmi.GetOrderConfirmationRequest\x1a\x1f.osmi.OrderConfirmationResponse\"*\x82\xd3\xe4\x93\x02$\x12\"/v1/orders/{order_id}/confirmation\x12K\n" +
+	"/v1/orders\x12\x89\x01\n" +
+	"\x14GetOrderConfirmation\x12!.osmi.GetOrderConfirmationRequest\x1a\x1f.osmi.OrderConfirmationResponse\"-\x82\xd3\xe4\x93\x02':\x01*\"\"/v1/orders/{order_id}/confirmation\x12K\n" +
 	"\x05Login\x12\x12.osmi.LoginRequest\x1a\x13.osmi.LoginResponse\"\x19\x82\xd3\xe4\x93\x02\x13:\x01*\"\x0e/v1/auth/login\x12F\n" +
 	"\x06Logout\x12\x13.osmi.LogoutRequest\x1a\v.osmi.Empty\"\x1a\x82\xd3\xe4\x93\x02\x14:\x01*\"\x0f/v1/auth/logout\x12b\n" +
 	"\fRefreshToken\x12\x19.osmi.RefreshTokenRequest\x1a\x1a.osmi.RefreshTokenResponse\"\x1b\x82\xd3\xe4\x93\x02\x15:\x01*\"\x10/v1/auth/refresh\x12O\n" +
