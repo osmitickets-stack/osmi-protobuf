@@ -999,6 +999,10 @@ message CreateOrderRequest {
   repeated OrderItem items = 2;
   string customer_email = 3;
   string customer_name = 4;
+  // Stable for retries of one checkout; a deliberate new purchase uses a new ID.
+  string checkout_attempt_id = 5;
+  // Browser-generated 256-bit capability; only its hash is persisted.
+  string checkout_proof = 6;
 }
 
 message OrderItem {

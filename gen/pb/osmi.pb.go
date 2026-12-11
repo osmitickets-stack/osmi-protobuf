@@ -5595,6 +5595,10 @@ type CreateOrderRequest struct {
 	Items         []*OrderItem           `protobuf:"bytes,2,rep,name=items,proto3" json:"items,omitempty"`
 	CustomerEmail string                 `protobuf:"bytes,3,opt,name=customer_email,json=customerEmail,proto3" json:"customer_email,omitempty"`
 	CustomerName  string                 `protobuf:"bytes,4,opt,name=customer_name,json=customerName,proto3" json:"customer_name,omitempty"`
+	// Stable for retries of one checkout; a deliberate new purchase uses a new ID.
+	CheckoutAttemptId string `protobuf:"bytes,5,opt,name=checkout_attempt_id,json=checkoutAttemptId,proto3" json:"checkout_attempt_id,omitempty"`
+	// Browser-generated 256-bit capability; only its hash is persisted.
+	CheckoutProof string `protobuf:"bytes,6,opt,name=checkout_proof,json=checkoutProof,proto3" json:"checkout_proof,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -5653,6 +5657,20 @@ func (x *CreateOrderRequest) GetCustomerEmail() string {
 func (x *CreateOrderRequest) GetCustomerName() string {
 	if x != nil {
 		return x.CustomerName
+	}
+	return ""
+}
+
+func (x *CreateOrderRequest) GetCheckoutAttemptId() string {
+	if x != nil {
+		return x.CheckoutAttemptId
+	}
+	return ""
+}
+
+func (x *CreateOrderRequest) GetCheckoutProof() string {
+	if x != nil {
+		return x.CheckoutProof
 	}
 	return ""
 }
@@ -6995,13 +7013,15 @@ const file_osmi_proto_rawDesc = "" +
 	"\x04page\x18\x03 \x01(\x05R\x04page\x12\x1b\n" +
 	"\tpage_size\x18\x04 \x01(\x05R\bpageSize\x12\x1f\n" +
 	"\vtotal_pages\x18\x05 \x01(\x05R\n" +
-	"totalPagesJ\x05\bd\x10\xc8\x01\"\xa8\x01\n" +
+	"totalPagesJ\x05\bd\x10\xc8\x01\"\xff\x01\n" +
 	"\x12CreateOrderRequest\x12\x1f\n" +
 	"\vcustomer_id\x18\x01 \x01(\tR\n" +
 	"customerId\x12%\n" +
 	"\x05items\x18\x02 \x03(\v2\x0f.osmi.OrderItemR\x05items\x12%\n" +
 	"\x0ecustomer_email\x18\x03 \x01(\tR\rcustomerEmail\x12#\n" +
-	"\rcustomer_name\x18\x04 \x01(\tR\fcustomerName\"M\n" +
+	"\rcustomer_name\x18\x04 \x01(\tR\fcustomerName\x12.\n" +
+	"\x13checkout_attempt_id\x18\x05 \x01(\tR\x11checkoutAttemptId\x12%\n" +
+	"\x0echeckout_proof\x18\x06 \x01(\tR\rcheckoutProof\"M\n" +
 	"\tOrderItem\x12$\n" +
 	"\x0eticket_type_id\x18\x01 \x01(\tR\fticketTypeId\x12\x1a\n" +
 	"\bquantity\x18\x02 \x01(\x05R\bquantity\"\xb6\x02\n" +
