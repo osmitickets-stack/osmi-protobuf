@@ -51,6 +51,16 @@ service OsmiService {
     };
   }
 
+  // Discloses no purchase details. A separate limited recovery capability
+  // allows a browser to release its local checkout lock only after Server
+  // verifies that the earlier order and payment are terminal.
+  rpc CheckCheckoutAttemptRelease(CheckCheckoutAttemptReleaseRequest) returns (CheckCheckoutAttemptReleaseResponse) {
+    option (google.api.http) = {
+      post: "/v1/checkout-attempts/release-check"
+      body: "*"
+    };
+  }
+
   rpc GetOrderConfirmation(GetOrderConfirmationRequest) returns (OrderConfirmationResponse) {
   option (google.api.http) = {
     post: "/v1/orders/{order_id}/confirmation"
@@ -1003,6 +1013,17 @@ message CreateOrderRequest {
   string checkout_attempt_id = 5;
   // Browser-generated 256-bit capability; only its hash is persisted.
   string checkout_proof = 6;
+  // Separate from checkout_proof; never grants access to order details.
+  string checkout_recovery_key = 7;
+}
+
+message CheckCheckoutAttemptReleaseRequest {
+  string checkout_attempt_id = 1;
+  string checkout_recovery_key = 2;
+}
+
+message CheckCheckoutAttemptReleaseResponse {
+  bool safe_to_start_new = 1;
 }
 
 message OrderItem {
