@@ -953,6 +953,7 @@ message EventResponse {
   reserved 100 to 199;
   double latitude = 20;
   double longitude = 21;
+  string status = 22;
 }
 
 message EventListResponse {

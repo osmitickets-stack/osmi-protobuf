@@ -4937,6 +4937,7 @@ type EventResponse struct {
 	UpdatedAt        *timestamppb.Timestamp `protobuf:"bytes,19,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
 	Latitude         float64                `protobuf:"fixed64,20,opt,name=latitude,proto3" json:"latitude,omitempty"`
 	Longitude        float64                `protobuf:"fixed64,21,opt,name=longitude,proto3" json:"longitude,omitempty"`
+	Status           string                 `protobuf:"bytes,22,opt,name=status,proto3" json:"status,omitempty"`
 	unknownFields    protoimpl.UnknownFields
 	sizeCache        protoimpl.SizeCache
 }
@@ -5116,6 +5117,13 @@ func (x *EventResponse) GetLongitude() float64 {
 		return x.Longitude
 	}
 	return 0
+}
+
+func (x *EventResponse) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
 }
 
 type EventListResponse struct {
@@ -7134,7 +7142,7 @@ const file_osmi_proto_rawDesc = "" +
 	"\x04page\x18\f \x01(\x05R\x04page\x12\x1b\n" +
 	"\tpage_size\x18\r \x01(\x05R\bpageSizeJ\x05\bd\x10\xc8\x01\"*\n" +
 	"\vEventLookup\x12\x1b\n" +
-	"\tpublic_id\x18\x01 \x01(\tR\bpublicId\"\xda\x05\n" +
+	"\tpublic_id\x18\x01 \x01(\tR\bpublicId\"\xf2\x05\n" +
 	"\rEventResponse\x12\x1b\n" +
 	"\tpublic_id\x18\x01 \x01(\tR\bpublicId\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12 \n" +
@@ -7161,7 +7169,8 @@ const file_osmi_proto_rawDesc = "" +
 	"\n" +
 	"updated_at\x18\x13 \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\x12\x1a\n" +
 	"\blatitude\x18\x14 \x01(\x01R\blatitude\x12\x1c\n" +
-	"\tlongitude\x18\x15 \x01(\x01R\tlongitudeJ\x05\bd\x10\xc8\x01\"\xba\x01\n" +
+	"\tlongitude\x18\x15 \x01(\x01R\tlongitude\x12\x16\n" +
+	"\x06status\x18\x16 \x01(\tR\x06statusJ\x05\bd\x10\xc8\x01\"\xba\x01\n" +
 	"\x11EventListResponse\x12+\n" +
 	"\x06events\x18\x01 \x03(\v2\x13.osmi.EventResponseR\x06events\x12\x1f\n" +
 	"\vtotal_count\x18\x02 \x01(\x05R\n" +
