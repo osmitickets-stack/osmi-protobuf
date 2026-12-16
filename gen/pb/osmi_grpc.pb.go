@@ -34,6 +34,7 @@ const (
 	OsmiService_UpdateUser_FullMethodName                  = "/osmi.OsmiService/UpdateUser"
 	OsmiService_DeleteUser_FullMethodName                  = "/osmi.OsmiService/DeleteUser"
 	OsmiService_ListUsers_FullMethodName                   = "/osmi.OsmiService/ListUsers"
+	OsmiService_ListMyOrganizers_FullMethodName            = "/osmi.OsmiService/ListMyOrganizers"
 	OsmiService_CreateCustomer_FullMethodName              = "/osmi.OsmiService/CreateCustomer"
 	OsmiService_GetCustomer_FullMethodName                 = "/osmi.OsmiService/GetCustomer"
 	OsmiService_UpdateCustomer_FullMethodName              = "/osmi.OsmiService/UpdateCustomer"
@@ -102,6 +103,8 @@ type OsmiServiceClient interface {
 	UpdateUser(ctx context.Context, in *UpdateUserRequest, opts ...grpc.CallOption) (*UserResponse, error)
 	DeleteUser(ctx context.Context, in *DeleteUserRequest, opts ...grpc.CallOption) (*Empty, error)
 	ListUsers(ctx context.Context, in *ListUsersRequest, opts ...grpc.CallOption) (*UserListResponse, error)
+	// Returns only the caller's currently approved organizer profiles.
+	ListMyOrganizers(ctx context.Context, in *Empty, opts ...grpc.CallOption) (*MyOrganizerListResponse, error)
 	// =========================
 	// CUSTOMERS
 	// =========================
@@ -298,6 +301,16 @@ func (c *osmiServiceClient) ListUsers(ctx context.Context, in *ListUsersRequest,
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(UserListResponse)
 	err := c.cc.Invoke(ctx, OsmiService_ListUsers_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *osmiServiceClient) ListMyOrganizers(ctx context.Context, in *Empty, opts ...grpc.CallOption) (*MyOrganizerListResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(MyOrganizerListResponse)
+	err := c.cc.Invoke(ctx, OsmiService_ListMyOrganizers_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -631,6 +644,8 @@ type OsmiServiceServer interface {
 	UpdateUser(context.Context, *UpdateUserRequest) (*UserResponse, error)
 	DeleteUser(context.Context, *DeleteUserRequest) (*Empty, error)
 	ListUsers(context.Context, *ListUsersRequest) (*UserListResponse, error)
+	// Returns only the caller's currently approved organizer profiles.
+	ListMyOrganizers(context.Context, *Empty) (*MyOrganizerListResponse, error)
 	// =========================
 	// CUSTOMERS
 	// =========================
@@ -727,6 +742,9 @@ func (UnimplementedOsmiServiceServer) DeleteUser(context.Context, *DeleteUserReq
 }
 func (UnimplementedOsmiServiceServer) ListUsers(context.Context, *ListUsersRequest) (*UserListResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListUsers not implemented")
+}
+func (UnimplementedOsmiServiceServer) ListMyOrganizers(context.Context, *Empty) (*MyOrganizerListResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListMyOrganizers not implemented")
 }
 func (UnimplementedOsmiServiceServer) CreateCustomer(context.Context, *CreateCustomerRequest) (*CustomerResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method CreateCustomer not implemented")
@@ -1102,6 +1120,24 @@ func _OsmiService_ListUsers_Handler(srv interface{}, ctx context.Context, dec fu
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(OsmiServiceServer).ListUsers(ctx, req.(*ListUsersRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _OsmiService_ListMyOrganizers_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(Empty)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(OsmiServiceServer).ListMyOrganizers(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: OsmiService_ListMyOrganizers_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(OsmiServiceServer).ListMyOrganizers(ctx, req.(*Empty))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1694,6 +1730,10 @@ var OsmiService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListUsers",
 			Handler:    _OsmiService_ListUsers_Handler,
+		},
+		{
+			MethodName: "ListMyOrganizers",
+			Handler:    _OsmiService_ListMyOrganizers_Handler,
 		},
 		{
 			MethodName: "CreateCustomer",

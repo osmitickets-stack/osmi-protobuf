@@ -127,6 +127,13 @@ service OsmiService {
     };
   }
 
+  // Returns only the caller's currently approved organizer profiles.
+  rpc ListMyOrganizers(Empty) returns (MyOrganizerListResponse) {
+    option (google.api.http) = {
+      get: "/v1/organizers/me"
+    };
+  }
+
   // =========================
   // CUSTOMERS
   // =========================
@@ -1107,4 +1114,12 @@ message PaymentProcessingResponse {
 message WebhookRequest {
   string payload = 1;
   string signature_header = 2;
+}
+
+message MyOrganizerResponse {
+  string public_uuid = 1;
+}
+
+message MyOrganizerListResponse {
+  repeated MyOrganizerResponse organizers = 1;
 }
