@@ -68,6 +68,21 @@ service OsmiService {
   };
 }
 
+  // A5.1.22: only public order/ticket UUIDs enter this contract. Guest access
+  // requires the existing private checkout proof; responses are never cached.
+  rpc SubmitTicketRefund(SubmitTicketRefundRequest) returns (TicketRefundResponse) {
+    option (google.api.http) = { post: "/v1/refund-requests" body: "*" };
+  }
+  rpc GetTicketRefund(GetTicketRefundRequest) returns (TicketRefundResponse) {
+    option (google.api.http) = { post: "/v1/refund-requests/{folio}/status" body: "*" };
+  }
+  rpc ApproveTicketRefund(ApproveTicketRefundRequest) returns (TicketRefundResponse) {
+    option (google.api.http) = { post: "/v1/refund-requests/{folio}/approve" body: "*" };
+  }
+  rpc RejectTicketRefund(RejectTicketRefundRequest) returns (TicketRefundResponse) {
+    option (google.api.http) = { post: "/v1/refund-requests/{folio}/reject" body: "*" };
+  }
+
   // =========================
   // AUTH
   // =========================
@@ -1123,4 +1138,47 @@ message MyOrganizerResponse {
 
 message MyOrganizerListResponse {
   repeated MyOrganizerResponse organizers = 1;
+}
+
+// A5.1.22: ticket-level refund requests use public identifiers and exact minor units.
+message SubmitTicketRefundRequest {
+  string order_id = 1;
+  string checkout_proof = 2;
+  repeated string ticket_ids = 3;
+  string reason_code = 4;
+}
+
+message GetTicketRefundRequest {
+  string folio = 1;
+  string checkout_proof = 2;
+}
+
+message ApproveTicketRefundRequest {
+  string folio = 1;
+  string economic_responsibility = 2;
+}
+
+message RejectTicketRefundRequest {
+  string folio = 1;
+  string explanation = 2;
+}
+
+message TicketRefundItem {
+  string ticket_id = 1;
+  int64 amount_minor = 2;
+}
+
+message TicketRefundResponse {
+  string folio = 1;
+  string order_id = 2;
+  string reason_code = 3;
+  string status = 4;
+  int64 requested_minor = 5;
+  int64 approved_minor = 6;
+  string currency = 7;
+  repeated TicketRefundItem tickets = 8;
+  google.protobuf.Timestamp requested_at = 9;
+  google.protobuf.Timestamp approved_at = 10;
+  google.protobuf.Timestamp completed_at = 11;
+  string rejection_reason = 12;
 }
