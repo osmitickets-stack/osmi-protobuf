@@ -76,11 +76,17 @@ service OsmiService {
   rpc GetTicketRefund(GetTicketRefundRequest) returns (TicketRefundResponse) {
     option (google.api.http) = { post: "/v1/refund-requests/{folio}/status" body: "*" };
   }
+  rpc ListRefundEligibleTickets(ListRefundEligibleTicketsRequest) returns (ListRefundEligibleTicketsResponse) {
+    option (google.api.http) = { post: "/v1/refund-eligible-tickets" body: "*" };
+  }
   rpc ApproveTicketRefund(ApproveTicketRefundRequest) returns (TicketRefundResponse) {
     option (google.api.http) = { post: "/v1/refund-requests/{folio}/approve" body: "*" };
   }
   rpc RejectTicketRefund(RejectTicketRefundRequest) returns (TicketRefundResponse) {
     option (google.api.http) = { post: "/v1/refund-requests/{folio}/reject" body: "*" };
+  }
+  rpc ProcessTicketRefund(ProcessTicketRefundRequest) returns (TicketRefundResponse) {
+    option (google.api.http) = { post: "/v1/refund-requests/{folio}/process" body: "*" };
   }
 
   // =========================
@@ -1163,6 +1169,8 @@ message RejectTicketRefundRequest {
   string explanation = 2;
 }
 
+message ProcessTicketRefundRequest { string folio = 1; }
+
 message TicketRefundItem {
   string ticket_id = 1;
   int64 amount_minor = 2;
@@ -1181,4 +1189,27 @@ message TicketRefundResponse {
   google.protobuf.Timestamp approved_at = 10;
   google.protobuf.Timestamp completed_at = 11;
   string rejection_reason = 12;
+}
+
+message ListRefundEligibleTicketsRequest {
+  string order_id = 1;
+  string checkout_proof = 2;
+  int32 page = 3;
+  int32 page_size = 4;
+}
+
+message RefundEligibleTicket {
+  string ticket_id = 1;
+  string order_id = 2;
+  string event_name = 3;
+  string event_status = 4;
+  google.protobuf.Timestamp event_ends_at = 5;
+  string currency = 6;
+  int64 paid_minor = 7;
+  bool voluntary_available = 8;
+}
+
+message ListRefundEligibleTicketsResponse {
+  repeated RefundEligibleTicket tickets = 1;
+  int32 next_page = 2;
 }
