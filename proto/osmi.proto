@@ -91,6 +91,9 @@ service OsmiService {
   rpc ListTicketRefundQueue(ListTicketRefundQueueRequest) returns (ListTicketRefundQueueResponse) {
     option (google.api.http) = { post: "/v1/refund-requests/queue" body: "*" };
   }
+  rpc ResolveExternalTicketRefund(ResolveExternalTicketRefundRequest) returns (Empty) {
+    option (google.api.http) = { post: "/v1/refund-requests/external/resolve" body: "*" };
+  }
 
   // =========================
   // AUTH
@@ -1247,4 +1250,10 @@ message ListTicketRefundQueueResponse {
   repeated RefundQueueException exceptions = 2;
   int32 next_request_page = 3;
   int32 next_exception_page = 4;
+}
+
+message ResolveExternalTicketRefundRequest {
+  string provider_refund_id = 1;
+  repeated string ticket_ids = 2;
+  string explanation = 3;
 }
