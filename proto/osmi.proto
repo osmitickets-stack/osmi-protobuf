@@ -1195,6 +1195,7 @@ message TicketRefundResponse {
   google.protobuf.Timestamp approved_at = 10;
   google.protobuf.Timestamp completed_at = 11;
   string rejection_reason = 12;
+  repeated TicketRefundStatusEvent history = 13;
 }
 
 message ListRefundEligibleTicketsRequest {
@@ -1256,4 +1257,9 @@ message ResolveExternalTicketRefundRequest {
   string provider_refund_id = 1;
   repeated string ticket_ids = 2;
   string explanation = 3;
+}
+
+message TicketRefundStatusEvent {
+  string status = 1;
+  google.protobuf.Timestamp changed_at = 2;
 }
