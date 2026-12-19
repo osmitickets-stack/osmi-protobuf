@@ -88,6 +88,9 @@ service OsmiService {
   rpc ProcessTicketRefund(ProcessTicketRefundRequest) returns (TicketRefundResponse) {
     option (google.api.http) = { post: "/v1/refund-requests/{folio}/process" body: "*" };
   }
+  rpc ListTicketRefundQueue(ListTicketRefundQueueRequest) returns (ListTicketRefundQueueResponse) {
+    option (google.api.http) = { post: "/v1/refund-requests/queue" body: "*" };
+  }
 
   // =========================
   // AUTH
@@ -1212,4 +1215,36 @@ message RefundEligibleTicket {
 message ListRefundEligibleTicketsResponse {
   repeated RefundEligibleTicket tickets = 1;
   int32 next_page = 2;
+}
+
+message ListTicketRefundQueueRequest {
+  int32 page = 1;
+  int32 page_size = 2;
+}
+
+message RefundQueueRequest {
+  string folio = 1;
+  string order_id = 2;
+  string status = 3;
+  int64 requested_minor = 4;
+  string currency = 5;
+  int32 ticket_count = 6;
+  google.protobuf.Timestamp requested_at = 7;
+  google.protobuf.Timestamp processing_at = 8;
+}
+
+message RefundQueueException {
+  string provider_refund_id = 1;
+  string order_id = 2;
+  string provider_status = 3;
+  int64 amount_minor = 4;
+  string currency = 5;
+  google.protobuf.Timestamp created_at = 6;
+}
+
+message ListTicketRefundQueueResponse {
+  repeated RefundQueueRequest requests = 1;
+  repeated RefundQueueException exceptions = 2;
+  int32 next_request_page = 3;
+  int32 next_exception_page = 4;
 }
