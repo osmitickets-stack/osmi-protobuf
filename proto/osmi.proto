@@ -76,6 +76,12 @@ service OsmiService {
   rpc GetTicketRefund(GetTicketRefundRequest) returns (TicketRefundResponse) {
     option (google.api.http) = { post: "/v1/refund-requests/{folio}/status" body: "*" };
   }
+  rpc StartRefundGuestAccess(StartRefundGuestAccessRequest) returns (Empty) {
+    option (google.api.http) = { post: "/v1/refund-requests/guest-access/start" body: "*" };
+  }
+  rpc VerifyRefundGuestAccess(VerifyRefundGuestAccessRequest) returns (VerifyRefundGuestAccessResponse) {
+    option (google.api.http) = { post: "/v1/refund-requests/guest-access/verify" body: "*" };
+  }
   rpc ListRefundEligibleTickets(ListRefundEligibleTicketsRequest) returns (ListRefundEligibleTicketsResponse) {
     option (google.api.http) = { post: "/v1/refund-eligible-tickets" body: "*" };
   }
@@ -1163,6 +1169,7 @@ message SubmitTicketRefundRequest {
 message GetTicketRefundRequest {
   string folio = 1;
   string checkout_proof = 2;
+  string guest_access_token = 3;
 }
 
 message ApproveTicketRefundRequest {
@@ -1262,4 +1269,18 @@ message ResolveExternalTicketRefundRequest {
 message TicketRefundStatusEvent {
   string status = 1;
   google.protobuf.Timestamp changed_at = 2;
+}
+
+message StartRefundGuestAccessRequest {
+  string folio = 1;
+  string email = 2;
+}
+
+message VerifyRefundGuestAccessRequest {
+  string folio = 1;
+  string code = 2;
+}
+
+message VerifyRefundGuestAccessResponse {
+  string access_token = 1;
 }
