@@ -36,6 +36,7 @@ const (
 	OsmiService_ProcessTicketRefund_FullMethodName         = "/osmi.OsmiService/ProcessTicketRefund"
 	OsmiService_ListTicketRefundQueue_FullMethodName       = "/osmi.OsmiService/ListTicketRefundQueue"
 	OsmiService_ResolveExternalTicketRefund_FullMethodName = "/osmi.OsmiService/ResolveExternalTicketRefund"
+	OsmiService_ResolveLinkedTicketRefund_FullMethodName   = "/osmi.OsmiService/ResolveLinkedTicketRefund"
 	OsmiService_Login_FullMethodName                       = "/osmi.OsmiService/Login"
 	OsmiService_Logout_FullMethodName                      = "/osmi.OsmiService/Logout"
 	OsmiService_RefreshToken_FullMethodName                = "/osmi.OsmiService/RefreshToken"
@@ -111,6 +112,7 @@ type OsmiServiceClient interface {
 	ProcessTicketRefund(ctx context.Context, in *ProcessTicketRefundRequest, opts ...grpc.CallOption) (*TicketRefundResponse, error)
 	ListTicketRefundQueue(ctx context.Context, in *ListTicketRefundQueueRequest, opts ...grpc.CallOption) (*ListTicketRefundQueueResponse, error)
 	ResolveExternalTicketRefund(ctx context.Context, in *ResolveExternalTicketRefundRequest, opts ...grpc.CallOption) (*Empty, error)
+	ResolveLinkedTicketRefund(ctx context.Context, in *ResolveLinkedTicketRefundRequest, opts ...grpc.CallOption) (*TicketRefundResponse, error)
 	// =========================
 	// AUTH
 	// =========================
@@ -343,6 +345,16 @@ func (c *osmiServiceClient) ResolveExternalTicketRefund(ctx context.Context, in 
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(Empty)
 	err := c.cc.Invoke(ctx, OsmiService_ResolveExternalTicketRefund_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *osmiServiceClient) ResolveLinkedTicketRefund(ctx context.Context, in *ResolveLinkedTicketRefundRequest, opts ...grpc.CallOption) (*TicketRefundResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TicketRefundResponse)
+	err := c.cc.Invoke(ctx, OsmiService_ResolveLinkedTicketRefund_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -764,6 +776,7 @@ type OsmiServiceServer interface {
 	ProcessTicketRefund(context.Context, *ProcessTicketRefundRequest) (*TicketRefundResponse, error)
 	ListTicketRefundQueue(context.Context, *ListTicketRefundQueueRequest) (*ListTicketRefundQueueResponse, error)
 	ResolveExternalTicketRefund(context.Context, *ResolveExternalTicketRefundRequest) (*Empty, error)
+	ResolveLinkedTicketRefund(context.Context, *ResolveLinkedTicketRefundRequest) (*TicketRefundResponse, error)
 	// =========================
 	// AUTH
 	// =========================
@@ -882,6 +895,9 @@ func (UnimplementedOsmiServiceServer) ListTicketRefundQueue(context.Context, *Li
 }
 func (UnimplementedOsmiServiceServer) ResolveExternalTicketRefund(context.Context, *ResolveExternalTicketRefundRequest) (*Empty, error) {
 	return nil, status.Error(codes.Unimplemented, "method ResolveExternalTicketRefund not implemented")
+}
+func (UnimplementedOsmiServiceServer) ResolveLinkedTicketRefund(context.Context, *ResolveLinkedTicketRefundRequest) (*TicketRefundResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ResolveLinkedTicketRefund not implemented")
 }
 func (UnimplementedOsmiServiceServer) Login(context.Context, *LoginRequest) (*LoginResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method Login not implemented")
@@ -1320,6 +1336,24 @@ func _OsmiService_ResolveExternalTicketRefund_Handler(srv interface{}, ctx conte
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(OsmiServiceServer).ResolveExternalTicketRefund(ctx, req.(*ResolveExternalTicketRefundRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _OsmiService_ResolveLinkedTicketRefund_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ResolveLinkedTicketRefundRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(OsmiServiceServer).ResolveLinkedTicketRefund(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: OsmiService_ResolveLinkedTicketRefund_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(OsmiServiceServer).ResolveLinkedTicketRefund(ctx, req.(*ResolveLinkedTicketRefundRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -2082,6 +2116,10 @@ var OsmiService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ResolveExternalTicketRefund",
 			Handler:    _OsmiService_ResolveExternalTicketRefund_Handler,
+		},
+		{
+			MethodName: "ResolveLinkedTicketRefund",
+			Handler:    _OsmiService_ResolveLinkedTicketRefund_Handler,
 		},
 		{
 			MethodName: "Login",

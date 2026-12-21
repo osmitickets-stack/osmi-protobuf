@@ -100,6 +100,9 @@ service OsmiService {
   rpc ResolveExternalTicketRefund(ResolveExternalTicketRefundRequest) returns (Empty) {
     option (google.api.http) = { post: "/v1/refund-requests/external/resolve" body: "*" };
   }
+  rpc ResolveLinkedTicketRefund(ResolveLinkedTicketRefundRequest) returns (TicketRefundResponse) {
+    option (google.api.http) = { post: "/v1/refund-requests/{folio}/resolve" body: "*" };
+  }
 
   // =========================
   // AUTH
@@ -1242,6 +1245,9 @@ message RefundQueueRequest {
   int32 ticket_count = 6;
   google.protobuf.Timestamp requested_at = 7;
   google.protobuf.Timestamp processing_at = 8;
+  string review_owner = 9;
+  google.protobuf.Timestamp review_due_at = 10;
+  bool review_overdue = 11;
 }
 
 message RefundQueueException {
@@ -1251,6 +1257,9 @@ message RefundQueueException {
   int64 amount_minor = 4;
   string currency = 5;
   google.protobuf.Timestamp created_at = 6;
+  string review_owner = 7;
+  google.protobuf.Timestamp review_due_at = 8;
+  bool review_overdue = 9;
 }
 
 message ListTicketRefundQueueResponse {
@@ -1258,12 +1267,20 @@ message ListTicketRefundQueueResponse {
   repeated RefundQueueException exceptions = 2;
   int32 next_request_page = 3;
   int32 next_exception_page = 4;
+  int64 open_review_cases = 5;
+  int64 overdue_review_cases = 6;
+  int64 unassigned_review_cases = 7;
 }
 
 message ResolveExternalTicketRefundRequest {
   string provider_refund_id = 1;
   repeated string ticket_ids = 2;
   string explanation = 3;
+}
+
+message ResolveLinkedTicketRefundRequest {
+  string folio = 1;
+  string explanation = 2;
 }
 
 message TicketRefundStatusEvent {
