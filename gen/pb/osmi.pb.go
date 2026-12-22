@@ -7771,6 +7771,58 @@ func (x *ResolveExternalTicketRefundRequest) GetExplanation() string {
 	return ""
 }
 
+type ClaimExternalTicketRefundReviewRequest struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	ProviderRefundId string                 `protobuf:"bytes,1,opt,name=provider_refund_id,json=providerRefundId,proto3" json:"provider_refund_id,omitempty"`
+	Reason           string                 `protobuf:"bytes,2,opt,name=reason,proto3" json:"reason,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *ClaimExternalTicketRefundReviewRequest) Reset() {
+	*x = ClaimExternalTicketRefundReviewRequest{}
+	mi := &file_osmi_proto_msgTypes[93]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ClaimExternalTicketRefundReviewRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ClaimExternalTicketRefundReviewRequest) ProtoMessage() {}
+
+func (x *ClaimExternalTicketRefundReviewRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_osmi_proto_msgTypes[93]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ClaimExternalTicketRefundReviewRequest.ProtoReflect.Descriptor instead.
+func (*ClaimExternalTicketRefundReviewRequest) Descriptor() ([]byte, []int) {
+	return file_osmi_proto_rawDescGZIP(), []int{93}
+}
+
+func (x *ClaimExternalTicketRefundReviewRequest) GetProviderRefundId() string {
+	if x != nil {
+		return x.ProviderRefundId
+	}
+	return ""
+}
+
+func (x *ClaimExternalTicketRefundReviewRequest) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
 type ResolveLinkedTicketRefundRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Folio         string                 `protobuf:"bytes,1,opt,name=folio,proto3" json:"folio,omitempty"`
@@ -7781,7 +7833,7 @@ type ResolveLinkedTicketRefundRequest struct {
 
 func (x *ResolveLinkedTicketRefundRequest) Reset() {
 	*x = ResolveLinkedTicketRefundRequest{}
-	mi := &file_osmi_proto_msgTypes[93]
+	mi := &file_osmi_proto_msgTypes[94]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7793,7 +7845,7 @@ func (x *ResolveLinkedTicketRefundRequest) String() string {
 func (*ResolveLinkedTicketRefundRequest) ProtoMessage() {}
 
 func (x *ResolveLinkedTicketRefundRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_osmi_proto_msgTypes[93]
+	mi := &file_osmi_proto_msgTypes[94]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7806,7 +7858,7 @@ func (x *ResolveLinkedTicketRefundRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResolveLinkedTicketRefundRequest.ProtoReflect.Descriptor instead.
 func (*ResolveLinkedTicketRefundRequest) Descriptor() ([]byte, []int) {
-	return file_osmi_proto_rawDescGZIP(), []int{93}
+	return file_osmi_proto_rawDescGZIP(), []int{94}
 }
 
 func (x *ResolveLinkedTicketRefundRequest) GetFolio() string {
@@ -7833,7 +7885,7 @@ type TicketRefundStatusEvent struct {
 
 func (x *TicketRefundStatusEvent) Reset() {
 	*x = TicketRefundStatusEvent{}
-	mi := &file_osmi_proto_msgTypes[94]
+	mi := &file_osmi_proto_msgTypes[95]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7845,7 +7897,7 @@ func (x *TicketRefundStatusEvent) String() string {
 func (*TicketRefundStatusEvent) ProtoMessage() {}
 
 func (x *TicketRefundStatusEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_osmi_proto_msgTypes[94]
+	mi := &file_osmi_proto_msgTypes[95]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7858,7 +7910,7 @@ func (x *TicketRefundStatusEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TicketRefundStatusEvent.ProtoReflect.Descriptor instead.
 func (*TicketRefundStatusEvent) Descriptor() ([]byte, []int) {
-	return file_osmi_proto_rawDescGZIP(), []int{94}
+	return file_osmi_proto_rawDescGZIP(), []int{95}
 }
 
 func (x *TicketRefundStatusEvent) GetStatus() string {
@@ -7885,7 +7937,7 @@ type StartRefundGuestAccessRequest struct {
 
 func (x *StartRefundGuestAccessRequest) Reset() {
 	*x = StartRefundGuestAccessRequest{}
-	mi := &file_osmi_proto_msgTypes[95]
+	mi := &file_osmi_proto_msgTypes[96]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7897,7 +7949,7 @@ func (x *StartRefundGuestAccessRequest) String() string {
 func (*StartRefundGuestAccessRequest) ProtoMessage() {}
 
 func (x *StartRefundGuestAccessRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_osmi_proto_msgTypes[95]
+	mi := &file_osmi_proto_msgTypes[96]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7910,7 +7962,7 @@ func (x *StartRefundGuestAccessRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StartRefundGuestAccessRequest.ProtoReflect.Descriptor instead.
 func (*StartRefundGuestAccessRequest) Descriptor() ([]byte, []int) {
-	return file_osmi_proto_rawDescGZIP(), []int{95}
+	return file_osmi_proto_rawDescGZIP(), []int{96}
 }
 
 func (x *StartRefundGuestAccessRequest) GetFolio() string {
@@ -7937,7 +7989,7 @@ type VerifyRefundGuestAccessRequest struct {
 
 func (x *VerifyRefundGuestAccessRequest) Reset() {
 	*x = VerifyRefundGuestAccessRequest{}
-	mi := &file_osmi_proto_msgTypes[96]
+	mi := &file_osmi_proto_msgTypes[97]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7949,7 +8001,7 @@ func (x *VerifyRefundGuestAccessRequest) String() string {
 func (*VerifyRefundGuestAccessRequest) ProtoMessage() {}
 
 func (x *VerifyRefundGuestAccessRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_osmi_proto_msgTypes[96]
+	mi := &file_osmi_proto_msgTypes[97]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7962,7 +8014,7 @@ func (x *VerifyRefundGuestAccessRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VerifyRefundGuestAccessRequest.ProtoReflect.Descriptor instead.
 func (*VerifyRefundGuestAccessRequest) Descriptor() ([]byte, []int) {
-	return file_osmi_proto_rawDescGZIP(), []int{96}
+	return file_osmi_proto_rawDescGZIP(), []int{97}
 }
 
 func (x *VerifyRefundGuestAccessRequest) GetFolio() string {
@@ -7988,7 +8040,7 @@ type VerifyRefundGuestAccessResponse struct {
 
 func (x *VerifyRefundGuestAccessResponse) Reset() {
 	*x = VerifyRefundGuestAccessResponse{}
-	mi := &file_osmi_proto_msgTypes[97]
+	mi := &file_osmi_proto_msgTypes[98]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8000,7 +8052,7 @@ func (x *VerifyRefundGuestAccessResponse) String() string {
 func (*VerifyRefundGuestAccessResponse) ProtoMessage() {}
 
 func (x *VerifyRefundGuestAccessResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_osmi_proto_msgTypes[97]
+	mi := &file_osmi_proto_msgTypes[98]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8013,7 +8065,7 @@ func (x *VerifyRefundGuestAccessResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VerifyRefundGuestAccessResponse.ProtoReflect.Descriptor instead.
 func (*VerifyRefundGuestAccessResponse) Descriptor() ([]byte, []int) {
-	return file_osmi_proto_rawDescGZIP(), []int{97}
+	return file_osmi_proto_rawDescGZIP(), []int{98}
 }
 
 func (x *VerifyRefundGuestAccessResponse) GetAccessToken() string {
@@ -8789,7 +8841,10 @@ const file_osmi_proto_rawDesc = "" +
 	"\x12provider_refund_id\x18\x01 \x01(\tR\x10providerRefundId\x12\x1d\n" +
 	"\n" +
 	"ticket_ids\x18\x02 \x03(\tR\tticketIds\x12 \n" +
-	"\vexplanation\x18\x03 \x01(\tR\vexplanation\"Z\n" +
+	"\vexplanation\x18\x03 \x01(\tR\vexplanation\"n\n" +
+	"&ClaimExternalTicketRefundReviewRequest\x12,\n" +
+	"\x12provider_refund_id\x18\x01 \x01(\tR\x10providerRefundId\x12\x16\n" +
+	"\x06reason\x18\x02 \x01(\tR\x06reason\"Z\n" +
 	" ResolveLinkedTicketRefundRequest\x12\x14\n" +
 	"\x05folio\x18\x01 \x01(\tR\x05folio\x12 \n" +
 	"\vexplanation\x18\x02 \x01(\tR\vexplanation\"l\n" +
@@ -8827,7 +8882,7 @@ const file_osmi_proto_rawDesc = "" +
 	"\x14CUSTOMER_SEGMENT_NEW\x10\x01\x12\x1f\n" +
 	"\x1bCUSTOMER_SEGMENT_OCCASIONAL\x10\x02\x12\x1c\n" +
 	"\x18CUSTOMER_SEGMENT_REGULAR\x10\x03\x12\x18\n" +
-	"\x14CUSTOMER_SEGMENT_VIP\x10\x042\xa0/\n" +
+	"\x14CUSTOMER_SEGMENT_VIP\x10\x042\xae0\n" +
 	"\vOsmiService\x12t\n" +
 	"\x13CreatePaymentIntent\x12 .osmi.CreatePaymentIntentRequest\x1a\x1b.osmi.PaymentIntentResponse\"\x1e\x82\xd3\xe4\x93\x02\x18:\x01*\"\x13/v1/payments/intent\x12e\n" +
 	"\rCreatePayment\x12\x1a.osmi.CreatePaymentRequest\x1a\x1f.osmi.PaymentProcessingResponse\"\x17\x82\xd3\xe4\x93\x02\x11:\x01*\"\f/v1/payments\x12R\n" +
@@ -8847,7 +8902,8 @@ const file_osmi_proto_rawDesc = "" +
 	"\x12RejectTicketRefund\x12\x1f.osmi.RejectTicketRefundRequest\x1a\x1a.osmi.TicketRefundResponse\"-\x82\xd3\xe4\x93\x02':\x01*\"\"/v1/refund-requests/{folio}/reject\x12\x83\x01\n" +
 	"\x13ProcessTicketRefund\x12 .osmi.ProcessTicketRefundRequest\x1a\x1a.osmi.TicketRefundResponse\".\x82\xd3\xe4\x93\x02(:\x01*\"#/v1/refund-requests/{folio}/process\x12\x86\x01\n" +
 	"\x15ListTicketRefundQueue\x12\".osmi.ListTicketRefundQueueRequest\x1a#.osmi.ListTicketRefundQueueResponse\"$\x82\xd3\xe4\x93\x02\x1e:\x01*\"\x19/v1/refund-requests/queue\x12\x85\x01\n" +
-	"\x1bResolveExternalTicketRefund\x12(.osmi.ResolveExternalTicketRefundRequest\x1a\v.osmi.Empty\"/\x82\xd3\xe4\x93\x02):\x01*\"$/v1/refund-requests/external/resolve\x12\x8f\x01\n" +
+	"\x1bResolveExternalTicketRefund\x12(.osmi.ResolveExternalTicketRefundRequest\x1a\v.osmi.Empty\"/\x82\xd3\xe4\x93\x02):\x01*\"$/v1/refund-requests/external/resolve\x12\x8b\x01\n" +
+	"\x1fClaimExternalTicketRefundReview\x12,.osmi.ClaimExternalTicketRefundReviewRequest\x1a\v.osmi.Empty\"-\x82\xd3\xe4\x93\x02':\x01*\"\"/v1/refund-requests/external/claim\x12\x8f\x01\n" +
 	"\x19ResolveLinkedTicketRefund\x12&.osmi.ResolveLinkedTicketRefundRequest\x1a\x1a.osmi.TicketRefundResponse\".\x82\xd3\xe4\x93\x02(:\x01*\"#/v1/refund-requests/{folio}/resolve\x12K\n" +
 	"\x05Login\x12\x12.osmi.LoginRequest\x1a\x13.osmi.LoginResponse\"\x19\x82\xd3\xe4\x93\x02\x13:\x01*\"\x0e/v1/auth/login\x12F\n" +
 	"\x06Logout\x12\x13.osmi.LogoutRequest\x1a\v.osmi.Empty\"\x1a\x82\xd3\xe4\x93\x02\x14:\x01*\"\x0f/v1/auth/logout\x12b\n" +
@@ -8907,183 +8963,184 @@ func file_osmi_proto_rawDescGZIP() []byte {
 }
 
 var file_osmi_proto_enumTypes = make([]protoimpl.EnumInfo, 4)
-var file_osmi_proto_msgTypes = make([]protoimpl.MessageInfo, 100)
+var file_osmi_proto_msgTypes = make([]protoimpl.MessageInfo, 101)
 var file_osmi_proto_goTypes = []any{
-	(TaxIdType)(0),                              // 0: osmi.TaxIdType
-	(CustomerType)(0),                           // 1: osmi.CustomerType
-	(CustomerSource)(0),                         // 2: osmi.CustomerSource
-	(CustomerSegment)(0),                        // 3: osmi.CustomerSegment
-	(*Empty)(nil),                               // 4: osmi.Empty
-	(*HealthResponse)(nil),                      // 5: osmi.HealthResponse
-	(*ListCheckInEventsRequest)(nil),            // 6: osmi.ListCheckInEventsRequest
-	(*CheckInEvent)(nil),                        // 7: osmi.CheckInEvent
-	(*ListCheckInEventsResponse)(nil),           // 8: osmi.ListCheckInEventsResponse
-	(*ValidateTicketCredentialRequest)(nil),     // 9: osmi.ValidateTicketCredentialRequest
-	(*ValidateTicketCredentialResponse)(nil),    // 10: osmi.ValidateTicketCredentialResponse
-	(*ReserveTicketRequest)(nil),                // 11: osmi.ReserveTicketRequest
-	(*CheckInTicketRequest)(nil),                // 12: osmi.CheckInTicketRequest
-	(*CheckInTicketResponse)(nil),               // 13: osmi.CheckInTicketResponse
-	(*TransferTicketRequest)(nil),               // 14: osmi.TransferTicketRequest
-	(*ListTicketsRequest)(nil),                  // 15: osmi.ListTicketsRequest
-	(*UpdateTicketRequest)(nil),                 // 16: osmi.UpdateTicketRequest
-	(*UpdateTicketStatusRequest)(nil),           // 17: osmi.UpdateTicketStatusRequest
-	(*GetTicketRequest)(nil),                    // 18: osmi.GetTicketRequest
-	(*GetTicketStatsRequest)(nil),               // 19: osmi.GetTicketStatsRequest
-	(*TicketResponse)(nil),                      // 20: osmi.TicketResponse
-	(*TicketListResponse)(nil),                  // 21: osmi.TicketListResponse
-	(*TicketStatsResponse)(nil),                 // 22: osmi.TicketStatsResponse
-	(*ExpireReservationsResponse)(nil),          // 23: osmi.ExpireReservationsResponse
-	(*CreateTicketTypeRequest)(nil),             // 24: osmi.CreateTicketTypeRequest
-	(*GetTicketTypeRequest)(nil),                // 25: osmi.GetTicketTypeRequest
-	(*ListTicketTypesRequest)(nil),              // 26: osmi.ListTicketTypesRequest
-	(*UpdateTicketTypeRequest)(nil),             // 27: osmi.UpdateTicketTypeRequest
-	(*DeleteTicketTypeRequest)(nil),             // 28: osmi.DeleteTicketTypeRequest
-	(*TicketTypeResponse)(nil),                  // 29: osmi.TicketTypeResponse
-	(*TicketTypeListResponse)(nil),              // 30: osmi.TicketTypeListResponse
-	(*CreateCustomerRequest)(nil),               // 31: osmi.CreateCustomerRequest
-	(*GetCustomerRequest)(nil),                  // 32: osmi.GetCustomerRequest
-	(*UpdateCustomerRequest)(nil),               // 33: osmi.UpdateCustomerRequest
-	(*CustomerFilter)(nil),                      // 34: osmi.CustomerFilter
-	(*ListCustomersRequest)(nil),                // 35: osmi.ListCustomersRequest
-	(*GetCustomerTicketsRequest)(nil),           // 36: osmi.GetCustomerTicketsRequest
-	(*CustomerLookup)(nil),                      // 37: osmi.CustomerLookup
-	(*CustomerResponse)(nil),                    // 38: osmi.CustomerResponse
-	(*CustomerListResponse)(nil),                // 39: osmi.CustomerListResponse
-	(*CustomerStatsResponse)(nil),               // 40: osmi.CustomerStatsResponse
-	(*CountryStats)(nil),                        // 41: osmi.CountryStats
-	(*CreateUserRequest)(nil),                   // 42: osmi.CreateUserRequest
-	(*GetUserRequest)(nil),                      // 43: osmi.GetUserRequest
-	(*UpdateUserRequest)(nil),                   // 44: osmi.UpdateUserRequest
-	(*DeleteUserRequest)(nil),                   // 45: osmi.DeleteUserRequest
-	(*GetUserTicketsRequest)(nil),               // 46: osmi.GetUserTicketsRequest
-	(*UserLookup)(nil),                          // 47: osmi.UserLookup
-	(*UserResponse)(nil),                        // 48: osmi.UserResponse
-	(*LoginRequest)(nil),                        // 49: osmi.LoginRequest
-	(*LoginResponse)(nil),                       // 50: osmi.LoginResponse
-	(*LogoutRequest)(nil),                       // 51: osmi.LogoutRequest
-	(*RefreshTokenRequest)(nil),                 // 52: osmi.RefreshTokenRequest
-	(*RefreshTokenResponse)(nil),                // 53: osmi.RefreshTokenResponse
-	(*CreateEventRequest)(nil),                  // 54: osmi.CreateEventRequest
-	(*GetEventRequest)(nil),                     // 55: osmi.GetEventRequest
-	(*UpdateEventRequest)(nil),                  // 56: osmi.UpdateEventRequest
-	(*ListEventsRequest)(nil),                   // 57: osmi.ListEventsRequest
-	(*EventLookup)(nil),                         // 58: osmi.EventLookup
-	(*EventResponse)(nil),                       // 59: osmi.EventResponse
-	(*EventListResponse)(nil),                   // 60: osmi.EventListResponse
-	(*CreateCategoryRequest)(nil),               // 61: osmi.CreateCategoryRequest
-	(*GetEventCategoriesRequest)(nil),           // 62: osmi.GetEventCategoriesRequest
-	(*CategoryResponse)(nil),                    // 63: osmi.CategoryResponse
-	(*CategoryListResponse)(nil),                // 64: osmi.CategoryListResponse
-	(*ListUsersRequest)(nil),                    // 65: osmi.ListUsersRequest
-	(*UserListResponse)(nil),                    // 66: osmi.UserListResponse
-	(*CreateOrderRequest)(nil),                  // 67: osmi.CreateOrderRequest
-	(*CheckCheckoutAttemptReleaseRequest)(nil),  // 68: osmi.CheckCheckoutAttemptReleaseRequest
-	(*CheckCheckoutAttemptReleaseResponse)(nil), // 69: osmi.CheckCheckoutAttemptReleaseResponse
-	(*OrderItem)(nil),                           // 70: osmi.OrderItem
-	(*OrderResponse)(nil),                       // 71: osmi.OrderResponse
-	(*GetOrderConfirmationRequest)(nil),         // 72: osmi.GetOrderConfirmationRequest
-	(*OrderConfirmationItem)(nil),               // 73: osmi.OrderConfirmationItem
-	(*OrderConfirmationResponse)(nil),           // 74: osmi.OrderConfirmationResponse
-	(*CreatePaymentIntentRequest)(nil),          // 75: osmi.CreatePaymentIntentRequest
-	(*PaymentIntentResponse)(nil),               // 76: osmi.PaymentIntentResponse
-	(*CreatePaymentRequest)(nil),                // 77: osmi.CreatePaymentRequest
-	(*PaymentProcessingResponse)(nil),           // 78: osmi.PaymentProcessingResponse
-	(*WebhookRequest)(nil),                      // 79: osmi.WebhookRequest
-	(*MyOrganizerResponse)(nil),                 // 80: osmi.MyOrganizerResponse
-	(*MyOrganizerListResponse)(nil),             // 81: osmi.MyOrganizerListResponse
-	(*SubmitTicketRefundRequest)(nil),           // 82: osmi.SubmitTicketRefundRequest
-	(*GetTicketRefundRequest)(nil),              // 83: osmi.GetTicketRefundRequest
-	(*ApproveTicketRefundRequest)(nil),          // 84: osmi.ApproveTicketRefundRequest
-	(*RejectTicketRefundRequest)(nil),           // 85: osmi.RejectTicketRefundRequest
-	(*ProcessTicketRefundRequest)(nil),          // 86: osmi.ProcessTicketRefundRequest
-	(*TicketRefundItem)(nil),                    // 87: osmi.TicketRefundItem
-	(*TicketRefundResponse)(nil),                // 88: osmi.TicketRefundResponse
-	(*ListRefundEligibleTicketsRequest)(nil),    // 89: osmi.ListRefundEligibleTicketsRequest
-	(*RefundEligibleTicket)(nil),                // 90: osmi.RefundEligibleTicket
-	(*ListRefundEligibleTicketsResponse)(nil),   // 91: osmi.ListRefundEligibleTicketsResponse
-	(*ListTicketRefundQueueRequest)(nil),        // 92: osmi.ListTicketRefundQueueRequest
-	(*RefundQueueRequest)(nil),                  // 93: osmi.RefundQueueRequest
-	(*RefundQueueException)(nil),                // 94: osmi.RefundQueueException
-	(*ListTicketRefundQueueResponse)(nil),       // 95: osmi.ListTicketRefundQueueResponse
-	(*ResolveExternalTicketRefundRequest)(nil),  // 96: osmi.ResolveExternalTicketRefundRequest
-	(*ResolveLinkedTicketRefundRequest)(nil),    // 97: osmi.ResolveLinkedTicketRefundRequest
-	(*TicketRefundStatusEvent)(nil),             // 98: osmi.TicketRefundStatusEvent
-	(*StartRefundGuestAccessRequest)(nil),       // 99: osmi.StartRefundGuestAccessRequest
-	(*VerifyRefundGuestAccessRequest)(nil),      // 100: osmi.VerifyRefundGuestAccessRequest
-	(*VerifyRefundGuestAccessResponse)(nil),     // 101: osmi.VerifyRefundGuestAccessResponse
-	nil,                                         // 102: osmi.CreatePaymentRequest.PaymentMethodDetailsEntry
-	nil,                                         // 103: osmi.PaymentProcessingResponse.ProviderInstructionsEntry
-	(*timestamppb.Timestamp)(nil),               // 104: google.protobuf.Timestamp
-	(*wrapperspb.BoolValue)(nil),                // 105: google.protobuf.BoolValue
+	(TaxIdType)(0),                                 // 0: osmi.TaxIdType
+	(CustomerType)(0),                              // 1: osmi.CustomerType
+	(CustomerSource)(0),                            // 2: osmi.CustomerSource
+	(CustomerSegment)(0),                           // 3: osmi.CustomerSegment
+	(*Empty)(nil),                                  // 4: osmi.Empty
+	(*HealthResponse)(nil),                         // 5: osmi.HealthResponse
+	(*ListCheckInEventsRequest)(nil),               // 6: osmi.ListCheckInEventsRequest
+	(*CheckInEvent)(nil),                           // 7: osmi.CheckInEvent
+	(*ListCheckInEventsResponse)(nil),              // 8: osmi.ListCheckInEventsResponse
+	(*ValidateTicketCredentialRequest)(nil),        // 9: osmi.ValidateTicketCredentialRequest
+	(*ValidateTicketCredentialResponse)(nil),       // 10: osmi.ValidateTicketCredentialResponse
+	(*ReserveTicketRequest)(nil),                   // 11: osmi.ReserveTicketRequest
+	(*CheckInTicketRequest)(nil),                   // 12: osmi.CheckInTicketRequest
+	(*CheckInTicketResponse)(nil),                  // 13: osmi.CheckInTicketResponse
+	(*TransferTicketRequest)(nil),                  // 14: osmi.TransferTicketRequest
+	(*ListTicketsRequest)(nil),                     // 15: osmi.ListTicketsRequest
+	(*UpdateTicketRequest)(nil),                    // 16: osmi.UpdateTicketRequest
+	(*UpdateTicketStatusRequest)(nil),              // 17: osmi.UpdateTicketStatusRequest
+	(*GetTicketRequest)(nil),                       // 18: osmi.GetTicketRequest
+	(*GetTicketStatsRequest)(nil),                  // 19: osmi.GetTicketStatsRequest
+	(*TicketResponse)(nil),                         // 20: osmi.TicketResponse
+	(*TicketListResponse)(nil),                     // 21: osmi.TicketListResponse
+	(*TicketStatsResponse)(nil),                    // 22: osmi.TicketStatsResponse
+	(*ExpireReservationsResponse)(nil),             // 23: osmi.ExpireReservationsResponse
+	(*CreateTicketTypeRequest)(nil),                // 24: osmi.CreateTicketTypeRequest
+	(*GetTicketTypeRequest)(nil),                   // 25: osmi.GetTicketTypeRequest
+	(*ListTicketTypesRequest)(nil),                 // 26: osmi.ListTicketTypesRequest
+	(*UpdateTicketTypeRequest)(nil),                // 27: osmi.UpdateTicketTypeRequest
+	(*DeleteTicketTypeRequest)(nil),                // 28: osmi.DeleteTicketTypeRequest
+	(*TicketTypeResponse)(nil),                     // 29: osmi.TicketTypeResponse
+	(*TicketTypeListResponse)(nil),                 // 30: osmi.TicketTypeListResponse
+	(*CreateCustomerRequest)(nil),                  // 31: osmi.CreateCustomerRequest
+	(*GetCustomerRequest)(nil),                     // 32: osmi.GetCustomerRequest
+	(*UpdateCustomerRequest)(nil),                  // 33: osmi.UpdateCustomerRequest
+	(*CustomerFilter)(nil),                         // 34: osmi.CustomerFilter
+	(*ListCustomersRequest)(nil),                   // 35: osmi.ListCustomersRequest
+	(*GetCustomerTicketsRequest)(nil),              // 36: osmi.GetCustomerTicketsRequest
+	(*CustomerLookup)(nil),                         // 37: osmi.CustomerLookup
+	(*CustomerResponse)(nil),                       // 38: osmi.CustomerResponse
+	(*CustomerListResponse)(nil),                   // 39: osmi.CustomerListResponse
+	(*CustomerStatsResponse)(nil),                  // 40: osmi.CustomerStatsResponse
+	(*CountryStats)(nil),                           // 41: osmi.CountryStats
+	(*CreateUserRequest)(nil),                      // 42: osmi.CreateUserRequest
+	(*GetUserRequest)(nil),                         // 43: osmi.GetUserRequest
+	(*UpdateUserRequest)(nil),                      // 44: osmi.UpdateUserRequest
+	(*DeleteUserRequest)(nil),                      // 45: osmi.DeleteUserRequest
+	(*GetUserTicketsRequest)(nil),                  // 46: osmi.GetUserTicketsRequest
+	(*UserLookup)(nil),                             // 47: osmi.UserLookup
+	(*UserResponse)(nil),                           // 48: osmi.UserResponse
+	(*LoginRequest)(nil),                           // 49: osmi.LoginRequest
+	(*LoginResponse)(nil),                          // 50: osmi.LoginResponse
+	(*LogoutRequest)(nil),                          // 51: osmi.LogoutRequest
+	(*RefreshTokenRequest)(nil),                    // 52: osmi.RefreshTokenRequest
+	(*RefreshTokenResponse)(nil),                   // 53: osmi.RefreshTokenResponse
+	(*CreateEventRequest)(nil),                     // 54: osmi.CreateEventRequest
+	(*GetEventRequest)(nil),                        // 55: osmi.GetEventRequest
+	(*UpdateEventRequest)(nil),                     // 56: osmi.UpdateEventRequest
+	(*ListEventsRequest)(nil),                      // 57: osmi.ListEventsRequest
+	(*EventLookup)(nil),                            // 58: osmi.EventLookup
+	(*EventResponse)(nil),                          // 59: osmi.EventResponse
+	(*EventListResponse)(nil),                      // 60: osmi.EventListResponse
+	(*CreateCategoryRequest)(nil),                  // 61: osmi.CreateCategoryRequest
+	(*GetEventCategoriesRequest)(nil),              // 62: osmi.GetEventCategoriesRequest
+	(*CategoryResponse)(nil),                       // 63: osmi.CategoryResponse
+	(*CategoryListResponse)(nil),                   // 64: osmi.CategoryListResponse
+	(*ListUsersRequest)(nil),                       // 65: osmi.ListUsersRequest
+	(*UserListResponse)(nil),                       // 66: osmi.UserListResponse
+	(*CreateOrderRequest)(nil),                     // 67: osmi.CreateOrderRequest
+	(*CheckCheckoutAttemptReleaseRequest)(nil),     // 68: osmi.CheckCheckoutAttemptReleaseRequest
+	(*CheckCheckoutAttemptReleaseResponse)(nil),    // 69: osmi.CheckCheckoutAttemptReleaseResponse
+	(*OrderItem)(nil),                              // 70: osmi.OrderItem
+	(*OrderResponse)(nil),                          // 71: osmi.OrderResponse
+	(*GetOrderConfirmationRequest)(nil),            // 72: osmi.GetOrderConfirmationRequest
+	(*OrderConfirmationItem)(nil),                  // 73: osmi.OrderConfirmationItem
+	(*OrderConfirmationResponse)(nil),              // 74: osmi.OrderConfirmationResponse
+	(*CreatePaymentIntentRequest)(nil),             // 75: osmi.CreatePaymentIntentRequest
+	(*PaymentIntentResponse)(nil),                  // 76: osmi.PaymentIntentResponse
+	(*CreatePaymentRequest)(nil),                   // 77: osmi.CreatePaymentRequest
+	(*PaymentProcessingResponse)(nil),              // 78: osmi.PaymentProcessingResponse
+	(*WebhookRequest)(nil),                         // 79: osmi.WebhookRequest
+	(*MyOrganizerResponse)(nil),                    // 80: osmi.MyOrganizerResponse
+	(*MyOrganizerListResponse)(nil),                // 81: osmi.MyOrganizerListResponse
+	(*SubmitTicketRefundRequest)(nil),              // 82: osmi.SubmitTicketRefundRequest
+	(*GetTicketRefundRequest)(nil),                 // 83: osmi.GetTicketRefundRequest
+	(*ApproveTicketRefundRequest)(nil),             // 84: osmi.ApproveTicketRefundRequest
+	(*RejectTicketRefundRequest)(nil),              // 85: osmi.RejectTicketRefundRequest
+	(*ProcessTicketRefundRequest)(nil),             // 86: osmi.ProcessTicketRefundRequest
+	(*TicketRefundItem)(nil),                       // 87: osmi.TicketRefundItem
+	(*TicketRefundResponse)(nil),                   // 88: osmi.TicketRefundResponse
+	(*ListRefundEligibleTicketsRequest)(nil),       // 89: osmi.ListRefundEligibleTicketsRequest
+	(*RefundEligibleTicket)(nil),                   // 90: osmi.RefundEligibleTicket
+	(*ListRefundEligibleTicketsResponse)(nil),      // 91: osmi.ListRefundEligibleTicketsResponse
+	(*ListTicketRefundQueueRequest)(nil),           // 92: osmi.ListTicketRefundQueueRequest
+	(*RefundQueueRequest)(nil),                     // 93: osmi.RefundQueueRequest
+	(*RefundQueueException)(nil),                   // 94: osmi.RefundQueueException
+	(*ListTicketRefundQueueResponse)(nil),          // 95: osmi.ListTicketRefundQueueResponse
+	(*ResolveExternalTicketRefundRequest)(nil),     // 96: osmi.ResolveExternalTicketRefundRequest
+	(*ClaimExternalTicketRefundReviewRequest)(nil), // 97: osmi.ClaimExternalTicketRefundReviewRequest
+	(*ResolveLinkedTicketRefundRequest)(nil),       // 98: osmi.ResolveLinkedTicketRefundRequest
+	(*TicketRefundStatusEvent)(nil),                // 99: osmi.TicketRefundStatusEvent
+	(*StartRefundGuestAccessRequest)(nil),          // 100: osmi.StartRefundGuestAccessRequest
+	(*VerifyRefundGuestAccessRequest)(nil),         // 101: osmi.VerifyRefundGuestAccessRequest
+	(*VerifyRefundGuestAccessResponse)(nil),        // 102: osmi.VerifyRefundGuestAccessResponse
+	nil,                                            // 103: osmi.CreatePaymentRequest.PaymentMethodDetailsEntry
+	nil,                                            // 104: osmi.PaymentProcessingResponse.ProviderInstructionsEntry
+	(*timestamppb.Timestamp)(nil),                  // 105: google.protobuf.Timestamp
+	(*wrapperspb.BoolValue)(nil),                   // 106: google.protobuf.BoolValue
 }
 var file_osmi_proto_depIdxs = []int32{
-	104, // 0: osmi.HealthResponse.timestamp:type_name -> google.protobuf.Timestamp
+	105, // 0: osmi.HealthResponse.timestamp:type_name -> google.protobuf.Timestamp
 	7,   // 1: osmi.ListCheckInEventsResponse.events:type_name -> osmi.CheckInEvent
-	104, // 2: osmi.ValidateTicketCredentialResponse.checked_in_at:type_name -> google.protobuf.Timestamp
-	104, // 3: osmi.ValidateTicketCredentialResponse.last_validated_at:type_name -> google.protobuf.Timestamp
-	104, // 4: osmi.ReserveTicketRequest.expires_at:type_name -> google.protobuf.Timestamp
-	104, // 5: osmi.CheckInTicketResponse.checked_in_at:type_name -> google.protobuf.Timestamp
-	104, // 6: osmi.TicketResponse.created_at:type_name -> google.protobuf.Timestamp
-	104, // 7: osmi.TicketResponse.used_at:type_name -> google.protobuf.Timestamp
+	105, // 2: osmi.ValidateTicketCredentialResponse.checked_in_at:type_name -> google.protobuf.Timestamp
+	105, // 3: osmi.ValidateTicketCredentialResponse.last_validated_at:type_name -> google.protobuf.Timestamp
+	105, // 4: osmi.ReserveTicketRequest.expires_at:type_name -> google.protobuf.Timestamp
+	105, // 5: osmi.CheckInTicketResponse.checked_in_at:type_name -> google.protobuf.Timestamp
+	105, // 6: osmi.TicketResponse.created_at:type_name -> google.protobuf.Timestamp
+	105, // 7: osmi.TicketResponse.used_at:type_name -> google.protobuf.Timestamp
 	20,  // 8: osmi.TicketListResponse.tickets:type_name -> osmi.TicketResponse
-	104, // 9: osmi.CreateTicketTypeRequest.sale_starts_at:type_name -> google.protobuf.Timestamp
-	104, // 10: osmi.CreateTicketTypeRequest.sale_ends_at:type_name -> google.protobuf.Timestamp
-	104, // 11: osmi.UpdateTicketTypeRequest.sale_starts_at:type_name -> google.protobuf.Timestamp
-	104, // 12: osmi.UpdateTicketTypeRequest.sale_ends_at:type_name -> google.protobuf.Timestamp
-	104, // 13: osmi.TicketTypeResponse.sale_starts_at:type_name -> google.protobuf.Timestamp
-	104, // 14: osmi.TicketTypeResponse.sale_ends_at:type_name -> google.protobuf.Timestamp
-	104, // 15: osmi.TicketTypeResponse.created_at:type_name -> google.protobuf.Timestamp
-	104, // 16: osmi.TicketTypeResponse.updated_at:type_name -> google.protobuf.Timestamp
+	105, // 9: osmi.CreateTicketTypeRequest.sale_starts_at:type_name -> google.protobuf.Timestamp
+	105, // 10: osmi.CreateTicketTypeRequest.sale_ends_at:type_name -> google.protobuf.Timestamp
+	105, // 11: osmi.UpdateTicketTypeRequest.sale_starts_at:type_name -> google.protobuf.Timestamp
+	105, // 12: osmi.UpdateTicketTypeRequest.sale_ends_at:type_name -> google.protobuf.Timestamp
+	105, // 13: osmi.TicketTypeResponse.sale_starts_at:type_name -> google.protobuf.Timestamp
+	105, // 14: osmi.TicketTypeResponse.sale_ends_at:type_name -> google.protobuf.Timestamp
+	105, // 15: osmi.TicketTypeResponse.created_at:type_name -> google.protobuf.Timestamp
+	105, // 16: osmi.TicketTypeResponse.updated_at:type_name -> google.protobuf.Timestamp
 	29,  // 17: osmi.TicketTypeListResponse.ticket_types:type_name -> osmi.TicketTypeResponse
 	1,   // 18: osmi.CreateCustomerRequest.customer_type:type_name -> osmi.CustomerType
 	2,   // 19: osmi.CreateCustomerRequest.source:type_name -> osmi.CustomerSource
 	0,   // 20: osmi.CreateCustomerRequest.tax_id_type:type_name -> osmi.TaxIdType
 	1,   // 21: osmi.UpdateCustomerRequest.customer_type:type_name -> osmi.CustomerType
-	105, // 22: osmi.CustomerFilter.is_active:type_name -> google.protobuf.BoolValue
-	105, // 23: osmi.CustomerFilter.is_vip:type_name -> google.protobuf.BoolValue
+	106, // 22: osmi.CustomerFilter.is_active:type_name -> google.protobuf.BoolValue
+	106, // 23: osmi.CustomerFilter.is_vip:type_name -> google.protobuf.BoolValue
 	34,  // 24: osmi.ListCustomersRequest.filter:type_name -> osmi.CustomerFilter
 	1,   // 25: osmi.CustomerResponse.customer_type:type_name -> osmi.CustomerType
 	2,   // 26: osmi.CustomerResponse.source:type_name -> osmi.CustomerSource
 	0,   // 27: osmi.CustomerResponse.tax_id_type:type_name -> osmi.TaxIdType
 	3,   // 28: osmi.CustomerResponse.customer_segment:type_name -> osmi.CustomerSegment
-	104, // 29: osmi.CustomerResponse.created_at:type_name -> google.protobuf.Timestamp
-	104, // 30: osmi.CustomerResponse.updated_at:type_name -> google.protobuf.Timestamp
+	105, // 29: osmi.CustomerResponse.created_at:type_name -> google.protobuf.Timestamp
+	105, // 30: osmi.CustomerResponse.updated_at:type_name -> google.protobuf.Timestamp
 	38,  // 31: osmi.CustomerListResponse.customers:type_name -> osmi.CustomerResponse
 	41,  // 32: osmi.CustomerStatsResponse.top_countries:type_name -> osmi.CountryStats
-	104, // 33: osmi.UserResponse.created_at:type_name -> google.protobuf.Timestamp
+	105, // 33: osmi.UserResponse.created_at:type_name -> google.protobuf.Timestamp
 	48,  // 34: osmi.LoginResponse.user:type_name -> osmi.UserResponse
-	104, // 35: osmi.LoginResponse.expires_at:type_name -> google.protobuf.Timestamp
-	104, // 36: osmi.RefreshTokenResponse.expires_at:type_name -> google.protobuf.Timestamp
-	104, // 37: osmi.EventResponse.created_at:type_name -> google.protobuf.Timestamp
-	104, // 38: osmi.EventResponse.updated_at:type_name -> google.protobuf.Timestamp
+	105, // 35: osmi.LoginResponse.expires_at:type_name -> google.protobuf.Timestamp
+	105, // 36: osmi.RefreshTokenResponse.expires_at:type_name -> google.protobuf.Timestamp
+	105, // 37: osmi.EventResponse.created_at:type_name -> google.protobuf.Timestamp
+	105, // 38: osmi.EventResponse.updated_at:type_name -> google.protobuf.Timestamp
 	59,  // 39: osmi.EventListResponse.events:type_name -> osmi.EventResponse
-	104, // 40: osmi.CategoryResponse.created_at:type_name -> google.protobuf.Timestamp
-	104, // 41: osmi.CategoryResponse.updated_at:type_name -> google.protobuf.Timestamp
+	105, // 40: osmi.CategoryResponse.created_at:type_name -> google.protobuf.Timestamp
+	105, // 41: osmi.CategoryResponse.updated_at:type_name -> google.protobuf.Timestamp
 	63,  // 42: osmi.CategoryListResponse.categories:type_name -> osmi.CategoryResponse
 	48,  // 43: osmi.UserListResponse.users:type_name -> osmi.UserResponse
 	70,  // 44: osmi.CreateOrderRequest.items:type_name -> osmi.OrderItem
 	20,  // 45: osmi.OrderResponse.tickets:type_name -> osmi.TicketResponse
-	104, // 46: osmi.OrderResponse.created_at:type_name -> google.protobuf.Timestamp
+	105, // 46: osmi.OrderResponse.created_at:type_name -> google.protobuf.Timestamp
 	73,  // 47: osmi.OrderConfirmationResponse.items:type_name -> osmi.OrderConfirmationItem
-	102, // 48: osmi.CreatePaymentRequest.payment_method_details:type_name -> osmi.CreatePaymentRequest.PaymentMethodDetailsEntry
-	103, // 49: osmi.PaymentProcessingResponse.provider_instructions:type_name -> osmi.PaymentProcessingResponse.ProviderInstructionsEntry
-	104, // 50: osmi.PaymentProcessingResponse.estimated_completion:type_name -> google.protobuf.Timestamp
+	103, // 48: osmi.CreatePaymentRequest.payment_method_details:type_name -> osmi.CreatePaymentRequest.PaymentMethodDetailsEntry
+	104, // 49: osmi.PaymentProcessingResponse.provider_instructions:type_name -> osmi.PaymentProcessingResponse.ProviderInstructionsEntry
+	105, // 50: osmi.PaymentProcessingResponse.estimated_completion:type_name -> google.protobuf.Timestamp
 	80,  // 51: osmi.MyOrganizerListResponse.organizers:type_name -> osmi.MyOrganizerResponse
 	87,  // 52: osmi.TicketRefundResponse.tickets:type_name -> osmi.TicketRefundItem
-	104, // 53: osmi.TicketRefundResponse.requested_at:type_name -> google.protobuf.Timestamp
-	104, // 54: osmi.TicketRefundResponse.approved_at:type_name -> google.protobuf.Timestamp
-	104, // 55: osmi.TicketRefundResponse.completed_at:type_name -> google.protobuf.Timestamp
-	98,  // 56: osmi.TicketRefundResponse.history:type_name -> osmi.TicketRefundStatusEvent
-	104, // 57: osmi.RefundEligibleTicket.event_ends_at:type_name -> google.protobuf.Timestamp
+	105, // 53: osmi.TicketRefundResponse.requested_at:type_name -> google.protobuf.Timestamp
+	105, // 54: osmi.TicketRefundResponse.approved_at:type_name -> google.protobuf.Timestamp
+	105, // 55: osmi.TicketRefundResponse.completed_at:type_name -> google.protobuf.Timestamp
+	99,  // 56: osmi.TicketRefundResponse.history:type_name -> osmi.TicketRefundStatusEvent
+	105, // 57: osmi.RefundEligibleTicket.event_ends_at:type_name -> google.protobuf.Timestamp
 	90,  // 58: osmi.ListRefundEligibleTicketsResponse.tickets:type_name -> osmi.RefundEligibleTicket
-	104, // 59: osmi.RefundQueueRequest.requested_at:type_name -> google.protobuf.Timestamp
-	104, // 60: osmi.RefundQueueRequest.processing_at:type_name -> google.protobuf.Timestamp
-	104, // 61: osmi.RefundQueueRequest.review_due_at:type_name -> google.protobuf.Timestamp
-	104, // 62: osmi.RefundQueueException.created_at:type_name -> google.protobuf.Timestamp
-	104, // 63: osmi.RefundQueueException.review_due_at:type_name -> google.protobuf.Timestamp
+	105, // 59: osmi.RefundQueueRequest.requested_at:type_name -> google.protobuf.Timestamp
+	105, // 60: osmi.RefundQueueRequest.processing_at:type_name -> google.protobuf.Timestamp
+	105, // 61: osmi.RefundQueueRequest.review_due_at:type_name -> google.protobuf.Timestamp
+	105, // 62: osmi.RefundQueueException.created_at:type_name -> google.protobuf.Timestamp
+	105, // 63: osmi.RefundQueueException.review_due_at:type_name -> google.protobuf.Timestamp
 	93,  // 64: osmi.ListTicketRefundQueueResponse.requests:type_name -> osmi.RefundQueueRequest
 	94,  // 65: osmi.ListTicketRefundQueueResponse.exceptions:type_name -> osmi.RefundQueueException
-	104, // 66: osmi.TicketRefundStatusEvent.changed_at:type_name -> google.protobuf.Timestamp
+	105, // 66: osmi.TicketRefundStatusEvent.changed_at:type_name -> google.protobuf.Timestamp
 	75,  // 67: osmi.OsmiService.CreatePaymentIntent:input_type -> osmi.CreatePaymentIntentRequest
 	77,  // 68: osmi.OsmiService.CreatePayment:input_type -> osmi.CreatePaymentRequest
 	79,  // 69: osmi.OsmiService.HandleWebhook:input_type -> osmi.WebhookRequest
@@ -9093,111 +9150,113 @@ var file_osmi_proto_depIdxs = []int32{
 	72,  // 73: osmi.OsmiService.GetOrderConfirmation:input_type -> osmi.GetOrderConfirmationRequest
 	82,  // 74: osmi.OsmiService.SubmitTicketRefund:input_type -> osmi.SubmitTicketRefundRequest
 	83,  // 75: osmi.OsmiService.GetTicketRefund:input_type -> osmi.GetTicketRefundRequest
-	99,  // 76: osmi.OsmiService.StartRefundGuestAccess:input_type -> osmi.StartRefundGuestAccessRequest
-	100, // 77: osmi.OsmiService.VerifyRefundGuestAccess:input_type -> osmi.VerifyRefundGuestAccessRequest
+	100, // 76: osmi.OsmiService.StartRefundGuestAccess:input_type -> osmi.StartRefundGuestAccessRequest
+	101, // 77: osmi.OsmiService.VerifyRefundGuestAccess:input_type -> osmi.VerifyRefundGuestAccessRequest
 	89,  // 78: osmi.OsmiService.ListRefundEligibleTickets:input_type -> osmi.ListRefundEligibleTicketsRequest
 	84,  // 79: osmi.OsmiService.ApproveTicketRefund:input_type -> osmi.ApproveTicketRefundRequest
 	85,  // 80: osmi.OsmiService.RejectTicketRefund:input_type -> osmi.RejectTicketRefundRequest
 	86,  // 81: osmi.OsmiService.ProcessTicketRefund:input_type -> osmi.ProcessTicketRefundRequest
 	92,  // 82: osmi.OsmiService.ListTicketRefundQueue:input_type -> osmi.ListTicketRefundQueueRequest
 	96,  // 83: osmi.OsmiService.ResolveExternalTicketRefund:input_type -> osmi.ResolveExternalTicketRefundRequest
-	97,  // 84: osmi.OsmiService.ResolveLinkedTicketRefund:input_type -> osmi.ResolveLinkedTicketRefundRequest
-	49,  // 85: osmi.OsmiService.Login:input_type -> osmi.LoginRequest
-	51,  // 86: osmi.OsmiService.Logout:input_type -> osmi.LogoutRequest
-	52,  // 87: osmi.OsmiService.RefreshToken:input_type -> osmi.RefreshTokenRequest
-	42,  // 88: osmi.OsmiService.CreateUser:input_type -> osmi.CreateUserRequest
-	43,  // 89: osmi.OsmiService.GetUser:input_type -> osmi.GetUserRequest
-	44,  // 90: osmi.OsmiService.UpdateUser:input_type -> osmi.UpdateUserRequest
-	45,  // 91: osmi.OsmiService.DeleteUser:input_type -> osmi.DeleteUserRequest
-	65,  // 92: osmi.OsmiService.ListUsers:input_type -> osmi.ListUsersRequest
-	4,   // 93: osmi.OsmiService.ListMyOrganizers:input_type -> osmi.Empty
-	31,  // 94: osmi.OsmiService.CreateCustomer:input_type -> osmi.CreateCustomerRequest
-	32,  // 95: osmi.OsmiService.GetCustomer:input_type -> osmi.GetCustomerRequest
-	33,  // 96: osmi.OsmiService.UpdateCustomer:input_type -> osmi.UpdateCustomerRequest
-	35,  // 97: osmi.OsmiService.ListCustomers:input_type -> osmi.ListCustomersRequest
-	4,   // 98: osmi.OsmiService.GetCustomerStats:input_type -> osmi.Empty
-	36,  // 99: osmi.OsmiService.GetCustomerTickets:input_type -> osmi.GetCustomerTicketsRequest
-	54,  // 100: osmi.OsmiService.CreateEvent:input_type -> osmi.CreateEventRequest
-	55,  // 101: osmi.OsmiService.GetEvent:input_type -> osmi.GetEventRequest
-	57,  // 102: osmi.OsmiService.ListEvents:input_type -> osmi.ListEventsRequest
-	56,  // 103: osmi.OsmiService.UpdateEvent:input_type -> osmi.UpdateEventRequest
-	61,  // 104: osmi.OsmiService.CreateCategory:input_type -> osmi.CreateCategoryRequest
-	62,  // 105: osmi.OsmiService.GetEventCategories:input_type -> osmi.GetEventCategoriesRequest
-	24,  // 106: osmi.OsmiService.CreateTicketType:input_type -> osmi.CreateTicketTypeRequest
-	25,  // 107: osmi.OsmiService.GetTicketType:input_type -> osmi.GetTicketTypeRequest
-	26,  // 108: osmi.OsmiService.ListTicketTypes:input_type -> osmi.ListTicketTypesRequest
-	27,  // 109: osmi.OsmiService.UpdateTicketType:input_type -> osmi.UpdateTicketTypeRequest
-	28,  // 110: osmi.OsmiService.DeleteTicketType:input_type -> osmi.DeleteTicketTypeRequest
-	6,   // 111: osmi.OsmiService.ListCheckInEvents:input_type -> osmi.ListCheckInEventsRequest
-	9,   // 112: osmi.OsmiService.ValidateTicketCredential:input_type -> osmi.ValidateTicketCredentialRequest
-	11,  // 113: osmi.OsmiService.ReserveTicket:input_type -> osmi.ReserveTicketRequest
-	12,  // 114: osmi.OsmiService.CheckInTicket:input_type -> osmi.CheckInTicketRequest
-	14,  // 115: osmi.OsmiService.TransferTicket:input_type -> osmi.TransferTicketRequest
-	15,  // 116: osmi.OsmiService.ListTickets:input_type -> osmi.ListTicketsRequest
-	46,  // 117: osmi.OsmiService.GetUserTickets:input_type -> osmi.GetUserTicketsRequest
-	17,  // 118: osmi.OsmiService.UpdateTicketStatus:input_type -> osmi.UpdateTicketStatusRequest
-	16,  // 119: osmi.OsmiService.UpdateTicket:input_type -> osmi.UpdateTicketRequest
-	18,  // 120: osmi.OsmiService.GetTicketDetails:input_type -> osmi.GetTicketRequest
-	19,  // 121: osmi.OsmiService.GetTicketStats:input_type -> osmi.GetTicketStatsRequest
-	4,   // 122: osmi.OsmiService.ExpireReservations:input_type -> osmi.Empty
-	76,  // 123: osmi.OsmiService.CreatePaymentIntent:output_type -> osmi.PaymentIntentResponse
-	78,  // 124: osmi.OsmiService.CreatePayment:output_type -> osmi.PaymentProcessingResponse
-	4,   // 125: osmi.OsmiService.HandleWebhook:output_type -> osmi.Empty
-	5,   // 126: osmi.OsmiService.HealthCheck:output_type -> osmi.HealthResponse
-	71,  // 127: osmi.OsmiService.CreateOrder:output_type -> osmi.OrderResponse
-	69,  // 128: osmi.OsmiService.CheckCheckoutAttemptRelease:output_type -> osmi.CheckCheckoutAttemptReleaseResponse
-	74,  // 129: osmi.OsmiService.GetOrderConfirmation:output_type -> osmi.OrderConfirmationResponse
-	88,  // 130: osmi.OsmiService.SubmitTicketRefund:output_type -> osmi.TicketRefundResponse
-	88,  // 131: osmi.OsmiService.GetTicketRefund:output_type -> osmi.TicketRefundResponse
-	4,   // 132: osmi.OsmiService.StartRefundGuestAccess:output_type -> osmi.Empty
-	101, // 133: osmi.OsmiService.VerifyRefundGuestAccess:output_type -> osmi.VerifyRefundGuestAccessResponse
-	91,  // 134: osmi.OsmiService.ListRefundEligibleTickets:output_type -> osmi.ListRefundEligibleTicketsResponse
-	88,  // 135: osmi.OsmiService.ApproveTicketRefund:output_type -> osmi.TicketRefundResponse
-	88,  // 136: osmi.OsmiService.RejectTicketRefund:output_type -> osmi.TicketRefundResponse
-	88,  // 137: osmi.OsmiService.ProcessTicketRefund:output_type -> osmi.TicketRefundResponse
-	95,  // 138: osmi.OsmiService.ListTicketRefundQueue:output_type -> osmi.ListTicketRefundQueueResponse
-	4,   // 139: osmi.OsmiService.ResolveExternalTicketRefund:output_type -> osmi.Empty
-	88,  // 140: osmi.OsmiService.ResolveLinkedTicketRefund:output_type -> osmi.TicketRefundResponse
-	50,  // 141: osmi.OsmiService.Login:output_type -> osmi.LoginResponse
-	4,   // 142: osmi.OsmiService.Logout:output_type -> osmi.Empty
-	53,  // 143: osmi.OsmiService.RefreshToken:output_type -> osmi.RefreshTokenResponse
-	48,  // 144: osmi.OsmiService.CreateUser:output_type -> osmi.UserResponse
-	48,  // 145: osmi.OsmiService.GetUser:output_type -> osmi.UserResponse
-	48,  // 146: osmi.OsmiService.UpdateUser:output_type -> osmi.UserResponse
-	4,   // 147: osmi.OsmiService.DeleteUser:output_type -> osmi.Empty
-	66,  // 148: osmi.OsmiService.ListUsers:output_type -> osmi.UserListResponse
-	81,  // 149: osmi.OsmiService.ListMyOrganizers:output_type -> osmi.MyOrganizerListResponse
-	38,  // 150: osmi.OsmiService.CreateCustomer:output_type -> osmi.CustomerResponse
-	38,  // 151: osmi.OsmiService.GetCustomer:output_type -> osmi.CustomerResponse
-	38,  // 152: osmi.OsmiService.UpdateCustomer:output_type -> osmi.CustomerResponse
-	39,  // 153: osmi.OsmiService.ListCustomers:output_type -> osmi.CustomerListResponse
-	40,  // 154: osmi.OsmiService.GetCustomerStats:output_type -> osmi.CustomerStatsResponse
-	21,  // 155: osmi.OsmiService.GetCustomerTickets:output_type -> osmi.TicketListResponse
-	59,  // 156: osmi.OsmiService.CreateEvent:output_type -> osmi.EventResponse
-	59,  // 157: osmi.OsmiService.GetEvent:output_type -> osmi.EventResponse
-	60,  // 158: osmi.OsmiService.ListEvents:output_type -> osmi.EventListResponse
-	59,  // 159: osmi.OsmiService.UpdateEvent:output_type -> osmi.EventResponse
-	63,  // 160: osmi.OsmiService.CreateCategory:output_type -> osmi.CategoryResponse
-	64,  // 161: osmi.OsmiService.GetEventCategories:output_type -> osmi.CategoryListResponse
-	29,  // 162: osmi.OsmiService.CreateTicketType:output_type -> osmi.TicketTypeResponse
-	29,  // 163: osmi.OsmiService.GetTicketType:output_type -> osmi.TicketTypeResponse
-	30,  // 164: osmi.OsmiService.ListTicketTypes:output_type -> osmi.TicketTypeListResponse
-	29,  // 165: osmi.OsmiService.UpdateTicketType:output_type -> osmi.TicketTypeResponse
-	4,   // 166: osmi.OsmiService.DeleteTicketType:output_type -> osmi.Empty
-	8,   // 167: osmi.OsmiService.ListCheckInEvents:output_type -> osmi.ListCheckInEventsResponse
-	10,  // 168: osmi.OsmiService.ValidateTicketCredential:output_type -> osmi.ValidateTicketCredentialResponse
-	20,  // 169: osmi.OsmiService.ReserveTicket:output_type -> osmi.TicketResponse
-	13,  // 170: osmi.OsmiService.CheckInTicket:output_type -> osmi.CheckInTicketResponse
-	20,  // 171: osmi.OsmiService.TransferTicket:output_type -> osmi.TicketResponse
-	21,  // 172: osmi.OsmiService.ListTickets:output_type -> osmi.TicketListResponse
-	21,  // 173: osmi.OsmiService.GetUserTickets:output_type -> osmi.TicketListResponse
-	20,  // 174: osmi.OsmiService.UpdateTicketStatus:output_type -> osmi.TicketResponse
-	20,  // 175: osmi.OsmiService.UpdateTicket:output_type -> osmi.TicketResponse
-	20,  // 176: osmi.OsmiService.GetTicketDetails:output_type -> osmi.TicketResponse
-	22,  // 177: osmi.OsmiService.GetTicketStats:output_type -> osmi.TicketStatsResponse
-	23,  // 178: osmi.OsmiService.ExpireReservations:output_type -> osmi.ExpireReservationsResponse
-	123, // [123:179] is the sub-list for method output_type
-	67,  // [67:123] is the sub-list for method input_type
+	97,  // 84: osmi.OsmiService.ClaimExternalTicketRefundReview:input_type -> osmi.ClaimExternalTicketRefundReviewRequest
+	98,  // 85: osmi.OsmiService.ResolveLinkedTicketRefund:input_type -> osmi.ResolveLinkedTicketRefundRequest
+	49,  // 86: osmi.OsmiService.Login:input_type -> osmi.LoginRequest
+	51,  // 87: osmi.OsmiService.Logout:input_type -> osmi.LogoutRequest
+	52,  // 88: osmi.OsmiService.RefreshToken:input_type -> osmi.RefreshTokenRequest
+	42,  // 89: osmi.OsmiService.CreateUser:input_type -> osmi.CreateUserRequest
+	43,  // 90: osmi.OsmiService.GetUser:input_type -> osmi.GetUserRequest
+	44,  // 91: osmi.OsmiService.UpdateUser:input_type -> osmi.UpdateUserRequest
+	45,  // 92: osmi.OsmiService.DeleteUser:input_type -> osmi.DeleteUserRequest
+	65,  // 93: osmi.OsmiService.ListUsers:input_type -> osmi.ListUsersRequest
+	4,   // 94: osmi.OsmiService.ListMyOrganizers:input_type -> osmi.Empty
+	31,  // 95: osmi.OsmiService.CreateCustomer:input_type -> osmi.CreateCustomerRequest
+	32,  // 96: osmi.OsmiService.GetCustomer:input_type -> osmi.GetCustomerRequest
+	33,  // 97: osmi.OsmiService.UpdateCustomer:input_type -> osmi.UpdateCustomerRequest
+	35,  // 98: osmi.OsmiService.ListCustomers:input_type -> osmi.ListCustomersRequest
+	4,   // 99: osmi.OsmiService.GetCustomerStats:input_type -> osmi.Empty
+	36,  // 100: osmi.OsmiService.GetCustomerTickets:input_type -> osmi.GetCustomerTicketsRequest
+	54,  // 101: osmi.OsmiService.CreateEvent:input_type -> osmi.CreateEventRequest
+	55,  // 102: osmi.OsmiService.GetEvent:input_type -> osmi.GetEventRequest
+	57,  // 103: osmi.OsmiService.ListEvents:input_type -> osmi.ListEventsRequest
+	56,  // 104: osmi.OsmiService.UpdateEvent:input_type -> osmi.UpdateEventRequest
+	61,  // 105: osmi.OsmiService.CreateCategory:input_type -> osmi.CreateCategoryRequest
+	62,  // 106: osmi.OsmiService.GetEventCategories:input_type -> osmi.GetEventCategoriesRequest
+	24,  // 107: osmi.OsmiService.CreateTicketType:input_type -> osmi.CreateTicketTypeRequest
+	25,  // 108: osmi.OsmiService.GetTicketType:input_type -> osmi.GetTicketTypeRequest
+	26,  // 109: osmi.OsmiService.ListTicketTypes:input_type -> osmi.ListTicketTypesRequest
+	27,  // 110: osmi.OsmiService.UpdateTicketType:input_type -> osmi.UpdateTicketTypeRequest
+	28,  // 111: osmi.OsmiService.DeleteTicketType:input_type -> osmi.DeleteTicketTypeRequest
+	6,   // 112: osmi.OsmiService.ListCheckInEvents:input_type -> osmi.ListCheckInEventsRequest
+	9,   // 113: osmi.OsmiService.ValidateTicketCredential:input_type -> osmi.ValidateTicketCredentialRequest
+	11,  // 114: osmi.OsmiService.ReserveTicket:input_type -> osmi.ReserveTicketRequest
+	12,  // 115: osmi.OsmiService.CheckInTicket:input_type -> osmi.CheckInTicketRequest
+	14,  // 116: osmi.OsmiService.TransferTicket:input_type -> osmi.TransferTicketRequest
+	15,  // 117: osmi.OsmiService.ListTickets:input_type -> osmi.ListTicketsRequest
+	46,  // 118: osmi.OsmiService.GetUserTickets:input_type -> osmi.GetUserTicketsRequest
+	17,  // 119: osmi.OsmiService.UpdateTicketStatus:input_type -> osmi.UpdateTicketStatusRequest
+	16,  // 120: osmi.OsmiService.UpdateTicket:input_type -> osmi.UpdateTicketRequest
+	18,  // 121: osmi.OsmiService.GetTicketDetails:input_type -> osmi.GetTicketRequest
+	19,  // 122: osmi.OsmiService.GetTicketStats:input_type -> osmi.GetTicketStatsRequest
+	4,   // 123: osmi.OsmiService.ExpireReservations:input_type -> osmi.Empty
+	76,  // 124: osmi.OsmiService.CreatePaymentIntent:output_type -> osmi.PaymentIntentResponse
+	78,  // 125: osmi.OsmiService.CreatePayment:output_type -> osmi.PaymentProcessingResponse
+	4,   // 126: osmi.OsmiService.HandleWebhook:output_type -> osmi.Empty
+	5,   // 127: osmi.OsmiService.HealthCheck:output_type -> osmi.HealthResponse
+	71,  // 128: osmi.OsmiService.CreateOrder:output_type -> osmi.OrderResponse
+	69,  // 129: osmi.OsmiService.CheckCheckoutAttemptRelease:output_type -> osmi.CheckCheckoutAttemptReleaseResponse
+	74,  // 130: osmi.OsmiService.GetOrderConfirmation:output_type -> osmi.OrderConfirmationResponse
+	88,  // 131: osmi.OsmiService.SubmitTicketRefund:output_type -> osmi.TicketRefundResponse
+	88,  // 132: osmi.OsmiService.GetTicketRefund:output_type -> osmi.TicketRefundResponse
+	4,   // 133: osmi.OsmiService.StartRefundGuestAccess:output_type -> osmi.Empty
+	102, // 134: osmi.OsmiService.VerifyRefundGuestAccess:output_type -> osmi.VerifyRefundGuestAccessResponse
+	91,  // 135: osmi.OsmiService.ListRefundEligibleTickets:output_type -> osmi.ListRefundEligibleTicketsResponse
+	88,  // 136: osmi.OsmiService.ApproveTicketRefund:output_type -> osmi.TicketRefundResponse
+	88,  // 137: osmi.OsmiService.RejectTicketRefund:output_type -> osmi.TicketRefundResponse
+	88,  // 138: osmi.OsmiService.ProcessTicketRefund:output_type -> osmi.TicketRefundResponse
+	95,  // 139: osmi.OsmiService.ListTicketRefundQueue:output_type -> osmi.ListTicketRefundQueueResponse
+	4,   // 140: osmi.OsmiService.ResolveExternalTicketRefund:output_type -> osmi.Empty
+	4,   // 141: osmi.OsmiService.ClaimExternalTicketRefundReview:output_type -> osmi.Empty
+	88,  // 142: osmi.OsmiService.ResolveLinkedTicketRefund:output_type -> osmi.TicketRefundResponse
+	50,  // 143: osmi.OsmiService.Login:output_type -> osmi.LoginResponse
+	4,   // 144: osmi.OsmiService.Logout:output_type -> osmi.Empty
+	53,  // 145: osmi.OsmiService.RefreshToken:output_type -> osmi.RefreshTokenResponse
+	48,  // 146: osmi.OsmiService.CreateUser:output_type -> osmi.UserResponse
+	48,  // 147: osmi.OsmiService.GetUser:output_type -> osmi.UserResponse
+	48,  // 148: osmi.OsmiService.UpdateUser:output_type -> osmi.UserResponse
+	4,   // 149: osmi.OsmiService.DeleteUser:output_type -> osmi.Empty
+	66,  // 150: osmi.OsmiService.ListUsers:output_type -> osmi.UserListResponse
+	81,  // 151: osmi.OsmiService.ListMyOrganizers:output_type -> osmi.MyOrganizerListResponse
+	38,  // 152: osmi.OsmiService.CreateCustomer:output_type -> osmi.CustomerResponse
+	38,  // 153: osmi.OsmiService.GetCustomer:output_type -> osmi.CustomerResponse
+	38,  // 154: osmi.OsmiService.UpdateCustomer:output_type -> osmi.CustomerResponse
+	39,  // 155: osmi.OsmiService.ListCustomers:output_type -> osmi.CustomerListResponse
+	40,  // 156: osmi.OsmiService.GetCustomerStats:output_type -> osmi.CustomerStatsResponse
+	21,  // 157: osmi.OsmiService.GetCustomerTickets:output_type -> osmi.TicketListResponse
+	59,  // 158: osmi.OsmiService.CreateEvent:output_type -> osmi.EventResponse
+	59,  // 159: osmi.OsmiService.GetEvent:output_type -> osmi.EventResponse
+	60,  // 160: osmi.OsmiService.ListEvents:output_type -> osmi.EventListResponse
+	59,  // 161: osmi.OsmiService.UpdateEvent:output_type -> osmi.EventResponse
+	63,  // 162: osmi.OsmiService.CreateCategory:output_type -> osmi.CategoryResponse
+	64,  // 163: osmi.OsmiService.GetEventCategories:output_type -> osmi.CategoryListResponse
+	29,  // 164: osmi.OsmiService.CreateTicketType:output_type -> osmi.TicketTypeResponse
+	29,  // 165: osmi.OsmiService.GetTicketType:output_type -> osmi.TicketTypeResponse
+	30,  // 166: osmi.OsmiService.ListTicketTypes:output_type -> osmi.TicketTypeListResponse
+	29,  // 167: osmi.OsmiService.UpdateTicketType:output_type -> osmi.TicketTypeResponse
+	4,   // 168: osmi.OsmiService.DeleteTicketType:output_type -> osmi.Empty
+	8,   // 169: osmi.OsmiService.ListCheckInEvents:output_type -> osmi.ListCheckInEventsResponse
+	10,  // 170: osmi.OsmiService.ValidateTicketCredential:output_type -> osmi.ValidateTicketCredentialResponse
+	20,  // 171: osmi.OsmiService.ReserveTicket:output_type -> osmi.TicketResponse
+	13,  // 172: osmi.OsmiService.CheckInTicket:output_type -> osmi.CheckInTicketResponse
+	20,  // 173: osmi.OsmiService.TransferTicket:output_type -> osmi.TicketResponse
+	21,  // 174: osmi.OsmiService.ListTickets:output_type -> osmi.TicketListResponse
+	21,  // 175: osmi.OsmiService.GetUserTickets:output_type -> osmi.TicketListResponse
+	20,  // 176: osmi.OsmiService.UpdateTicketStatus:output_type -> osmi.TicketResponse
+	20,  // 177: osmi.OsmiService.UpdateTicket:output_type -> osmi.TicketResponse
+	20,  // 178: osmi.OsmiService.GetTicketDetails:output_type -> osmi.TicketResponse
+	22,  // 179: osmi.OsmiService.GetTicketStats:output_type -> osmi.TicketStatsResponse
+	23,  // 180: osmi.OsmiService.ExpireReservations:output_type -> osmi.ExpireReservationsResponse
+	124, // [124:181] is the sub-list for method output_type
+	67,  // [67:124] is the sub-list for method input_type
 	67,  // [67:67] is the sub-list for extension type_name
 	67,  // [67:67] is the sub-list for extension extendee
 	0,   // [0:67] is the sub-list for field type_name
@@ -9224,7 +9283,7 @@ func file_osmi_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_osmi_proto_rawDesc), len(file_osmi_proto_rawDesc)),
 			NumEnums:      4,
-			NumMessages:   100,
+			NumMessages:   101,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

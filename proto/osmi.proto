@@ -100,6 +100,9 @@ service OsmiService {
   rpc ResolveExternalTicketRefund(ResolveExternalTicketRefundRequest) returns (Empty) {
     option (google.api.http) = { post: "/v1/refund-requests/external/resolve" body: "*" };
   }
+  rpc ClaimExternalTicketRefundReview(ClaimExternalTicketRefundReviewRequest) returns (Empty) {
+    option (google.api.http) = { post: "/v1/refund-requests/external/claim" body: "*" };
+  }
   rpc ResolveLinkedTicketRefund(ResolveLinkedTicketRefundRequest) returns (TicketRefundResponse) {
     option (google.api.http) = { post: "/v1/refund-requests/{folio}/resolve" body: "*" };
   }
@@ -1276,6 +1279,11 @@ message ResolveExternalTicketRefundRequest {
   string provider_refund_id = 1;
   repeated string ticket_ids = 2;
   string explanation = 3;
+}
+
+message ClaimExternalTicketRefundReviewRequest {
+  string provider_refund_id = 1;
+  string reason = 2;
 }
 
 message ResolveLinkedTicketRefundRequest {
