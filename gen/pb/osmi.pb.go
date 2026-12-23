@@ -3640,6 +3640,58 @@ func (x *CreateUserRequest) GetRole() string {
 	return ""
 }
 
+type ConfirmCustomerRegistrationRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Email         string                 `protobuf:"bytes,1,opt,name=email,proto3" json:"email,omitempty"`
+	Code          string                 `protobuf:"bytes,2,opt,name=code,proto3" json:"code,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ConfirmCustomerRegistrationRequest) Reset() {
+	*x = ConfirmCustomerRegistrationRequest{}
+	mi := &file_osmi_proto_msgTypes[39]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ConfirmCustomerRegistrationRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ConfirmCustomerRegistrationRequest) ProtoMessage() {}
+
+func (x *ConfirmCustomerRegistrationRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_osmi_proto_msgTypes[39]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ConfirmCustomerRegistrationRequest.ProtoReflect.Descriptor instead.
+func (*ConfirmCustomerRegistrationRequest) Descriptor() ([]byte, []int) {
+	return file_osmi_proto_rawDescGZIP(), []int{39}
+}
+
+func (x *ConfirmCustomerRegistrationRequest) GetEmail() string {
+	if x != nil {
+		return x.Email
+	}
+	return ""
+}
+
+func (x *ConfirmCustomerRegistrationRequest) GetCode() string {
+	if x != nil {
+		return x.Code
+	}
+	return ""
+}
+
 type GetUserRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	UserId        string                 `protobuf:"bytes,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
@@ -3649,7 +3701,7 @@ type GetUserRequest struct {
 
 func (x *GetUserRequest) Reset() {
 	*x = GetUserRequest{}
-	mi := &file_osmi_proto_msgTypes[39]
+	mi := &file_osmi_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3661,7 +3713,7 @@ func (x *GetUserRequest) String() string {
 func (*GetUserRequest) ProtoMessage() {}
 
 func (x *GetUserRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_osmi_proto_msgTypes[39]
+	mi := &file_osmi_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3674,7 +3726,7 @@ func (x *GetUserRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetUserRequest.ProtoReflect.Descriptor instead.
 func (*GetUserRequest) Descriptor() ([]byte, []int) {
-	return file_osmi_proto_rawDescGZIP(), []int{39}
+	return file_osmi_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *GetUserRequest) GetUserId() string {
@@ -3700,7 +3752,7 @@ type UpdateUserRequest struct {
 
 func (x *UpdateUserRequest) Reset() {
 	*x = UpdateUserRequest{}
-	mi := &file_osmi_proto_msgTypes[40]
+	mi := &file_osmi_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3712,7 +3764,7 @@ func (x *UpdateUserRequest) String() string {
 func (*UpdateUserRequest) ProtoMessage() {}
 
 func (x *UpdateUserRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_osmi_proto_msgTypes[40]
+	mi := &file_osmi_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3725,7 +3777,7 @@ func (x *UpdateUserRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateUserRequest.ProtoReflect.Descriptor instead.
 func (*UpdateUserRequest) Descriptor() ([]byte, []int) {
-	return file_osmi_proto_rawDescGZIP(), []int{40}
+	return file_osmi_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *UpdateUserRequest) GetUserId() string {
@@ -3793,7 +3845,7 @@ type DeleteUserRequest struct {
 
 func (x *DeleteUserRequest) Reset() {
 	*x = DeleteUserRequest{}
-	mi := &file_osmi_proto_msgTypes[41]
+	mi := &file_osmi_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3805,7 +3857,7 @@ func (x *DeleteUserRequest) String() string {
 func (*DeleteUserRequest) ProtoMessage() {}
 
 func (x *DeleteUserRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_osmi_proto_msgTypes[41]
+	mi := &file_osmi_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3818,7 +3870,7 @@ func (x *DeleteUserRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteUserRequest.ProtoReflect.Descriptor instead.
 func (*DeleteUserRequest) Descriptor() ([]byte, []int) {
-	return file_osmi_proto_rawDescGZIP(), []int{41}
+	return file_osmi_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *DeleteUserRequest) GetUserId() string {
@@ -3837,7 +3889,7 @@ type GetUserTicketsRequest struct {
 
 func (x *GetUserTicketsRequest) Reset() {
 	*x = GetUserTicketsRequest{}
-	mi := &file_osmi_proto_msgTypes[42]
+	mi := &file_osmi_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3849,7 +3901,7 @@ func (x *GetUserTicketsRequest) String() string {
 func (*GetUserTicketsRequest) ProtoMessage() {}
 
 func (x *GetUserTicketsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_osmi_proto_msgTypes[42]
+	mi := &file_osmi_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3862,7 +3914,7 @@ func (x *GetUserTicketsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetUserTicketsRequest.ProtoReflect.Descriptor instead.
 func (*GetUserTicketsRequest) Descriptor() ([]byte, []int) {
-	return file_osmi_proto_rawDescGZIP(), []int{42}
+	return file_osmi_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *GetUserTicketsRequest) GetUserId() string {
@@ -3881,7 +3933,7 @@ type UserLookup struct {
 
 func (x *UserLookup) Reset() {
 	*x = UserLookup{}
-	mi := &file_osmi_proto_msgTypes[43]
+	mi := &file_osmi_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3893,7 +3945,7 @@ func (x *UserLookup) String() string {
 func (*UserLookup) ProtoMessage() {}
 
 func (x *UserLookup) ProtoReflect() protoreflect.Message {
-	mi := &file_osmi_proto_msgTypes[43]
+	mi := &file_osmi_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3906,7 +3958,7 @@ func (x *UserLookup) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserLookup.ProtoReflect.Descriptor instead.
 func (*UserLookup) Descriptor() ([]byte, []int) {
-	return file_osmi_proto_rawDescGZIP(), []int{43}
+	return file_osmi_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *UserLookup) GetUserId() string {
@@ -3930,7 +3982,7 @@ type UserResponse struct {
 
 func (x *UserResponse) Reset() {
 	*x = UserResponse{}
-	mi := &file_osmi_proto_msgTypes[44]
+	mi := &file_osmi_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3942,7 +3994,7 @@ func (x *UserResponse) String() string {
 func (*UserResponse) ProtoMessage() {}
 
 func (x *UserResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_osmi_proto_msgTypes[44]
+	mi := &file_osmi_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3955,7 +4007,7 @@ func (x *UserResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserResponse.ProtoReflect.Descriptor instead.
 func (*UserResponse) Descriptor() ([]byte, []int) {
-	return file_osmi_proto_rawDescGZIP(), []int{44}
+	return file_osmi_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *UserResponse) GetUserId() string {
@@ -4011,7 +4063,7 @@ type LoginRequest struct {
 
 func (x *LoginRequest) Reset() {
 	*x = LoginRequest{}
-	mi := &file_osmi_proto_msgTypes[45]
+	mi := &file_osmi_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4023,7 +4075,7 @@ func (x *LoginRequest) String() string {
 func (*LoginRequest) ProtoMessage() {}
 
 func (x *LoginRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_osmi_proto_msgTypes[45]
+	mi := &file_osmi_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4036,7 +4088,7 @@ func (x *LoginRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LoginRequest.ProtoReflect.Descriptor instead.
 func (*LoginRequest) Descriptor() ([]byte, []int) {
-	return file_osmi_proto_rawDescGZIP(), []int{45}
+	return file_osmi_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *LoginRequest) GetEmail() string {
@@ -4065,7 +4117,7 @@ type LoginResponse struct {
 
 func (x *LoginResponse) Reset() {
 	*x = LoginResponse{}
-	mi := &file_osmi_proto_msgTypes[46]
+	mi := &file_osmi_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4077,7 +4129,7 @@ func (x *LoginResponse) String() string {
 func (*LoginResponse) ProtoMessage() {}
 
 func (x *LoginResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_osmi_proto_msgTypes[46]
+	mi := &file_osmi_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4090,7 +4142,7 @@ func (x *LoginResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LoginResponse.ProtoReflect.Descriptor instead.
 func (*LoginResponse) Descriptor() ([]byte, []int) {
-	return file_osmi_proto_rawDescGZIP(), []int{46}
+	return file_osmi_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *LoginResponse) GetToken() string {
@@ -4130,7 +4182,7 @@ type LogoutRequest struct {
 
 func (x *LogoutRequest) Reset() {
 	*x = LogoutRequest{}
-	mi := &file_osmi_proto_msgTypes[47]
+	mi := &file_osmi_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4142,7 +4194,7 @@ func (x *LogoutRequest) String() string {
 func (*LogoutRequest) ProtoMessage() {}
 
 func (x *LogoutRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_osmi_proto_msgTypes[47]
+	mi := &file_osmi_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4155,7 +4207,7 @@ func (x *LogoutRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LogoutRequest.ProtoReflect.Descriptor instead.
 func (*LogoutRequest) Descriptor() ([]byte, []int) {
-	return file_osmi_proto_rawDescGZIP(), []int{47}
+	return file_osmi_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *LogoutRequest) GetToken() string {
@@ -4174,7 +4226,7 @@ type RefreshTokenRequest struct {
 
 func (x *RefreshTokenRequest) Reset() {
 	*x = RefreshTokenRequest{}
-	mi := &file_osmi_proto_msgTypes[48]
+	mi := &file_osmi_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4186,7 +4238,7 @@ func (x *RefreshTokenRequest) String() string {
 func (*RefreshTokenRequest) ProtoMessage() {}
 
 func (x *RefreshTokenRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_osmi_proto_msgTypes[48]
+	mi := &file_osmi_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4199,7 +4251,7 @@ func (x *RefreshTokenRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RefreshTokenRequest.ProtoReflect.Descriptor instead.
 func (*RefreshTokenRequest) Descriptor() ([]byte, []int) {
-	return file_osmi_proto_rawDescGZIP(), []int{48}
+	return file_osmi_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *RefreshTokenRequest) GetRefreshToken() string {
@@ -4220,7 +4272,7 @@ type RefreshTokenResponse struct {
 
 func (x *RefreshTokenResponse) Reset() {
 	*x = RefreshTokenResponse{}
-	mi := &file_osmi_proto_msgTypes[49]
+	mi := &file_osmi_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4232,7 +4284,7 @@ func (x *RefreshTokenResponse) String() string {
 func (*RefreshTokenResponse) ProtoMessage() {}
 
 func (x *RefreshTokenResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_osmi_proto_msgTypes[49]
+	mi := &file_osmi_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4245,7 +4297,7 @@ func (x *RefreshTokenResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RefreshTokenResponse.ProtoReflect.Descriptor instead.
 func (*RefreshTokenResponse) Descriptor() ([]byte, []int) {
-	return file_osmi_proto_rawDescGZIP(), []int{49}
+	return file_osmi_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *RefreshTokenResponse) GetToken() string {
@@ -4308,7 +4360,7 @@ type CreateEventRequest struct {
 
 func (x *CreateEventRequest) Reset() {
 	*x = CreateEventRequest{}
-	mi := &file_osmi_proto_msgTypes[50]
+	mi := &file_osmi_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4320,7 +4372,7 @@ func (x *CreateEventRequest) String() string {
 func (*CreateEventRequest) ProtoMessage() {}
 
 func (x *CreateEventRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_osmi_proto_msgTypes[50]
+	mi := &file_osmi_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4333,7 +4385,7 @@ func (x *CreateEventRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateEventRequest.ProtoReflect.Descriptor instead.
 func (*CreateEventRequest) Descriptor() ([]byte, []int) {
-	return file_osmi_proto_rawDescGZIP(), []int{50}
+	return file_osmi_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *CreateEventRequest) GetName() string {
@@ -4555,7 +4607,7 @@ type GetEventRequest struct {
 
 func (x *GetEventRequest) Reset() {
 	*x = GetEventRequest{}
-	mi := &file_osmi_proto_msgTypes[51]
+	mi := &file_osmi_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4567,7 +4619,7 @@ func (x *GetEventRequest) String() string {
 func (*GetEventRequest) ProtoMessage() {}
 
 func (x *GetEventRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_osmi_proto_msgTypes[51]
+	mi := &file_osmi_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4580,7 +4632,7 @@ func (x *GetEventRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetEventRequest.ProtoReflect.Descriptor instead.
 func (*GetEventRequest) Descriptor() ([]byte, []int) {
-	return file_osmi_proto_rawDescGZIP(), []int{51}
+	return file_osmi_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *GetEventRequest) GetPublicId() string {
@@ -4611,7 +4663,7 @@ type UpdateEventRequest struct {
 
 func (x *UpdateEventRequest) Reset() {
 	*x = UpdateEventRequest{}
-	mi := &file_osmi_proto_msgTypes[52]
+	mi := &file_osmi_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4623,7 +4675,7 @@ func (x *UpdateEventRequest) String() string {
 func (*UpdateEventRequest) ProtoMessage() {}
 
 func (x *UpdateEventRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_osmi_proto_msgTypes[52]
+	mi := &file_osmi_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4636,7 +4688,7 @@ func (x *UpdateEventRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateEventRequest.ProtoReflect.Descriptor instead.
 func (*UpdateEventRequest) Descriptor() ([]byte, []int) {
-	return file_osmi_proto_rawDescGZIP(), []int{52}
+	return file_osmi_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *UpdateEventRequest) GetPublicId() string {
@@ -4751,7 +4803,7 @@ type ListEventsRequest struct {
 
 func (x *ListEventsRequest) Reset() {
 	*x = ListEventsRequest{}
-	mi := &file_osmi_proto_msgTypes[53]
+	mi := &file_osmi_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4763,7 +4815,7 @@ func (x *ListEventsRequest) String() string {
 func (*ListEventsRequest) ProtoMessage() {}
 
 func (x *ListEventsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_osmi_proto_msgTypes[53]
+	mi := &file_osmi_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4776,7 +4828,7 @@ func (x *ListEventsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListEventsRequest.ProtoReflect.Descriptor instead.
 func (*ListEventsRequest) Descriptor() ([]byte, []int) {
-	return file_osmi_proto_rawDescGZIP(), []int{53}
+	return file_osmi_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *ListEventsRequest) GetName() string {
@@ -4879,7 +4931,7 @@ type EventLookup struct {
 
 func (x *EventLookup) Reset() {
 	*x = EventLookup{}
-	mi := &file_osmi_proto_msgTypes[54]
+	mi := &file_osmi_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4891,7 +4943,7 @@ func (x *EventLookup) String() string {
 func (*EventLookup) ProtoMessage() {}
 
 func (x *EventLookup) ProtoReflect() protoreflect.Message {
-	mi := &file_osmi_proto_msgTypes[54]
+	mi := &file_osmi_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4904,7 +4956,7 @@ func (x *EventLookup) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EventLookup.ProtoReflect.Descriptor instead.
 func (*EventLookup) Descriptor() ([]byte, []int) {
-	return file_osmi_proto_rawDescGZIP(), []int{54}
+	return file_osmi_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *EventLookup) GetPublicId() string {
@@ -4944,7 +4996,7 @@ type EventResponse struct {
 
 func (x *EventResponse) Reset() {
 	*x = EventResponse{}
-	mi := &file_osmi_proto_msgTypes[55]
+	mi := &file_osmi_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4956,7 +5008,7 @@ func (x *EventResponse) String() string {
 func (*EventResponse) ProtoMessage() {}
 
 func (x *EventResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_osmi_proto_msgTypes[55]
+	mi := &file_osmi_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4969,7 +5021,7 @@ func (x *EventResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EventResponse.ProtoReflect.Descriptor instead.
 func (*EventResponse) Descriptor() ([]byte, []int) {
-	return file_osmi_proto_rawDescGZIP(), []int{55}
+	return file_osmi_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *EventResponse) GetPublicId() string {
@@ -5139,7 +5191,7 @@ type EventListResponse struct {
 
 func (x *EventListResponse) Reset() {
 	*x = EventListResponse{}
-	mi := &file_osmi_proto_msgTypes[56]
+	mi := &file_osmi_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5151,7 +5203,7 @@ func (x *EventListResponse) String() string {
 func (*EventListResponse) ProtoMessage() {}
 
 func (x *EventListResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_osmi_proto_msgTypes[56]
+	mi := &file_osmi_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5164,7 +5216,7 @@ func (x *EventListResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EventListResponse.ProtoReflect.Descriptor instead.
 func (*EventListResponse) Descriptor() ([]byte, []int) {
-	return file_osmi_proto_rawDescGZIP(), []int{56}
+	return file_osmi_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *EventListResponse) GetEvents() []*EventResponse {
@@ -5215,7 +5267,7 @@ type CreateCategoryRequest struct {
 
 func (x *CreateCategoryRequest) Reset() {
 	*x = CreateCategoryRequest{}
-	mi := &file_osmi_proto_msgTypes[57]
+	mi := &file_osmi_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5227,7 +5279,7 @@ func (x *CreateCategoryRequest) String() string {
 func (*CreateCategoryRequest) ProtoMessage() {}
 
 func (x *CreateCategoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_osmi_proto_msgTypes[57]
+	mi := &file_osmi_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5240,7 +5292,7 @@ func (x *CreateCategoryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateCategoryRequest.ProtoReflect.Descriptor instead.
 func (*CreateCategoryRequest) Descriptor() ([]byte, []int) {
-	return file_osmi_proto_rawDescGZIP(), []int{57}
+	return file_osmi_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *CreateCategoryRequest) GetEventId() string {
@@ -5280,7 +5332,7 @@ type GetEventCategoriesRequest struct {
 
 func (x *GetEventCategoriesRequest) Reset() {
 	*x = GetEventCategoriesRequest{}
-	mi := &file_osmi_proto_msgTypes[58]
+	mi := &file_osmi_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5292,7 +5344,7 @@ func (x *GetEventCategoriesRequest) String() string {
 func (*GetEventCategoriesRequest) ProtoMessage() {}
 
 func (x *GetEventCategoriesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_osmi_proto_msgTypes[58]
+	mi := &file_osmi_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5305,7 +5357,7 @@ func (x *GetEventCategoriesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetEventCategoriesRequest.ProtoReflect.Descriptor instead.
 func (*GetEventCategoriesRequest) Descriptor() ([]byte, []int) {
-	return file_osmi_proto_rawDescGZIP(), []int{58}
+	return file_osmi_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *GetEventCategoriesRequest) GetPublicId() string {
@@ -5330,7 +5382,7 @@ type CategoryResponse struct {
 
 func (x *CategoryResponse) Reset() {
 	*x = CategoryResponse{}
-	mi := &file_osmi_proto_msgTypes[59]
+	mi := &file_osmi_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5342,7 +5394,7 @@ func (x *CategoryResponse) String() string {
 func (*CategoryResponse) ProtoMessage() {}
 
 func (x *CategoryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_osmi_proto_msgTypes[59]
+	mi := &file_osmi_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5355,7 +5407,7 @@ func (x *CategoryResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CategoryResponse.ProtoReflect.Descriptor instead.
 func (*CategoryResponse) Descriptor() ([]byte, []int) {
-	return file_osmi_proto_rawDescGZIP(), []int{59}
+	return file_osmi_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *CategoryResponse) GetPublicId() string {
@@ -5418,7 +5470,7 @@ type CategoryListResponse struct {
 
 func (x *CategoryListResponse) Reset() {
 	*x = CategoryListResponse{}
-	mi := &file_osmi_proto_msgTypes[60]
+	mi := &file_osmi_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5430,7 +5482,7 @@ func (x *CategoryListResponse) String() string {
 func (*CategoryListResponse) ProtoMessage() {}
 
 func (x *CategoryListResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_osmi_proto_msgTypes[60]
+	mi := &file_osmi_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5443,7 +5495,7 @@ func (x *CategoryListResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CategoryListResponse.ProtoReflect.Descriptor instead.
 func (*CategoryListResponse) Descriptor() ([]byte, []int) {
-	return file_osmi_proto_rawDescGZIP(), []int{60}
+	return file_osmi_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *CategoryListResponse) GetCategories() []*CategoryResponse {
@@ -5478,7 +5530,7 @@ type ListUsersRequest struct {
 
 func (x *ListUsersRequest) Reset() {
 	*x = ListUsersRequest{}
-	mi := &file_osmi_proto_msgTypes[61]
+	mi := &file_osmi_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5490,7 +5542,7 @@ func (x *ListUsersRequest) String() string {
 func (*ListUsersRequest) ProtoMessage() {}
 
 func (x *ListUsersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_osmi_proto_msgTypes[61]
+	mi := &file_osmi_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5503,7 +5555,7 @@ func (x *ListUsersRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListUsersRequest.ProtoReflect.Descriptor instead.
 func (*ListUsersRequest) Descriptor() ([]byte, []int) {
-	return file_osmi_proto_rawDescGZIP(), []int{61}
+	return file_osmi_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *ListUsersRequest) GetPage() int32 {
@@ -5533,7 +5585,7 @@ type UserListResponse struct {
 
 func (x *UserListResponse) Reset() {
 	*x = UserListResponse{}
-	mi := &file_osmi_proto_msgTypes[62]
+	mi := &file_osmi_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5545,7 +5597,7 @@ func (x *UserListResponse) String() string {
 func (*UserListResponse) ProtoMessage() {}
 
 func (x *UserListResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_osmi_proto_msgTypes[62]
+	mi := &file_osmi_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5558,7 +5610,7 @@ func (x *UserListResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserListResponse.ProtoReflect.Descriptor instead.
 func (*UserListResponse) Descriptor() ([]byte, []int) {
-	return file_osmi_proto_rawDescGZIP(), []int{62}
+	return file_osmi_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *UserListResponse) GetUsers() []*UserResponse {
@@ -5615,7 +5667,7 @@ type CreateOrderRequest struct {
 
 func (x *CreateOrderRequest) Reset() {
 	*x = CreateOrderRequest{}
-	mi := &file_osmi_proto_msgTypes[63]
+	mi := &file_osmi_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5627,7 +5679,7 @@ func (x *CreateOrderRequest) String() string {
 func (*CreateOrderRequest) ProtoMessage() {}
 
 func (x *CreateOrderRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_osmi_proto_msgTypes[63]
+	mi := &file_osmi_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5640,7 +5692,7 @@ func (x *CreateOrderRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateOrderRequest.ProtoReflect.Descriptor instead.
 func (*CreateOrderRequest) Descriptor() ([]byte, []int) {
-	return file_osmi_proto_rawDescGZIP(), []int{63}
+	return file_osmi_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *CreateOrderRequest) GetCustomerId() string {
@@ -5702,7 +5754,7 @@ type CheckCheckoutAttemptReleaseRequest struct {
 
 func (x *CheckCheckoutAttemptReleaseRequest) Reset() {
 	*x = CheckCheckoutAttemptReleaseRequest{}
-	mi := &file_osmi_proto_msgTypes[64]
+	mi := &file_osmi_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5714,7 +5766,7 @@ func (x *CheckCheckoutAttemptReleaseRequest) String() string {
 func (*CheckCheckoutAttemptReleaseRequest) ProtoMessage() {}
 
 func (x *CheckCheckoutAttemptReleaseRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_osmi_proto_msgTypes[64]
+	mi := &file_osmi_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5727,7 +5779,7 @@ func (x *CheckCheckoutAttemptReleaseRequest) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use CheckCheckoutAttemptReleaseRequest.ProtoReflect.Descriptor instead.
 func (*CheckCheckoutAttemptReleaseRequest) Descriptor() ([]byte, []int) {
-	return file_osmi_proto_rawDescGZIP(), []int{64}
+	return file_osmi_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *CheckCheckoutAttemptReleaseRequest) GetCheckoutAttemptId() string {
@@ -5753,7 +5805,7 @@ type CheckCheckoutAttemptReleaseResponse struct {
 
 func (x *CheckCheckoutAttemptReleaseResponse) Reset() {
 	*x = CheckCheckoutAttemptReleaseResponse{}
-	mi := &file_osmi_proto_msgTypes[65]
+	mi := &file_osmi_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5765,7 +5817,7 @@ func (x *CheckCheckoutAttemptReleaseResponse) String() string {
 func (*CheckCheckoutAttemptReleaseResponse) ProtoMessage() {}
 
 func (x *CheckCheckoutAttemptReleaseResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_osmi_proto_msgTypes[65]
+	mi := &file_osmi_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5778,7 +5830,7 @@ func (x *CheckCheckoutAttemptReleaseResponse) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use CheckCheckoutAttemptReleaseResponse.ProtoReflect.Descriptor instead.
 func (*CheckCheckoutAttemptReleaseResponse) Descriptor() ([]byte, []int) {
-	return file_osmi_proto_rawDescGZIP(), []int{65}
+	return file_osmi_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *CheckCheckoutAttemptReleaseResponse) GetSafeToStartNew() bool {
@@ -5798,7 +5850,7 @@ type OrderItem struct {
 
 func (x *OrderItem) Reset() {
 	*x = OrderItem{}
-	mi := &file_osmi_proto_msgTypes[66]
+	mi := &file_osmi_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5810,7 +5862,7 @@ func (x *OrderItem) String() string {
 func (*OrderItem) ProtoMessage() {}
 
 func (x *OrderItem) ProtoReflect() protoreflect.Message {
-	mi := &file_osmi_proto_msgTypes[66]
+	mi := &file_osmi_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5823,7 +5875,7 @@ func (x *OrderItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OrderItem.ProtoReflect.Descriptor instead.
 func (*OrderItem) Descriptor() ([]byte, []int) {
-	return file_osmi_proto_rawDescGZIP(), []int{66}
+	return file_osmi_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *OrderItem) GetTicketTypeId() string {
@@ -5857,7 +5909,7 @@ type OrderResponse struct {
 
 func (x *OrderResponse) Reset() {
 	*x = OrderResponse{}
-	mi := &file_osmi_proto_msgTypes[67]
+	mi := &file_osmi_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5869,7 +5921,7 @@ func (x *OrderResponse) String() string {
 func (*OrderResponse) ProtoMessage() {}
 
 func (x *OrderResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_osmi_proto_msgTypes[67]
+	mi := &file_osmi_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5882,7 +5934,7 @@ func (x *OrderResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OrderResponse.ProtoReflect.Descriptor instead.
 func (*OrderResponse) Descriptor() ([]byte, []int) {
-	return file_osmi_proto_rawDescGZIP(), []int{67}
+	return file_osmi_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *OrderResponse) GetPublicId() string {
@@ -5952,7 +6004,7 @@ type GetOrderConfirmationRequest struct {
 
 func (x *GetOrderConfirmationRequest) Reset() {
 	*x = GetOrderConfirmationRequest{}
-	mi := &file_osmi_proto_msgTypes[68]
+	mi := &file_osmi_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5964,7 +6016,7 @@ func (x *GetOrderConfirmationRequest) String() string {
 func (*GetOrderConfirmationRequest) ProtoMessage() {}
 
 func (x *GetOrderConfirmationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_osmi_proto_msgTypes[68]
+	mi := &file_osmi_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5977,7 +6029,7 @@ func (x *GetOrderConfirmationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetOrderConfirmationRequest.ProtoReflect.Descriptor instead.
 func (*GetOrderConfirmationRequest) Descriptor() ([]byte, []int) {
-	return file_osmi_proto_rawDescGZIP(), []int{68}
+	return file_osmi_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *GetOrderConfirmationRequest) GetOrderId() string {
@@ -6015,7 +6067,7 @@ type OrderConfirmationItem struct {
 
 func (x *OrderConfirmationItem) Reset() {
 	*x = OrderConfirmationItem{}
-	mi := &file_osmi_proto_msgTypes[69]
+	mi := &file_osmi_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6027,7 +6079,7 @@ func (x *OrderConfirmationItem) String() string {
 func (*OrderConfirmationItem) ProtoMessage() {}
 
 func (x *OrderConfirmationItem) ProtoReflect() protoreflect.Message {
-	mi := &file_osmi_proto_msgTypes[69]
+	mi := &file_osmi_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6040,7 +6092,7 @@ func (x *OrderConfirmationItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OrderConfirmationItem.ProtoReflect.Descriptor instead.
 func (*OrderConfirmationItem) Descriptor() ([]byte, []int) {
-	return file_osmi_proto_rawDescGZIP(), []int{69}
+	return file_osmi_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *OrderConfirmationItem) GetTicketTypeId() string {
@@ -6101,7 +6153,7 @@ type OrderConfirmationResponse struct {
 
 func (x *OrderConfirmationResponse) Reset() {
 	*x = OrderConfirmationResponse{}
-	mi := &file_osmi_proto_msgTypes[70]
+	mi := &file_osmi_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6113,7 +6165,7 @@ func (x *OrderConfirmationResponse) String() string {
 func (*OrderConfirmationResponse) ProtoMessage() {}
 
 func (x *OrderConfirmationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_osmi_proto_msgTypes[70]
+	mi := &file_osmi_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6126,7 +6178,7 @@ func (x *OrderConfirmationResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OrderConfirmationResponse.ProtoReflect.Descriptor instead.
 func (*OrderConfirmationResponse) Descriptor() ([]byte, []int) {
-	return file_osmi_proto_rawDescGZIP(), []int{70}
+	return file_osmi_proto_rawDescGZIP(), []int{71}
 }
 
 func (x *OrderConfirmationResponse) GetOrderId() string {
@@ -6197,7 +6249,7 @@ type CreatePaymentIntentRequest struct {
 
 func (x *CreatePaymentIntentRequest) Reset() {
 	*x = CreatePaymentIntentRequest{}
-	mi := &file_osmi_proto_msgTypes[71]
+	mi := &file_osmi_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6209,7 +6261,7 @@ func (x *CreatePaymentIntentRequest) String() string {
 func (*CreatePaymentIntentRequest) ProtoMessage() {}
 
 func (x *CreatePaymentIntentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_osmi_proto_msgTypes[71]
+	mi := &file_osmi_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6222,7 +6274,7 @@ func (x *CreatePaymentIntentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreatePaymentIntentRequest.ProtoReflect.Descriptor instead.
 func (*CreatePaymentIntentRequest) Descriptor() ([]byte, []int) {
-	return file_osmi_proto_rawDescGZIP(), []int{71}
+	return file_osmi_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *CreatePaymentIntentRequest) GetOrderId() string {
@@ -6258,7 +6310,7 @@ type PaymentIntentResponse struct {
 
 func (x *PaymentIntentResponse) Reset() {
 	*x = PaymentIntentResponse{}
-	mi := &file_osmi_proto_msgTypes[72]
+	mi := &file_osmi_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6270,7 +6322,7 @@ func (x *PaymentIntentResponse) String() string {
 func (*PaymentIntentResponse) ProtoMessage() {}
 
 func (x *PaymentIntentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_osmi_proto_msgTypes[72]
+	mi := &file_osmi_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6283,7 +6335,7 @@ func (x *PaymentIntentResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PaymentIntentResponse.ProtoReflect.Descriptor instead.
 func (*PaymentIntentResponse) Descriptor() ([]byte, []int) {
-	return file_osmi_proto_rawDescGZIP(), []int{72}
+	return file_osmi_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *PaymentIntentResponse) GetClientSecret() string {
@@ -6329,7 +6381,7 @@ type CreatePaymentRequest struct {
 
 func (x *CreatePaymentRequest) Reset() {
 	*x = CreatePaymentRequest{}
-	mi := &file_osmi_proto_msgTypes[73]
+	mi := &file_osmi_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6341,7 +6393,7 @@ func (x *CreatePaymentRequest) String() string {
 func (*CreatePaymentRequest) ProtoMessage() {}
 
 func (x *CreatePaymentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_osmi_proto_msgTypes[73]
+	mi := &file_osmi_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6354,7 +6406,7 @@ func (x *CreatePaymentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreatePaymentRequest.ProtoReflect.Descriptor instead.
 func (*CreatePaymentRequest) Descriptor() ([]byte, []int) {
-	return file_osmi_proto_rawDescGZIP(), []int{73}
+	return file_osmi_proto_rawDescGZIP(), []int{74}
 }
 
 func (x *CreatePaymentRequest) GetOrderId() string {
@@ -6422,7 +6474,7 @@ type PaymentProcessingResponse struct {
 
 func (x *PaymentProcessingResponse) Reset() {
 	*x = PaymentProcessingResponse{}
-	mi := &file_osmi_proto_msgTypes[74]
+	mi := &file_osmi_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6434,7 +6486,7 @@ func (x *PaymentProcessingResponse) String() string {
 func (*PaymentProcessingResponse) ProtoMessage() {}
 
 func (x *PaymentProcessingResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_osmi_proto_msgTypes[74]
+	mi := &file_osmi_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6447,7 +6499,7 @@ func (x *PaymentProcessingResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PaymentProcessingResponse.ProtoReflect.Descriptor instead.
 func (*PaymentProcessingResponse) Descriptor() ([]byte, []int) {
-	return file_osmi_proto_rawDescGZIP(), []int{74}
+	return file_osmi_proto_rawDescGZIP(), []int{75}
 }
 
 func (x *PaymentProcessingResponse) GetPaymentId() string {
@@ -6516,7 +6568,7 @@ type WebhookRequest struct {
 
 func (x *WebhookRequest) Reset() {
 	*x = WebhookRequest{}
-	mi := &file_osmi_proto_msgTypes[75]
+	mi := &file_osmi_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6528,7 +6580,7 @@ func (x *WebhookRequest) String() string {
 func (*WebhookRequest) ProtoMessage() {}
 
 func (x *WebhookRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_osmi_proto_msgTypes[75]
+	mi := &file_osmi_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6541,7 +6593,7 @@ func (x *WebhookRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WebhookRequest.ProtoReflect.Descriptor instead.
 func (*WebhookRequest) Descriptor() ([]byte, []int) {
-	return file_osmi_proto_rawDescGZIP(), []int{75}
+	return file_osmi_proto_rawDescGZIP(), []int{76}
 }
 
 func (x *WebhookRequest) GetPayload() string {
@@ -6567,7 +6619,7 @@ type MyOrganizerResponse struct {
 
 func (x *MyOrganizerResponse) Reset() {
 	*x = MyOrganizerResponse{}
-	mi := &file_osmi_proto_msgTypes[76]
+	mi := &file_osmi_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6579,7 +6631,7 @@ func (x *MyOrganizerResponse) String() string {
 func (*MyOrganizerResponse) ProtoMessage() {}
 
 func (x *MyOrganizerResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_osmi_proto_msgTypes[76]
+	mi := &file_osmi_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6592,7 +6644,7 @@ func (x *MyOrganizerResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MyOrganizerResponse.ProtoReflect.Descriptor instead.
 func (*MyOrganizerResponse) Descriptor() ([]byte, []int) {
-	return file_osmi_proto_rawDescGZIP(), []int{76}
+	return file_osmi_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *MyOrganizerResponse) GetPublicUuid() string {
@@ -6611,7 +6663,7 @@ type MyOrganizerListResponse struct {
 
 func (x *MyOrganizerListResponse) Reset() {
 	*x = MyOrganizerListResponse{}
-	mi := &file_osmi_proto_msgTypes[77]
+	mi := &file_osmi_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6623,7 +6675,7 @@ func (x *MyOrganizerListResponse) String() string {
 func (*MyOrganizerListResponse) ProtoMessage() {}
 
 func (x *MyOrganizerListResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_osmi_proto_msgTypes[77]
+	mi := &file_osmi_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6636,7 +6688,7 @@ func (x *MyOrganizerListResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MyOrganizerListResponse.ProtoReflect.Descriptor instead.
 func (*MyOrganizerListResponse) Descriptor() ([]byte, []int) {
-	return file_osmi_proto_rawDescGZIP(), []int{77}
+	return file_osmi_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *MyOrganizerListResponse) GetOrganizers() []*MyOrganizerResponse {
@@ -6659,7 +6711,7 @@ type SubmitTicketRefundRequest struct {
 
 func (x *SubmitTicketRefundRequest) Reset() {
 	*x = SubmitTicketRefundRequest{}
-	mi := &file_osmi_proto_msgTypes[78]
+	mi := &file_osmi_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6671,7 +6723,7 @@ func (x *SubmitTicketRefundRequest) String() string {
 func (*SubmitTicketRefundRequest) ProtoMessage() {}
 
 func (x *SubmitTicketRefundRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_osmi_proto_msgTypes[78]
+	mi := &file_osmi_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6684,7 +6736,7 @@ func (x *SubmitTicketRefundRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SubmitTicketRefundRequest.ProtoReflect.Descriptor instead.
 func (*SubmitTicketRefundRequest) Descriptor() ([]byte, []int) {
-	return file_osmi_proto_rawDescGZIP(), []int{78}
+	return file_osmi_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *SubmitTicketRefundRequest) GetOrderId() string {
@@ -6726,7 +6778,7 @@ type GetTicketRefundRequest struct {
 
 func (x *GetTicketRefundRequest) Reset() {
 	*x = GetTicketRefundRequest{}
-	mi := &file_osmi_proto_msgTypes[79]
+	mi := &file_osmi_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6738,7 +6790,7 @@ func (x *GetTicketRefundRequest) String() string {
 func (*GetTicketRefundRequest) ProtoMessage() {}
 
 func (x *GetTicketRefundRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_osmi_proto_msgTypes[79]
+	mi := &file_osmi_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6751,7 +6803,7 @@ func (x *GetTicketRefundRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTicketRefundRequest.ProtoReflect.Descriptor instead.
 func (*GetTicketRefundRequest) Descriptor() ([]byte, []int) {
-	return file_osmi_proto_rawDescGZIP(), []int{79}
+	return file_osmi_proto_rawDescGZIP(), []int{80}
 }
 
 func (x *GetTicketRefundRequest) GetFolio() string {
@@ -6785,7 +6837,7 @@ type ApproveTicketRefundRequest struct {
 
 func (x *ApproveTicketRefundRequest) Reset() {
 	*x = ApproveTicketRefundRequest{}
-	mi := &file_osmi_proto_msgTypes[80]
+	mi := &file_osmi_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6797,7 +6849,7 @@ func (x *ApproveTicketRefundRequest) String() string {
 func (*ApproveTicketRefundRequest) ProtoMessage() {}
 
 func (x *ApproveTicketRefundRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_osmi_proto_msgTypes[80]
+	mi := &file_osmi_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6810,7 +6862,7 @@ func (x *ApproveTicketRefundRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ApproveTicketRefundRequest.ProtoReflect.Descriptor instead.
 func (*ApproveTicketRefundRequest) Descriptor() ([]byte, []int) {
-	return file_osmi_proto_rawDescGZIP(), []int{80}
+	return file_osmi_proto_rawDescGZIP(), []int{81}
 }
 
 func (x *ApproveTicketRefundRequest) GetFolio() string {
@@ -6837,7 +6889,7 @@ type RejectTicketRefundRequest struct {
 
 func (x *RejectTicketRefundRequest) Reset() {
 	*x = RejectTicketRefundRequest{}
-	mi := &file_osmi_proto_msgTypes[81]
+	mi := &file_osmi_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6849,7 +6901,7 @@ func (x *RejectTicketRefundRequest) String() string {
 func (*RejectTicketRefundRequest) ProtoMessage() {}
 
 func (x *RejectTicketRefundRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_osmi_proto_msgTypes[81]
+	mi := &file_osmi_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6862,7 +6914,7 @@ func (x *RejectTicketRefundRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RejectTicketRefundRequest.ProtoReflect.Descriptor instead.
 func (*RejectTicketRefundRequest) Descriptor() ([]byte, []int) {
-	return file_osmi_proto_rawDescGZIP(), []int{81}
+	return file_osmi_proto_rawDescGZIP(), []int{82}
 }
 
 func (x *RejectTicketRefundRequest) GetFolio() string {
@@ -6888,7 +6940,7 @@ type ProcessTicketRefundRequest struct {
 
 func (x *ProcessTicketRefundRequest) Reset() {
 	*x = ProcessTicketRefundRequest{}
-	mi := &file_osmi_proto_msgTypes[82]
+	mi := &file_osmi_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6900,7 +6952,7 @@ func (x *ProcessTicketRefundRequest) String() string {
 func (*ProcessTicketRefundRequest) ProtoMessage() {}
 
 func (x *ProcessTicketRefundRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_osmi_proto_msgTypes[82]
+	mi := &file_osmi_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6913,7 +6965,7 @@ func (x *ProcessTicketRefundRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProcessTicketRefundRequest.ProtoReflect.Descriptor instead.
 func (*ProcessTicketRefundRequest) Descriptor() ([]byte, []int) {
-	return file_osmi_proto_rawDescGZIP(), []int{82}
+	return file_osmi_proto_rawDescGZIP(), []int{83}
 }
 
 func (x *ProcessTicketRefundRequest) GetFolio() string {
@@ -6933,7 +6985,7 @@ type TicketRefundItem struct {
 
 func (x *TicketRefundItem) Reset() {
 	*x = TicketRefundItem{}
-	mi := &file_osmi_proto_msgTypes[83]
+	mi := &file_osmi_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6945,7 +6997,7 @@ func (x *TicketRefundItem) String() string {
 func (*TicketRefundItem) ProtoMessage() {}
 
 func (x *TicketRefundItem) ProtoReflect() protoreflect.Message {
-	mi := &file_osmi_proto_msgTypes[83]
+	mi := &file_osmi_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6958,7 +7010,7 @@ func (x *TicketRefundItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TicketRefundItem.ProtoReflect.Descriptor instead.
 func (*TicketRefundItem) Descriptor() ([]byte, []int) {
-	return file_osmi_proto_rawDescGZIP(), []int{83}
+	return file_osmi_proto_rawDescGZIP(), []int{84}
 }
 
 func (x *TicketRefundItem) GetTicketId() string {
@@ -6996,7 +7048,7 @@ type TicketRefundResponse struct {
 
 func (x *TicketRefundResponse) Reset() {
 	*x = TicketRefundResponse{}
-	mi := &file_osmi_proto_msgTypes[84]
+	mi := &file_osmi_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7008,7 +7060,7 @@ func (x *TicketRefundResponse) String() string {
 func (*TicketRefundResponse) ProtoMessage() {}
 
 func (x *TicketRefundResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_osmi_proto_msgTypes[84]
+	mi := &file_osmi_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7021,7 +7073,7 @@ func (x *TicketRefundResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TicketRefundResponse.ProtoReflect.Descriptor instead.
 func (*TicketRefundResponse) Descriptor() ([]byte, []int) {
-	return file_osmi_proto_rawDescGZIP(), []int{84}
+	return file_osmi_proto_rawDescGZIP(), []int{85}
 }
 
 func (x *TicketRefundResponse) GetFolio() string {
@@ -7127,7 +7179,7 @@ type ListRefundEligibleTicketsRequest struct {
 
 func (x *ListRefundEligibleTicketsRequest) Reset() {
 	*x = ListRefundEligibleTicketsRequest{}
-	mi := &file_osmi_proto_msgTypes[85]
+	mi := &file_osmi_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7139,7 +7191,7 @@ func (x *ListRefundEligibleTicketsRequest) String() string {
 func (*ListRefundEligibleTicketsRequest) ProtoMessage() {}
 
 func (x *ListRefundEligibleTicketsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_osmi_proto_msgTypes[85]
+	mi := &file_osmi_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7152,7 +7204,7 @@ func (x *ListRefundEligibleTicketsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRefundEligibleTicketsRequest.ProtoReflect.Descriptor instead.
 func (*ListRefundEligibleTicketsRequest) Descriptor() ([]byte, []int) {
-	return file_osmi_proto_rawDescGZIP(), []int{85}
+	return file_osmi_proto_rawDescGZIP(), []int{86}
 }
 
 func (x *ListRefundEligibleTicketsRequest) GetOrderId() string {
@@ -7199,7 +7251,7 @@ type RefundEligibleTicket struct {
 
 func (x *RefundEligibleTicket) Reset() {
 	*x = RefundEligibleTicket{}
-	mi := &file_osmi_proto_msgTypes[86]
+	mi := &file_osmi_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7211,7 +7263,7 @@ func (x *RefundEligibleTicket) String() string {
 func (*RefundEligibleTicket) ProtoMessage() {}
 
 func (x *RefundEligibleTicket) ProtoReflect() protoreflect.Message {
-	mi := &file_osmi_proto_msgTypes[86]
+	mi := &file_osmi_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7224,7 +7276,7 @@ func (x *RefundEligibleTicket) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RefundEligibleTicket.ProtoReflect.Descriptor instead.
 func (*RefundEligibleTicket) Descriptor() ([]byte, []int) {
-	return file_osmi_proto_rawDescGZIP(), []int{86}
+	return file_osmi_proto_rawDescGZIP(), []int{87}
 }
 
 func (x *RefundEligibleTicket) GetTicketId() string {
@@ -7293,7 +7345,7 @@ type ListRefundEligibleTicketsResponse struct {
 
 func (x *ListRefundEligibleTicketsResponse) Reset() {
 	*x = ListRefundEligibleTicketsResponse{}
-	mi := &file_osmi_proto_msgTypes[87]
+	mi := &file_osmi_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7305,7 +7357,7 @@ func (x *ListRefundEligibleTicketsResponse) String() string {
 func (*ListRefundEligibleTicketsResponse) ProtoMessage() {}
 
 func (x *ListRefundEligibleTicketsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_osmi_proto_msgTypes[87]
+	mi := &file_osmi_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7318,7 +7370,7 @@ func (x *ListRefundEligibleTicketsResponse) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use ListRefundEligibleTicketsResponse.ProtoReflect.Descriptor instead.
 func (*ListRefundEligibleTicketsResponse) Descriptor() ([]byte, []int) {
-	return file_osmi_proto_rawDescGZIP(), []int{87}
+	return file_osmi_proto_rawDescGZIP(), []int{88}
 }
 
 func (x *ListRefundEligibleTicketsResponse) GetTickets() []*RefundEligibleTicket {
@@ -7345,7 +7397,7 @@ type ListTicketRefundQueueRequest struct {
 
 func (x *ListTicketRefundQueueRequest) Reset() {
 	*x = ListTicketRefundQueueRequest{}
-	mi := &file_osmi_proto_msgTypes[88]
+	mi := &file_osmi_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7357,7 +7409,7 @@ func (x *ListTicketRefundQueueRequest) String() string {
 func (*ListTicketRefundQueueRequest) ProtoMessage() {}
 
 func (x *ListTicketRefundQueueRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_osmi_proto_msgTypes[88]
+	mi := &file_osmi_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7370,7 +7422,7 @@ func (x *ListTicketRefundQueueRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListTicketRefundQueueRequest.ProtoReflect.Descriptor instead.
 func (*ListTicketRefundQueueRequest) Descriptor() ([]byte, []int) {
-	return file_osmi_proto_rawDescGZIP(), []int{88}
+	return file_osmi_proto_rawDescGZIP(), []int{89}
 }
 
 func (x *ListTicketRefundQueueRequest) GetPage() int32 {
@@ -7406,7 +7458,7 @@ type RefundQueueRequest struct {
 
 func (x *RefundQueueRequest) Reset() {
 	*x = RefundQueueRequest{}
-	mi := &file_osmi_proto_msgTypes[89]
+	mi := &file_osmi_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7418,7 +7470,7 @@ func (x *RefundQueueRequest) String() string {
 func (*RefundQueueRequest) ProtoMessage() {}
 
 func (x *RefundQueueRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_osmi_proto_msgTypes[89]
+	mi := &file_osmi_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7431,7 +7483,7 @@ func (x *RefundQueueRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RefundQueueRequest.ProtoReflect.Descriptor instead.
 func (*RefundQueueRequest) Descriptor() ([]byte, []int) {
-	return file_osmi_proto_rawDescGZIP(), []int{89}
+	return file_osmi_proto_rawDescGZIP(), []int{90}
 }
 
 func (x *RefundQueueRequest) GetFolio() string {
@@ -7528,7 +7580,7 @@ type RefundQueueException struct {
 
 func (x *RefundQueueException) Reset() {
 	*x = RefundQueueException{}
-	mi := &file_osmi_proto_msgTypes[90]
+	mi := &file_osmi_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7540,7 +7592,7 @@ func (x *RefundQueueException) String() string {
 func (*RefundQueueException) ProtoMessage() {}
 
 func (x *RefundQueueException) ProtoReflect() protoreflect.Message {
-	mi := &file_osmi_proto_msgTypes[90]
+	mi := &file_osmi_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7553,7 +7605,7 @@ func (x *RefundQueueException) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RefundQueueException.ProtoReflect.Descriptor instead.
 func (*RefundQueueException) Descriptor() ([]byte, []int) {
-	return file_osmi_proto_rawDescGZIP(), []int{90}
+	return file_osmi_proto_rawDescGZIP(), []int{91}
 }
 
 func (x *RefundQueueException) GetProviderRefundId() string {
@@ -7634,7 +7686,7 @@ type ListTicketRefundQueueResponse struct {
 
 func (x *ListTicketRefundQueueResponse) Reset() {
 	*x = ListTicketRefundQueueResponse{}
-	mi := &file_osmi_proto_msgTypes[91]
+	mi := &file_osmi_proto_msgTypes[92]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7646,7 +7698,7 @@ func (x *ListTicketRefundQueueResponse) String() string {
 func (*ListTicketRefundQueueResponse) ProtoMessage() {}
 
 func (x *ListTicketRefundQueueResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_osmi_proto_msgTypes[91]
+	mi := &file_osmi_proto_msgTypes[92]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7659,7 +7711,7 @@ func (x *ListTicketRefundQueueResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListTicketRefundQueueResponse.ProtoReflect.Descriptor instead.
 func (*ListTicketRefundQueueResponse) Descriptor() ([]byte, []int) {
-	return file_osmi_proto_rawDescGZIP(), []int{91}
+	return file_osmi_proto_rawDescGZIP(), []int{92}
 }
 
 func (x *ListTicketRefundQueueResponse) GetRequests() []*RefundQueueRequest {
@@ -7722,7 +7774,7 @@ type ResolveExternalTicketRefundRequest struct {
 
 func (x *ResolveExternalTicketRefundRequest) Reset() {
 	*x = ResolveExternalTicketRefundRequest{}
-	mi := &file_osmi_proto_msgTypes[92]
+	mi := &file_osmi_proto_msgTypes[93]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7734,7 +7786,7 @@ func (x *ResolveExternalTicketRefundRequest) String() string {
 func (*ResolveExternalTicketRefundRequest) ProtoMessage() {}
 
 func (x *ResolveExternalTicketRefundRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_osmi_proto_msgTypes[92]
+	mi := &file_osmi_proto_msgTypes[93]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7747,7 +7799,7 @@ func (x *ResolveExternalTicketRefundRequest) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use ResolveExternalTicketRefundRequest.ProtoReflect.Descriptor instead.
 func (*ResolveExternalTicketRefundRequest) Descriptor() ([]byte, []int) {
-	return file_osmi_proto_rawDescGZIP(), []int{92}
+	return file_osmi_proto_rawDescGZIP(), []int{93}
 }
 
 func (x *ResolveExternalTicketRefundRequest) GetProviderRefundId() string {
@@ -7781,7 +7833,7 @@ type ClaimExternalTicketRefundReviewRequest struct {
 
 func (x *ClaimExternalTicketRefundReviewRequest) Reset() {
 	*x = ClaimExternalTicketRefundReviewRequest{}
-	mi := &file_osmi_proto_msgTypes[93]
+	mi := &file_osmi_proto_msgTypes[94]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7793,7 +7845,7 @@ func (x *ClaimExternalTicketRefundReviewRequest) String() string {
 func (*ClaimExternalTicketRefundReviewRequest) ProtoMessage() {}
 
 func (x *ClaimExternalTicketRefundReviewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_osmi_proto_msgTypes[93]
+	mi := &file_osmi_proto_msgTypes[94]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7806,7 +7858,7 @@ func (x *ClaimExternalTicketRefundReviewRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use ClaimExternalTicketRefundReviewRequest.ProtoReflect.Descriptor instead.
 func (*ClaimExternalTicketRefundReviewRequest) Descriptor() ([]byte, []int) {
-	return file_osmi_proto_rawDescGZIP(), []int{93}
+	return file_osmi_proto_rawDescGZIP(), []int{94}
 }
 
 func (x *ClaimExternalTicketRefundReviewRequest) GetProviderRefundId() string {
@@ -7833,7 +7885,7 @@ type ResolveLinkedTicketRefundRequest struct {
 
 func (x *ResolveLinkedTicketRefundRequest) Reset() {
 	*x = ResolveLinkedTicketRefundRequest{}
-	mi := &file_osmi_proto_msgTypes[94]
+	mi := &file_osmi_proto_msgTypes[95]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7845,7 +7897,7 @@ func (x *ResolveLinkedTicketRefundRequest) String() string {
 func (*ResolveLinkedTicketRefundRequest) ProtoMessage() {}
 
 func (x *ResolveLinkedTicketRefundRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_osmi_proto_msgTypes[94]
+	mi := &file_osmi_proto_msgTypes[95]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7858,7 +7910,7 @@ func (x *ResolveLinkedTicketRefundRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResolveLinkedTicketRefundRequest.ProtoReflect.Descriptor instead.
 func (*ResolveLinkedTicketRefundRequest) Descriptor() ([]byte, []int) {
-	return file_osmi_proto_rawDescGZIP(), []int{94}
+	return file_osmi_proto_rawDescGZIP(), []int{95}
 }
 
 func (x *ResolveLinkedTicketRefundRequest) GetFolio() string {
@@ -7885,7 +7937,7 @@ type TicketRefundStatusEvent struct {
 
 func (x *TicketRefundStatusEvent) Reset() {
 	*x = TicketRefundStatusEvent{}
-	mi := &file_osmi_proto_msgTypes[95]
+	mi := &file_osmi_proto_msgTypes[96]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7897,7 +7949,7 @@ func (x *TicketRefundStatusEvent) String() string {
 func (*TicketRefundStatusEvent) ProtoMessage() {}
 
 func (x *TicketRefundStatusEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_osmi_proto_msgTypes[95]
+	mi := &file_osmi_proto_msgTypes[96]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7910,7 +7962,7 @@ func (x *TicketRefundStatusEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TicketRefundStatusEvent.ProtoReflect.Descriptor instead.
 func (*TicketRefundStatusEvent) Descriptor() ([]byte, []int) {
-	return file_osmi_proto_rawDescGZIP(), []int{95}
+	return file_osmi_proto_rawDescGZIP(), []int{96}
 }
 
 func (x *TicketRefundStatusEvent) GetStatus() string {
@@ -7937,7 +7989,7 @@ type StartRefundGuestAccessRequest struct {
 
 func (x *StartRefundGuestAccessRequest) Reset() {
 	*x = StartRefundGuestAccessRequest{}
-	mi := &file_osmi_proto_msgTypes[96]
+	mi := &file_osmi_proto_msgTypes[97]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7949,7 +8001,7 @@ func (x *StartRefundGuestAccessRequest) String() string {
 func (*StartRefundGuestAccessRequest) ProtoMessage() {}
 
 func (x *StartRefundGuestAccessRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_osmi_proto_msgTypes[96]
+	mi := &file_osmi_proto_msgTypes[97]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7962,7 +8014,7 @@ func (x *StartRefundGuestAccessRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StartRefundGuestAccessRequest.ProtoReflect.Descriptor instead.
 func (*StartRefundGuestAccessRequest) Descriptor() ([]byte, []int) {
-	return file_osmi_proto_rawDescGZIP(), []int{96}
+	return file_osmi_proto_rawDescGZIP(), []int{97}
 }
 
 func (x *StartRefundGuestAccessRequest) GetFolio() string {
@@ -7989,7 +8041,7 @@ type VerifyRefundGuestAccessRequest struct {
 
 func (x *VerifyRefundGuestAccessRequest) Reset() {
 	*x = VerifyRefundGuestAccessRequest{}
-	mi := &file_osmi_proto_msgTypes[97]
+	mi := &file_osmi_proto_msgTypes[98]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8001,7 +8053,7 @@ func (x *VerifyRefundGuestAccessRequest) String() string {
 func (*VerifyRefundGuestAccessRequest) ProtoMessage() {}
 
 func (x *VerifyRefundGuestAccessRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_osmi_proto_msgTypes[97]
+	mi := &file_osmi_proto_msgTypes[98]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8014,7 +8066,7 @@ func (x *VerifyRefundGuestAccessRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VerifyRefundGuestAccessRequest.ProtoReflect.Descriptor instead.
 func (*VerifyRefundGuestAccessRequest) Descriptor() ([]byte, []int) {
-	return file_osmi_proto_rawDescGZIP(), []int{97}
+	return file_osmi_proto_rawDescGZIP(), []int{98}
 }
 
 func (x *VerifyRefundGuestAccessRequest) GetFolio() string {
@@ -8040,7 +8092,7 @@ type VerifyRefundGuestAccessResponse struct {
 
 func (x *VerifyRefundGuestAccessResponse) Reset() {
 	*x = VerifyRefundGuestAccessResponse{}
-	mi := &file_osmi_proto_msgTypes[98]
+	mi := &file_osmi_proto_msgTypes[99]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8052,7 +8104,7 @@ func (x *VerifyRefundGuestAccessResponse) String() string {
 func (*VerifyRefundGuestAccessResponse) ProtoMessage() {}
 
 func (x *VerifyRefundGuestAccessResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_osmi_proto_msgTypes[98]
+	mi := &file_osmi_proto_msgTypes[99]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8065,7 +8117,7 @@ func (x *VerifyRefundGuestAccessResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VerifyRefundGuestAccessResponse.ProtoReflect.Descriptor instead.
 func (*VerifyRefundGuestAccessResponse) Descriptor() ([]byte, []int) {
-	return file_osmi_proto_rawDescGZIP(), []int{98}
+	return file_osmi_proto_rawDescGZIP(), []int{99}
 }
 
 func (x *VerifyRefundGuestAccessResponse) GetAccessToken() string {
@@ -8428,7 +8480,10 @@ const file_osmi_proto_rawDesc = "" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12\x14\n" +
 	"\x05email\x18\x02 \x01(\tR\x05email\x12\x1a\n" +
 	"\bpassword\x18\x03 \x01(\tR\bpassword\x12\x12\n" +
-	"\x04role\x18\x04 \x01(\tR\x04roleJ\x05\bd\x10\xc8\x01\")\n" +
+	"\x04role\x18\x04 \x01(\tR\x04roleJ\x05\bd\x10\xc8\x01\"N\n" +
+	"\"ConfirmCustomerRegistrationRequest\x12\x14\n" +
+	"\x05email\x18\x01 \x01(\tR\x05email\x12\x12\n" +
+	"\x04code\x18\x02 \x01(\tR\x04code\")\n" +
 	"\x0eGetUserRequest\x12\x17\n" +
 	"\auser_id\x18\x01 \x01(\tR\x06userId\"\x96\x03\n" +
 	"\x11UpdateUserRequest\x12\x17\n" +
@@ -8882,7 +8937,7 @@ const file_osmi_proto_rawDesc = "" +
 	"\x14CUSTOMER_SEGMENT_NEW\x10\x01\x12\x1f\n" +
 	"\x1bCUSTOMER_SEGMENT_OCCASIONAL\x10\x02\x12\x1c\n" +
 	"\x18CUSTOMER_SEGMENT_REGULAR\x10\x03\x12\x18\n" +
-	"\x14CUSTOMER_SEGMENT_VIP\x10\x042\xae0\n" +
+	"\x14CUSTOMER_SEGMENT_VIP\x10\x042\xa91\n" +
 	"\vOsmiService\x12t\n" +
 	"\x13CreatePaymentIntent\x12 .osmi.CreatePaymentIntentRequest\x1a\x1b.osmi.PaymentIntentResponse\"\x1e\x82\xd3\xe4\x93\x02\x18:\x01*\"\x13/v1/payments/intent\x12e\n" +
 	"\rCreatePayment\x12\x1a.osmi.CreatePaymentRequest\x1a\x1f.osmi.PaymentProcessingResponse\"\x17\x82\xd3\xe4\x93\x02\x11:\x01*\"\f/v1/payments\x12R\n" +
@@ -8909,7 +8964,8 @@ const file_osmi_proto_rawDesc = "" +
 	"\x06Logout\x12\x13.osmi.LogoutRequest\x1a\v.osmi.Empty\"\x1a\x82\xd3\xe4\x93\x02\x14:\x01*\"\x0f/v1/auth/logout\x12b\n" +
 	"\fRefreshToken\x12\x19.osmi.RefreshTokenRequest\x1a\x1a.osmi.RefreshTokenResponse\"\x1b\x82\xd3\xe4\x93\x02\x15:\x01*\"\x10/v1/auth/refresh\x12O\n" +
 	"\n" +
-	"CreateUser\x12\x17.osmi.CreateUserRequest\x1a\x12.osmi.UserResponse\"\x14\x82\xd3\xe4\x93\x02\x0e:\x01*\"\t/v1/users\x12P\n" +
+	"CreateUser\x12\x17.osmi.CreateUserRequest\x1a\x12.osmi.UserResponse\"\x14\x82\xd3\xe4\x93\x02\x0e:\x01*\"\t/v1/users\x12y\n" +
+	"\x1bConfirmCustomerRegistration\x12(.osmi.ConfirmCustomerRegistrationRequest\x1a\x12.osmi.UserResponse\"\x1c\x82\xd3\xe4\x93\x02\x16:\x01*\"\x11/v1/users/confirm\x12P\n" +
 	"\aGetUser\x12\x14.osmi.GetUserRequest\x1a\x12.osmi.UserResponse\"\x1b\x82\xd3\xe4\x93\x02\x15\x12\x13/v1/users/{user_id}\x12Y\n" +
 	"\n" +
 	"UpdateUser\x12\x17.osmi.UpdateUserRequest\x1a\x12.osmi.UserResponse\"\x1e\x82\xd3\xe4\x93\x02\x18:\x01*2\x13/v1/users/{user_id}\x12O\n" +
@@ -8963,7 +9019,7 @@ func file_osmi_proto_rawDescGZIP() []byte {
 }
 
 var file_osmi_proto_enumTypes = make([]protoimpl.EnumInfo, 4)
-var file_osmi_proto_msgTypes = make([]protoimpl.MessageInfo, 101)
+var file_osmi_proto_msgTypes = make([]protoimpl.MessageInfo, 102)
 var file_osmi_proto_goTypes = []any{
 	(TaxIdType)(0),                                 // 0: osmi.TaxIdType
 	(CustomerType)(0),                              // 1: osmi.CustomerType
@@ -9008,255 +9064,258 @@ var file_osmi_proto_goTypes = []any{
 	(*CustomerStatsResponse)(nil),                  // 40: osmi.CustomerStatsResponse
 	(*CountryStats)(nil),                           // 41: osmi.CountryStats
 	(*CreateUserRequest)(nil),                      // 42: osmi.CreateUserRequest
-	(*GetUserRequest)(nil),                         // 43: osmi.GetUserRequest
-	(*UpdateUserRequest)(nil),                      // 44: osmi.UpdateUserRequest
-	(*DeleteUserRequest)(nil),                      // 45: osmi.DeleteUserRequest
-	(*GetUserTicketsRequest)(nil),                  // 46: osmi.GetUserTicketsRequest
-	(*UserLookup)(nil),                             // 47: osmi.UserLookup
-	(*UserResponse)(nil),                           // 48: osmi.UserResponse
-	(*LoginRequest)(nil),                           // 49: osmi.LoginRequest
-	(*LoginResponse)(nil),                          // 50: osmi.LoginResponse
-	(*LogoutRequest)(nil),                          // 51: osmi.LogoutRequest
-	(*RefreshTokenRequest)(nil),                    // 52: osmi.RefreshTokenRequest
-	(*RefreshTokenResponse)(nil),                   // 53: osmi.RefreshTokenResponse
-	(*CreateEventRequest)(nil),                     // 54: osmi.CreateEventRequest
-	(*GetEventRequest)(nil),                        // 55: osmi.GetEventRequest
-	(*UpdateEventRequest)(nil),                     // 56: osmi.UpdateEventRequest
-	(*ListEventsRequest)(nil),                      // 57: osmi.ListEventsRequest
-	(*EventLookup)(nil),                            // 58: osmi.EventLookup
-	(*EventResponse)(nil),                          // 59: osmi.EventResponse
-	(*EventListResponse)(nil),                      // 60: osmi.EventListResponse
-	(*CreateCategoryRequest)(nil),                  // 61: osmi.CreateCategoryRequest
-	(*GetEventCategoriesRequest)(nil),              // 62: osmi.GetEventCategoriesRequest
-	(*CategoryResponse)(nil),                       // 63: osmi.CategoryResponse
-	(*CategoryListResponse)(nil),                   // 64: osmi.CategoryListResponse
-	(*ListUsersRequest)(nil),                       // 65: osmi.ListUsersRequest
-	(*UserListResponse)(nil),                       // 66: osmi.UserListResponse
-	(*CreateOrderRequest)(nil),                     // 67: osmi.CreateOrderRequest
-	(*CheckCheckoutAttemptReleaseRequest)(nil),     // 68: osmi.CheckCheckoutAttemptReleaseRequest
-	(*CheckCheckoutAttemptReleaseResponse)(nil),    // 69: osmi.CheckCheckoutAttemptReleaseResponse
-	(*OrderItem)(nil),                              // 70: osmi.OrderItem
-	(*OrderResponse)(nil),                          // 71: osmi.OrderResponse
-	(*GetOrderConfirmationRequest)(nil),            // 72: osmi.GetOrderConfirmationRequest
-	(*OrderConfirmationItem)(nil),                  // 73: osmi.OrderConfirmationItem
-	(*OrderConfirmationResponse)(nil),              // 74: osmi.OrderConfirmationResponse
-	(*CreatePaymentIntentRequest)(nil),             // 75: osmi.CreatePaymentIntentRequest
-	(*PaymentIntentResponse)(nil),                  // 76: osmi.PaymentIntentResponse
-	(*CreatePaymentRequest)(nil),                   // 77: osmi.CreatePaymentRequest
-	(*PaymentProcessingResponse)(nil),              // 78: osmi.PaymentProcessingResponse
-	(*WebhookRequest)(nil),                         // 79: osmi.WebhookRequest
-	(*MyOrganizerResponse)(nil),                    // 80: osmi.MyOrganizerResponse
-	(*MyOrganizerListResponse)(nil),                // 81: osmi.MyOrganizerListResponse
-	(*SubmitTicketRefundRequest)(nil),              // 82: osmi.SubmitTicketRefundRequest
-	(*GetTicketRefundRequest)(nil),                 // 83: osmi.GetTicketRefundRequest
-	(*ApproveTicketRefundRequest)(nil),             // 84: osmi.ApproveTicketRefundRequest
-	(*RejectTicketRefundRequest)(nil),              // 85: osmi.RejectTicketRefundRequest
-	(*ProcessTicketRefundRequest)(nil),             // 86: osmi.ProcessTicketRefundRequest
-	(*TicketRefundItem)(nil),                       // 87: osmi.TicketRefundItem
-	(*TicketRefundResponse)(nil),                   // 88: osmi.TicketRefundResponse
-	(*ListRefundEligibleTicketsRequest)(nil),       // 89: osmi.ListRefundEligibleTicketsRequest
-	(*RefundEligibleTicket)(nil),                   // 90: osmi.RefundEligibleTicket
-	(*ListRefundEligibleTicketsResponse)(nil),      // 91: osmi.ListRefundEligibleTicketsResponse
-	(*ListTicketRefundQueueRequest)(nil),           // 92: osmi.ListTicketRefundQueueRequest
-	(*RefundQueueRequest)(nil),                     // 93: osmi.RefundQueueRequest
-	(*RefundQueueException)(nil),                   // 94: osmi.RefundQueueException
-	(*ListTicketRefundQueueResponse)(nil),          // 95: osmi.ListTicketRefundQueueResponse
-	(*ResolveExternalTicketRefundRequest)(nil),     // 96: osmi.ResolveExternalTicketRefundRequest
-	(*ClaimExternalTicketRefundReviewRequest)(nil), // 97: osmi.ClaimExternalTicketRefundReviewRequest
-	(*ResolveLinkedTicketRefundRequest)(nil),       // 98: osmi.ResolveLinkedTicketRefundRequest
-	(*TicketRefundStatusEvent)(nil),                // 99: osmi.TicketRefundStatusEvent
-	(*StartRefundGuestAccessRequest)(nil),          // 100: osmi.StartRefundGuestAccessRequest
-	(*VerifyRefundGuestAccessRequest)(nil),         // 101: osmi.VerifyRefundGuestAccessRequest
-	(*VerifyRefundGuestAccessResponse)(nil),        // 102: osmi.VerifyRefundGuestAccessResponse
-	nil,                                            // 103: osmi.CreatePaymentRequest.PaymentMethodDetailsEntry
-	nil,                                            // 104: osmi.PaymentProcessingResponse.ProviderInstructionsEntry
-	(*timestamppb.Timestamp)(nil),                  // 105: google.protobuf.Timestamp
-	(*wrapperspb.BoolValue)(nil),                   // 106: google.protobuf.BoolValue
+	(*ConfirmCustomerRegistrationRequest)(nil),     // 43: osmi.ConfirmCustomerRegistrationRequest
+	(*GetUserRequest)(nil),                         // 44: osmi.GetUserRequest
+	(*UpdateUserRequest)(nil),                      // 45: osmi.UpdateUserRequest
+	(*DeleteUserRequest)(nil),                      // 46: osmi.DeleteUserRequest
+	(*GetUserTicketsRequest)(nil),                  // 47: osmi.GetUserTicketsRequest
+	(*UserLookup)(nil),                             // 48: osmi.UserLookup
+	(*UserResponse)(nil),                           // 49: osmi.UserResponse
+	(*LoginRequest)(nil),                           // 50: osmi.LoginRequest
+	(*LoginResponse)(nil),                          // 51: osmi.LoginResponse
+	(*LogoutRequest)(nil),                          // 52: osmi.LogoutRequest
+	(*RefreshTokenRequest)(nil),                    // 53: osmi.RefreshTokenRequest
+	(*RefreshTokenResponse)(nil),                   // 54: osmi.RefreshTokenResponse
+	(*CreateEventRequest)(nil),                     // 55: osmi.CreateEventRequest
+	(*GetEventRequest)(nil),                        // 56: osmi.GetEventRequest
+	(*UpdateEventRequest)(nil),                     // 57: osmi.UpdateEventRequest
+	(*ListEventsRequest)(nil),                      // 58: osmi.ListEventsRequest
+	(*EventLookup)(nil),                            // 59: osmi.EventLookup
+	(*EventResponse)(nil),                          // 60: osmi.EventResponse
+	(*EventListResponse)(nil),                      // 61: osmi.EventListResponse
+	(*CreateCategoryRequest)(nil),                  // 62: osmi.CreateCategoryRequest
+	(*GetEventCategoriesRequest)(nil),              // 63: osmi.GetEventCategoriesRequest
+	(*CategoryResponse)(nil),                       // 64: osmi.CategoryResponse
+	(*CategoryListResponse)(nil),                   // 65: osmi.CategoryListResponse
+	(*ListUsersRequest)(nil),                       // 66: osmi.ListUsersRequest
+	(*UserListResponse)(nil),                       // 67: osmi.UserListResponse
+	(*CreateOrderRequest)(nil),                     // 68: osmi.CreateOrderRequest
+	(*CheckCheckoutAttemptReleaseRequest)(nil),     // 69: osmi.CheckCheckoutAttemptReleaseRequest
+	(*CheckCheckoutAttemptReleaseResponse)(nil),    // 70: osmi.CheckCheckoutAttemptReleaseResponse
+	(*OrderItem)(nil),                              // 71: osmi.OrderItem
+	(*OrderResponse)(nil),                          // 72: osmi.OrderResponse
+	(*GetOrderConfirmationRequest)(nil),            // 73: osmi.GetOrderConfirmationRequest
+	(*OrderConfirmationItem)(nil),                  // 74: osmi.OrderConfirmationItem
+	(*OrderConfirmationResponse)(nil),              // 75: osmi.OrderConfirmationResponse
+	(*CreatePaymentIntentRequest)(nil),             // 76: osmi.CreatePaymentIntentRequest
+	(*PaymentIntentResponse)(nil),                  // 77: osmi.PaymentIntentResponse
+	(*CreatePaymentRequest)(nil),                   // 78: osmi.CreatePaymentRequest
+	(*PaymentProcessingResponse)(nil),              // 79: osmi.PaymentProcessingResponse
+	(*WebhookRequest)(nil),                         // 80: osmi.WebhookRequest
+	(*MyOrganizerResponse)(nil),                    // 81: osmi.MyOrganizerResponse
+	(*MyOrganizerListResponse)(nil),                // 82: osmi.MyOrganizerListResponse
+	(*SubmitTicketRefundRequest)(nil),              // 83: osmi.SubmitTicketRefundRequest
+	(*GetTicketRefundRequest)(nil),                 // 84: osmi.GetTicketRefundRequest
+	(*ApproveTicketRefundRequest)(nil),             // 85: osmi.ApproveTicketRefundRequest
+	(*RejectTicketRefundRequest)(nil),              // 86: osmi.RejectTicketRefundRequest
+	(*ProcessTicketRefundRequest)(nil),             // 87: osmi.ProcessTicketRefundRequest
+	(*TicketRefundItem)(nil),                       // 88: osmi.TicketRefundItem
+	(*TicketRefundResponse)(nil),                   // 89: osmi.TicketRefundResponse
+	(*ListRefundEligibleTicketsRequest)(nil),       // 90: osmi.ListRefundEligibleTicketsRequest
+	(*RefundEligibleTicket)(nil),                   // 91: osmi.RefundEligibleTicket
+	(*ListRefundEligibleTicketsResponse)(nil),      // 92: osmi.ListRefundEligibleTicketsResponse
+	(*ListTicketRefundQueueRequest)(nil),           // 93: osmi.ListTicketRefundQueueRequest
+	(*RefundQueueRequest)(nil),                     // 94: osmi.RefundQueueRequest
+	(*RefundQueueException)(nil),                   // 95: osmi.RefundQueueException
+	(*ListTicketRefundQueueResponse)(nil),          // 96: osmi.ListTicketRefundQueueResponse
+	(*ResolveExternalTicketRefundRequest)(nil),     // 97: osmi.ResolveExternalTicketRefundRequest
+	(*ClaimExternalTicketRefundReviewRequest)(nil), // 98: osmi.ClaimExternalTicketRefundReviewRequest
+	(*ResolveLinkedTicketRefundRequest)(nil),       // 99: osmi.ResolveLinkedTicketRefundRequest
+	(*TicketRefundStatusEvent)(nil),                // 100: osmi.TicketRefundStatusEvent
+	(*StartRefundGuestAccessRequest)(nil),          // 101: osmi.StartRefundGuestAccessRequest
+	(*VerifyRefundGuestAccessRequest)(nil),         // 102: osmi.VerifyRefundGuestAccessRequest
+	(*VerifyRefundGuestAccessResponse)(nil),        // 103: osmi.VerifyRefundGuestAccessResponse
+	nil,                                            // 104: osmi.CreatePaymentRequest.PaymentMethodDetailsEntry
+	nil,                                            // 105: osmi.PaymentProcessingResponse.ProviderInstructionsEntry
+	(*timestamppb.Timestamp)(nil),                  // 106: google.protobuf.Timestamp
+	(*wrapperspb.BoolValue)(nil),                   // 107: google.protobuf.BoolValue
 }
 var file_osmi_proto_depIdxs = []int32{
-	105, // 0: osmi.HealthResponse.timestamp:type_name -> google.protobuf.Timestamp
+	106, // 0: osmi.HealthResponse.timestamp:type_name -> google.protobuf.Timestamp
 	7,   // 1: osmi.ListCheckInEventsResponse.events:type_name -> osmi.CheckInEvent
-	105, // 2: osmi.ValidateTicketCredentialResponse.checked_in_at:type_name -> google.protobuf.Timestamp
-	105, // 3: osmi.ValidateTicketCredentialResponse.last_validated_at:type_name -> google.protobuf.Timestamp
-	105, // 4: osmi.ReserveTicketRequest.expires_at:type_name -> google.protobuf.Timestamp
-	105, // 5: osmi.CheckInTicketResponse.checked_in_at:type_name -> google.protobuf.Timestamp
-	105, // 6: osmi.TicketResponse.created_at:type_name -> google.protobuf.Timestamp
-	105, // 7: osmi.TicketResponse.used_at:type_name -> google.protobuf.Timestamp
+	106, // 2: osmi.ValidateTicketCredentialResponse.checked_in_at:type_name -> google.protobuf.Timestamp
+	106, // 3: osmi.ValidateTicketCredentialResponse.last_validated_at:type_name -> google.protobuf.Timestamp
+	106, // 4: osmi.ReserveTicketRequest.expires_at:type_name -> google.protobuf.Timestamp
+	106, // 5: osmi.CheckInTicketResponse.checked_in_at:type_name -> google.protobuf.Timestamp
+	106, // 6: osmi.TicketResponse.created_at:type_name -> google.protobuf.Timestamp
+	106, // 7: osmi.TicketResponse.used_at:type_name -> google.protobuf.Timestamp
 	20,  // 8: osmi.TicketListResponse.tickets:type_name -> osmi.TicketResponse
-	105, // 9: osmi.CreateTicketTypeRequest.sale_starts_at:type_name -> google.protobuf.Timestamp
-	105, // 10: osmi.CreateTicketTypeRequest.sale_ends_at:type_name -> google.protobuf.Timestamp
-	105, // 11: osmi.UpdateTicketTypeRequest.sale_starts_at:type_name -> google.protobuf.Timestamp
-	105, // 12: osmi.UpdateTicketTypeRequest.sale_ends_at:type_name -> google.protobuf.Timestamp
-	105, // 13: osmi.TicketTypeResponse.sale_starts_at:type_name -> google.protobuf.Timestamp
-	105, // 14: osmi.TicketTypeResponse.sale_ends_at:type_name -> google.protobuf.Timestamp
-	105, // 15: osmi.TicketTypeResponse.created_at:type_name -> google.protobuf.Timestamp
-	105, // 16: osmi.TicketTypeResponse.updated_at:type_name -> google.protobuf.Timestamp
+	106, // 9: osmi.CreateTicketTypeRequest.sale_starts_at:type_name -> google.protobuf.Timestamp
+	106, // 10: osmi.CreateTicketTypeRequest.sale_ends_at:type_name -> google.protobuf.Timestamp
+	106, // 11: osmi.UpdateTicketTypeRequest.sale_starts_at:type_name -> google.protobuf.Timestamp
+	106, // 12: osmi.UpdateTicketTypeRequest.sale_ends_at:type_name -> google.protobuf.Timestamp
+	106, // 13: osmi.TicketTypeResponse.sale_starts_at:type_name -> google.protobuf.Timestamp
+	106, // 14: osmi.TicketTypeResponse.sale_ends_at:type_name -> google.protobuf.Timestamp
+	106, // 15: osmi.TicketTypeResponse.created_at:type_name -> google.protobuf.Timestamp
+	106, // 16: osmi.TicketTypeResponse.updated_at:type_name -> google.protobuf.Timestamp
 	29,  // 17: osmi.TicketTypeListResponse.ticket_types:type_name -> osmi.TicketTypeResponse
 	1,   // 18: osmi.CreateCustomerRequest.customer_type:type_name -> osmi.CustomerType
 	2,   // 19: osmi.CreateCustomerRequest.source:type_name -> osmi.CustomerSource
 	0,   // 20: osmi.CreateCustomerRequest.tax_id_type:type_name -> osmi.TaxIdType
 	1,   // 21: osmi.UpdateCustomerRequest.customer_type:type_name -> osmi.CustomerType
-	106, // 22: osmi.CustomerFilter.is_active:type_name -> google.protobuf.BoolValue
-	106, // 23: osmi.CustomerFilter.is_vip:type_name -> google.protobuf.BoolValue
+	107, // 22: osmi.CustomerFilter.is_active:type_name -> google.protobuf.BoolValue
+	107, // 23: osmi.CustomerFilter.is_vip:type_name -> google.protobuf.BoolValue
 	34,  // 24: osmi.ListCustomersRequest.filter:type_name -> osmi.CustomerFilter
 	1,   // 25: osmi.CustomerResponse.customer_type:type_name -> osmi.CustomerType
 	2,   // 26: osmi.CustomerResponse.source:type_name -> osmi.CustomerSource
 	0,   // 27: osmi.CustomerResponse.tax_id_type:type_name -> osmi.TaxIdType
 	3,   // 28: osmi.CustomerResponse.customer_segment:type_name -> osmi.CustomerSegment
-	105, // 29: osmi.CustomerResponse.created_at:type_name -> google.protobuf.Timestamp
-	105, // 30: osmi.CustomerResponse.updated_at:type_name -> google.protobuf.Timestamp
+	106, // 29: osmi.CustomerResponse.created_at:type_name -> google.protobuf.Timestamp
+	106, // 30: osmi.CustomerResponse.updated_at:type_name -> google.protobuf.Timestamp
 	38,  // 31: osmi.CustomerListResponse.customers:type_name -> osmi.CustomerResponse
 	41,  // 32: osmi.CustomerStatsResponse.top_countries:type_name -> osmi.CountryStats
-	105, // 33: osmi.UserResponse.created_at:type_name -> google.protobuf.Timestamp
-	48,  // 34: osmi.LoginResponse.user:type_name -> osmi.UserResponse
-	105, // 35: osmi.LoginResponse.expires_at:type_name -> google.protobuf.Timestamp
-	105, // 36: osmi.RefreshTokenResponse.expires_at:type_name -> google.protobuf.Timestamp
-	105, // 37: osmi.EventResponse.created_at:type_name -> google.protobuf.Timestamp
-	105, // 38: osmi.EventResponse.updated_at:type_name -> google.protobuf.Timestamp
-	59,  // 39: osmi.EventListResponse.events:type_name -> osmi.EventResponse
-	105, // 40: osmi.CategoryResponse.created_at:type_name -> google.protobuf.Timestamp
-	105, // 41: osmi.CategoryResponse.updated_at:type_name -> google.protobuf.Timestamp
-	63,  // 42: osmi.CategoryListResponse.categories:type_name -> osmi.CategoryResponse
-	48,  // 43: osmi.UserListResponse.users:type_name -> osmi.UserResponse
-	70,  // 44: osmi.CreateOrderRequest.items:type_name -> osmi.OrderItem
+	106, // 33: osmi.UserResponse.created_at:type_name -> google.protobuf.Timestamp
+	49,  // 34: osmi.LoginResponse.user:type_name -> osmi.UserResponse
+	106, // 35: osmi.LoginResponse.expires_at:type_name -> google.protobuf.Timestamp
+	106, // 36: osmi.RefreshTokenResponse.expires_at:type_name -> google.protobuf.Timestamp
+	106, // 37: osmi.EventResponse.created_at:type_name -> google.protobuf.Timestamp
+	106, // 38: osmi.EventResponse.updated_at:type_name -> google.protobuf.Timestamp
+	60,  // 39: osmi.EventListResponse.events:type_name -> osmi.EventResponse
+	106, // 40: osmi.CategoryResponse.created_at:type_name -> google.protobuf.Timestamp
+	106, // 41: osmi.CategoryResponse.updated_at:type_name -> google.protobuf.Timestamp
+	64,  // 42: osmi.CategoryListResponse.categories:type_name -> osmi.CategoryResponse
+	49,  // 43: osmi.UserListResponse.users:type_name -> osmi.UserResponse
+	71,  // 44: osmi.CreateOrderRequest.items:type_name -> osmi.OrderItem
 	20,  // 45: osmi.OrderResponse.tickets:type_name -> osmi.TicketResponse
-	105, // 46: osmi.OrderResponse.created_at:type_name -> google.protobuf.Timestamp
-	73,  // 47: osmi.OrderConfirmationResponse.items:type_name -> osmi.OrderConfirmationItem
-	103, // 48: osmi.CreatePaymentRequest.payment_method_details:type_name -> osmi.CreatePaymentRequest.PaymentMethodDetailsEntry
-	104, // 49: osmi.PaymentProcessingResponse.provider_instructions:type_name -> osmi.PaymentProcessingResponse.ProviderInstructionsEntry
-	105, // 50: osmi.PaymentProcessingResponse.estimated_completion:type_name -> google.protobuf.Timestamp
-	80,  // 51: osmi.MyOrganizerListResponse.organizers:type_name -> osmi.MyOrganizerResponse
-	87,  // 52: osmi.TicketRefundResponse.tickets:type_name -> osmi.TicketRefundItem
-	105, // 53: osmi.TicketRefundResponse.requested_at:type_name -> google.protobuf.Timestamp
-	105, // 54: osmi.TicketRefundResponse.approved_at:type_name -> google.protobuf.Timestamp
-	105, // 55: osmi.TicketRefundResponse.completed_at:type_name -> google.protobuf.Timestamp
-	99,  // 56: osmi.TicketRefundResponse.history:type_name -> osmi.TicketRefundStatusEvent
-	105, // 57: osmi.RefundEligibleTicket.event_ends_at:type_name -> google.protobuf.Timestamp
-	90,  // 58: osmi.ListRefundEligibleTicketsResponse.tickets:type_name -> osmi.RefundEligibleTicket
-	105, // 59: osmi.RefundQueueRequest.requested_at:type_name -> google.protobuf.Timestamp
-	105, // 60: osmi.RefundQueueRequest.processing_at:type_name -> google.protobuf.Timestamp
-	105, // 61: osmi.RefundQueueRequest.review_due_at:type_name -> google.protobuf.Timestamp
-	105, // 62: osmi.RefundQueueException.created_at:type_name -> google.protobuf.Timestamp
-	105, // 63: osmi.RefundQueueException.review_due_at:type_name -> google.protobuf.Timestamp
-	93,  // 64: osmi.ListTicketRefundQueueResponse.requests:type_name -> osmi.RefundQueueRequest
-	94,  // 65: osmi.ListTicketRefundQueueResponse.exceptions:type_name -> osmi.RefundQueueException
-	105, // 66: osmi.TicketRefundStatusEvent.changed_at:type_name -> google.protobuf.Timestamp
-	75,  // 67: osmi.OsmiService.CreatePaymentIntent:input_type -> osmi.CreatePaymentIntentRequest
-	77,  // 68: osmi.OsmiService.CreatePayment:input_type -> osmi.CreatePaymentRequest
-	79,  // 69: osmi.OsmiService.HandleWebhook:input_type -> osmi.WebhookRequest
+	106, // 46: osmi.OrderResponse.created_at:type_name -> google.protobuf.Timestamp
+	74,  // 47: osmi.OrderConfirmationResponse.items:type_name -> osmi.OrderConfirmationItem
+	104, // 48: osmi.CreatePaymentRequest.payment_method_details:type_name -> osmi.CreatePaymentRequest.PaymentMethodDetailsEntry
+	105, // 49: osmi.PaymentProcessingResponse.provider_instructions:type_name -> osmi.PaymentProcessingResponse.ProviderInstructionsEntry
+	106, // 50: osmi.PaymentProcessingResponse.estimated_completion:type_name -> google.protobuf.Timestamp
+	81,  // 51: osmi.MyOrganizerListResponse.organizers:type_name -> osmi.MyOrganizerResponse
+	88,  // 52: osmi.TicketRefundResponse.tickets:type_name -> osmi.TicketRefundItem
+	106, // 53: osmi.TicketRefundResponse.requested_at:type_name -> google.protobuf.Timestamp
+	106, // 54: osmi.TicketRefundResponse.approved_at:type_name -> google.protobuf.Timestamp
+	106, // 55: osmi.TicketRefundResponse.completed_at:type_name -> google.protobuf.Timestamp
+	100, // 56: osmi.TicketRefundResponse.history:type_name -> osmi.TicketRefundStatusEvent
+	106, // 57: osmi.RefundEligibleTicket.event_ends_at:type_name -> google.protobuf.Timestamp
+	91,  // 58: osmi.ListRefundEligibleTicketsResponse.tickets:type_name -> osmi.RefundEligibleTicket
+	106, // 59: osmi.RefundQueueRequest.requested_at:type_name -> google.protobuf.Timestamp
+	106, // 60: osmi.RefundQueueRequest.processing_at:type_name -> google.protobuf.Timestamp
+	106, // 61: osmi.RefundQueueRequest.review_due_at:type_name -> google.protobuf.Timestamp
+	106, // 62: osmi.RefundQueueException.created_at:type_name -> google.protobuf.Timestamp
+	106, // 63: osmi.RefundQueueException.review_due_at:type_name -> google.protobuf.Timestamp
+	94,  // 64: osmi.ListTicketRefundQueueResponse.requests:type_name -> osmi.RefundQueueRequest
+	95,  // 65: osmi.ListTicketRefundQueueResponse.exceptions:type_name -> osmi.RefundQueueException
+	106, // 66: osmi.TicketRefundStatusEvent.changed_at:type_name -> google.protobuf.Timestamp
+	76,  // 67: osmi.OsmiService.CreatePaymentIntent:input_type -> osmi.CreatePaymentIntentRequest
+	78,  // 68: osmi.OsmiService.CreatePayment:input_type -> osmi.CreatePaymentRequest
+	80,  // 69: osmi.OsmiService.HandleWebhook:input_type -> osmi.WebhookRequest
 	4,   // 70: osmi.OsmiService.HealthCheck:input_type -> osmi.Empty
-	67,  // 71: osmi.OsmiService.CreateOrder:input_type -> osmi.CreateOrderRequest
-	68,  // 72: osmi.OsmiService.CheckCheckoutAttemptRelease:input_type -> osmi.CheckCheckoutAttemptReleaseRequest
-	72,  // 73: osmi.OsmiService.GetOrderConfirmation:input_type -> osmi.GetOrderConfirmationRequest
-	82,  // 74: osmi.OsmiService.SubmitTicketRefund:input_type -> osmi.SubmitTicketRefundRequest
-	83,  // 75: osmi.OsmiService.GetTicketRefund:input_type -> osmi.GetTicketRefundRequest
-	100, // 76: osmi.OsmiService.StartRefundGuestAccess:input_type -> osmi.StartRefundGuestAccessRequest
-	101, // 77: osmi.OsmiService.VerifyRefundGuestAccess:input_type -> osmi.VerifyRefundGuestAccessRequest
-	89,  // 78: osmi.OsmiService.ListRefundEligibleTickets:input_type -> osmi.ListRefundEligibleTicketsRequest
-	84,  // 79: osmi.OsmiService.ApproveTicketRefund:input_type -> osmi.ApproveTicketRefundRequest
-	85,  // 80: osmi.OsmiService.RejectTicketRefund:input_type -> osmi.RejectTicketRefundRequest
-	86,  // 81: osmi.OsmiService.ProcessTicketRefund:input_type -> osmi.ProcessTicketRefundRequest
-	92,  // 82: osmi.OsmiService.ListTicketRefundQueue:input_type -> osmi.ListTicketRefundQueueRequest
-	96,  // 83: osmi.OsmiService.ResolveExternalTicketRefund:input_type -> osmi.ResolveExternalTicketRefundRequest
-	97,  // 84: osmi.OsmiService.ClaimExternalTicketRefundReview:input_type -> osmi.ClaimExternalTicketRefundReviewRequest
-	98,  // 85: osmi.OsmiService.ResolveLinkedTicketRefund:input_type -> osmi.ResolveLinkedTicketRefundRequest
-	49,  // 86: osmi.OsmiService.Login:input_type -> osmi.LoginRequest
-	51,  // 87: osmi.OsmiService.Logout:input_type -> osmi.LogoutRequest
-	52,  // 88: osmi.OsmiService.RefreshToken:input_type -> osmi.RefreshTokenRequest
+	68,  // 71: osmi.OsmiService.CreateOrder:input_type -> osmi.CreateOrderRequest
+	69,  // 72: osmi.OsmiService.CheckCheckoutAttemptRelease:input_type -> osmi.CheckCheckoutAttemptReleaseRequest
+	73,  // 73: osmi.OsmiService.GetOrderConfirmation:input_type -> osmi.GetOrderConfirmationRequest
+	83,  // 74: osmi.OsmiService.SubmitTicketRefund:input_type -> osmi.SubmitTicketRefundRequest
+	84,  // 75: osmi.OsmiService.GetTicketRefund:input_type -> osmi.GetTicketRefundRequest
+	101, // 76: osmi.OsmiService.StartRefundGuestAccess:input_type -> osmi.StartRefundGuestAccessRequest
+	102, // 77: osmi.OsmiService.VerifyRefundGuestAccess:input_type -> osmi.VerifyRefundGuestAccessRequest
+	90,  // 78: osmi.OsmiService.ListRefundEligibleTickets:input_type -> osmi.ListRefundEligibleTicketsRequest
+	85,  // 79: osmi.OsmiService.ApproveTicketRefund:input_type -> osmi.ApproveTicketRefundRequest
+	86,  // 80: osmi.OsmiService.RejectTicketRefund:input_type -> osmi.RejectTicketRefundRequest
+	87,  // 81: osmi.OsmiService.ProcessTicketRefund:input_type -> osmi.ProcessTicketRefundRequest
+	93,  // 82: osmi.OsmiService.ListTicketRefundQueue:input_type -> osmi.ListTicketRefundQueueRequest
+	97,  // 83: osmi.OsmiService.ResolveExternalTicketRefund:input_type -> osmi.ResolveExternalTicketRefundRequest
+	98,  // 84: osmi.OsmiService.ClaimExternalTicketRefundReview:input_type -> osmi.ClaimExternalTicketRefundReviewRequest
+	99,  // 85: osmi.OsmiService.ResolveLinkedTicketRefund:input_type -> osmi.ResolveLinkedTicketRefundRequest
+	50,  // 86: osmi.OsmiService.Login:input_type -> osmi.LoginRequest
+	52,  // 87: osmi.OsmiService.Logout:input_type -> osmi.LogoutRequest
+	53,  // 88: osmi.OsmiService.RefreshToken:input_type -> osmi.RefreshTokenRequest
 	42,  // 89: osmi.OsmiService.CreateUser:input_type -> osmi.CreateUserRequest
-	43,  // 90: osmi.OsmiService.GetUser:input_type -> osmi.GetUserRequest
-	44,  // 91: osmi.OsmiService.UpdateUser:input_type -> osmi.UpdateUserRequest
-	45,  // 92: osmi.OsmiService.DeleteUser:input_type -> osmi.DeleteUserRequest
-	65,  // 93: osmi.OsmiService.ListUsers:input_type -> osmi.ListUsersRequest
-	4,   // 94: osmi.OsmiService.ListMyOrganizers:input_type -> osmi.Empty
-	31,  // 95: osmi.OsmiService.CreateCustomer:input_type -> osmi.CreateCustomerRequest
-	32,  // 96: osmi.OsmiService.GetCustomer:input_type -> osmi.GetCustomerRequest
-	33,  // 97: osmi.OsmiService.UpdateCustomer:input_type -> osmi.UpdateCustomerRequest
-	35,  // 98: osmi.OsmiService.ListCustomers:input_type -> osmi.ListCustomersRequest
-	4,   // 99: osmi.OsmiService.GetCustomerStats:input_type -> osmi.Empty
-	36,  // 100: osmi.OsmiService.GetCustomerTickets:input_type -> osmi.GetCustomerTicketsRequest
-	54,  // 101: osmi.OsmiService.CreateEvent:input_type -> osmi.CreateEventRequest
-	55,  // 102: osmi.OsmiService.GetEvent:input_type -> osmi.GetEventRequest
-	57,  // 103: osmi.OsmiService.ListEvents:input_type -> osmi.ListEventsRequest
-	56,  // 104: osmi.OsmiService.UpdateEvent:input_type -> osmi.UpdateEventRequest
-	61,  // 105: osmi.OsmiService.CreateCategory:input_type -> osmi.CreateCategoryRequest
-	62,  // 106: osmi.OsmiService.GetEventCategories:input_type -> osmi.GetEventCategoriesRequest
-	24,  // 107: osmi.OsmiService.CreateTicketType:input_type -> osmi.CreateTicketTypeRequest
-	25,  // 108: osmi.OsmiService.GetTicketType:input_type -> osmi.GetTicketTypeRequest
-	26,  // 109: osmi.OsmiService.ListTicketTypes:input_type -> osmi.ListTicketTypesRequest
-	27,  // 110: osmi.OsmiService.UpdateTicketType:input_type -> osmi.UpdateTicketTypeRequest
-	28,  // 111: osmi.OsmiService.DeleteTicketType:input_type -> osmi.DeleteTicketTypeRequest
-	6,   // 112: osmi.OsmiService.ListCheckInEvents:input_type -> osmi.ListCheckInEventsRequest
-	9,   // 113: osmi.OsmiService.ValidateTicketCredential:input_type -> osmi.ValidateTicketCredentialRequest
-	11,  // 114: osmi.OsmiService.ReserveTicket:input_type -> osmi.ReserveTicketRequest
-	12,  // 115: osmi.OsmiService.CheckInTicket:input_type -> osmi.CheckInTicketRequest
-	14,  // 116: osmi.OsmiService.TransferTicket:input_type -> osmi.TransferTicketRequest
-	15,  // 117: osmi.OsmiService.ListTickets:input_type -> osmi.ListTicketsRequest
-	46,  // 118: osmi.OsmiService.GetUserTickets:input_type -> osmi.GetUserTicketsRequest
-	17,  // 119: osmi.OsmiService.UpdateTicketStatus:input_type -> osmi.UpdateTicketStatusRequest
-	16,  // 120: osmi.OsmiService.UpdateTicket:input_type -> osmi.UpdateTicketRequest
-	18,  // 121: osmi.OsmiService.GetTicketDetails:input_type -> osmi.GetTicketRequest
-	19,  // 122: osmi.OsmiService.GetTicketStats:input_type -> osmi.GetTicketStatsRequest
-	4,   // 123: osmi.OsmiService.ExpireReservations:input_type -> osmi.Empty
-	76,  // 124: osmi.OsmiService.CreatePaymentIntent:output_type -> osmi.PaymentIntentResponse
-	78,  // 125: osmi.OsmiService.CreatePayment:output_type -> osmi.PaymentProcessingResponse
-	4,   // 126: osmi.OsmiService.HandleWebhook:output_type -> osmi.Empty
-	5,   // 127: osmi.OsmiService.HealthCheck:output_type -> osmi.HealthResponse
-	71,  // 128: osmi.OsmiService.CreateOrder:output_type -> osmi.OrderResponse
-	69,  // 129: osmi.OsmiService.CheckCheckoutAttemptRelease:output_type -> osmi.CheckCheckoutAttemptReleaseResponse
-	74,  // 130: osmi.OsmiService.GetOrderConfirmation:output_type -> osmi.OrderConfirmationResponse
-	88,  // 131: osmi.OsmiService.SubmitTicketRefund:output_type -> osmi.TicketRefundResponse
-	88,  // 132: osmi.OsmiService.GetTicketRefund:output_type -> osmi.TicketRefundResponse
-	4,   // 133: osmi.OsmiService.StartRefundGuestAccess:output_type -> osmi.Empty
-	102, // 134: osmi.OsmiService.VerifyRefundGuestAccess:output_type -> osmi.VerifyRefundGuestAccessResponse
-	91,  // 135: osmi.OsmiService.ListRefundEligibleTickets:output_type -> osmi.ListRefundEligibleTicketsResponse
-	88,  // 136: osmi.OsmiService.ApproveTicketRefund:output_type -> osmi.TicketRefundResponse
-	88,  // 137: osmi.OsmiService.RejectTicketRefund:output_type -> osmi.TicketRefundResponse
-	88,  // 138: osmi.OsmiService.ProcessTicketRefund:output_type -> osmi.TicketRefundResponse
-	95,  // 139: osmi.OsmiService.ListTicketRefundQueue:output_type -> osmi.ListTicketRefundQueueResponse
-	4,   // 140: osmi.OsmiService.ResolveExternalTicketRefund:output_type -> osmi.Empty
-	4,   // 141: osmi.OsmiService.ClaimExternalTicketRefundReview:output_type -> osmi.Empty
-	88,  // 142: osmi.OsmiService.ResolveLinkedTicketRefund:output_type -> osmi.TicketRefundResponse
-	50,  // 143: osmi.OsmiService.Login:output_type -> osmi.LoginResponse
-	4,   // 144: osmi.OsmiService.Logout:output_type -> osmi.Empty
-	53,  // 145: osmi.OsmiService.RefreshToken:output_type -> osmi.RefreshTokenResponse
-	48,  // 146: osmi.OsmiService.CreateUser:output_type -> osmi.UserResponse
-	48,  // 147: osmi.OsmiService.GetUser:output_type -> osmi.UserResponse
-	48,  // 148: osmi.OsmiService.UpdateUser:output_type -> osmi.UserResponse
-	4,   // 149: osmi.OsmiService.DeleteUser:output_type -> osmi.Empty
-	66,  // 150: osmi.OsmiService.ListUsers:output_type -> osmi.UserListResponse
-	81,  // 151: osmi.OsmiService.ListMyOrganizers:output_type -> osmi.MyOrganizerListResponse
-	38,  // 152: osmi.OsmiService.CreateCustomer:output_type -> osmi.CustomerResponse
-	38,  // 153: osmi.OsmiService.GetCustomer:output_type -> osmi.CustomerResponse
-	38,  // 154: osmi.OsmiService.UpdateCustomer:output_type -> osmi.CustomerResponse
-	39,  // 155: osmi.OsmiService.ListCustomers:output_type -> osmi.CustomerListResponse
-	40,  // 156: osmi.OsmiService.GetCustomerStats:output_type -> osmi.CustomerStatsResponse
-	21,  // 157: osmi.OsmiService.GetCustomerTickets:output_type -> osmi.TicketListResponse
-	59,  // 158: osmi.OsmiService.CreateEvent:output_type -> osmi.EventResponse
-	59,  // 159: osmi.OsmiService.GetEvent:output_type -> osmi.EventResponse
-	60,  // 160: osmi.OsmiService.ListEvents:output_type -> osmi.EventListResponse
-	59,  // 161: osmi.OsmiService.UpdateEvent:output_type -> osmi.EventResponse
-	63,  // 162: osmi.OsmiService.CreateCategory:output_type -> osmi.CategoryResponse
-	64,  // 163: osmi.OsmiService.GetEventCategories:output_type -> osmi.CategoryListResponse
-	29,  // 164: osmi.OsmiService.CreateTicketType:output_type -> osmi.TicketTypeResponse
-	29,  // 165: osmi.OsmiService.GetTicketType:output_type -> osmi.TicketTypeResponse
-	30,  // 166: osmi.OsmiService.ListTicketTypes:output_type -> osmi.TicketTypeListResponse
-	29,  // 167: osmi.OsmiService.UpdateTicketType:output_type -> osmi.TicketTypeResponse
-	4,   // 168: osmi.OsmiService.DeleteTicketType:output_type -> osmi.Empty
-	8,   // 169: osmi.OsmiService.ListCheckInEvents:output_type -> osmi.ListCheckInEventsResponse
-	10,  // 170: osmi.OsmiService.ValidateTicketCredential:output_type -> osmi.ValidateTicketCredentialResponse
-	20,  // 171: osmi.OsmiService.ReserveTicket:output_type -> osmi.TicketResponse
-	13,  // 172: osmi.OsmiService.CheckInTicket:output_type -> osmi.CheckInTicketResponse
-	20,  // 173: osmi.OsmiService.TransferTicket:output_type -> osmi.TicketResponse
-	21,  // 174: osmi.OsmiService.ListTickets:output_type -> osmi.TicketListResponse
-	21,  // 175: osmi.OsmiService.GetUserTickets:output_type -> osmi.TicketListResponse
-	20,  // 176: osmi.OsmiService.UpdateTicketStatus:output_type -> osmi.TicketResponse
-	20,  // 177: osmi.OsmiService.UpdateTicket:output_type -> osmi.TicketResponse
-	20,  // 178: osmi.OsmiService.GetTicketDetails:output_type -> osmi.TicketResponse
-	22,  // 179: osmi.OsmiService.GetTicketStats:output_type -> osmi.TicketStatsResponse
-	23,  // 180: osmi.OsmiService.ExpireReservations:output_type -> osmi.ExpireReservationsResponse
-	124, // [124:181] is the sub-list for method output_type
-	67,  // [67:124] is the sub-list for method input_type
+	43,  // 90: osmi.OsmiService.ConfirmCustomerRegistration:input_type -> osmi.ConfirmCustomerRegistrationRequest
+	44,  // 91: osmi.OsmiService.GetUser:input_type -> osmi.GetUserRequest
+	45,  // 92: osmi.OsmiService.UpdateUser:input_type -> osmi.UpdateUserRequest
+	46,  // 93: osmi.OsmiService.DeleteUser:input_type -> osmi.DeleteUserRequest
+	66,  // 94: osmi.OsmiService.ListUsers:input_type -> osmi.ListUsersRequest
+	4,   // 95: osmi.OsmiService.ListMyOrganizers:input_type -> osmi.Empty
+	31,  // 96: osmi.OsmiService.CreateCustomer:input_type -> osmi.CreateCustomerRequest
+	32,  // 97: osmi.OsmiService.GetCustomer:input_type -> osmi.GetCustomerRequest
+	33,  // 98: osmi.OsmiService.UpdateCustomer:input_type -> osmi.UpdateCustomerRequest
+	35,  // 99: osmi.OsmiService.ListCustomers:input_type -> osmi.ListCustomersRequest
+	4,   // 100: osmi.OsmiService.GetCustomerStats:input_type -> osmi.Empty
+	36,  // 101: osmi.OsmiService.GetCustomerTickets:input_type -> osmi.GetCustomerTicketsRequest
+	55,  // 102: osmi.OsmiService.CreateEvent:input_type -> osmi.CreateEventRequest
+	56,  // 103: osmi.OsmiService.GetEvent:input_type -> osmi.GetEventRequest
+	58,  // 104: osmi.OsmiService.ListEvents:input_type -> osmi.ListEventsRequest
+	57,  // 105: osmi.OsmiService.UpdateEvent:input_type -> osmi.UpdateEventRequest
+	62,  // 106: osmi.OsmiService.CreateCategory:input_type -> osmi.CreateCategoryRequest
+	63,  // 107: osmi.OsmiService.GetEventCategories:input_type -> osmi.GetEventCategoriesRequest
+	24,  // 108: osmi.OsmiService.CreateTicketType:input_type -> osmi.CreateTicketTypeRequest
+	25,  // 109: osmi.OsmiService.GetTicketType:input_type -> osmi.GetTicketTypeRequest
+	26,  // 110: osmi.OsmiService.ListTicketTypes:input_type -> osmi.ListTicketTypesRequest
+	27,  // 111: osmi.OsmiService.UpdateTicketType:input_type -> osmi.UpdateTicketTypeRequest
+	28,  // 112: osmi.OsmiService.DeleteTicketType:input_type -> osmi.DeleteTicketTypeRequest
+	6,   // 113: osmi.OsmiService.ListCheckInEvents:input_type -> osmi.ListCheckInEventsRequest
+	9,   // 114: osmi.OsmiService.ValidateTicketCredential:input_type -> osmi.ValidateTicketCredentialRequest
+	11,  // 115: osmi.OsmiService.ReserveTicket:input_type -> osmi.ReserveTicketRequest
+	12,  // 116: osmi.OsmiService.CheckInTicket:input_type -> osmi.CheckInTicketRequest
+	14,  // 117: osmi.OsmiService.TransferTicket:input_type -> osmi.TransferTicketRequest
+	15,  // 118: osmi.OsmiService.ListTickets:input_type -> osmi.ListTicketsRequest
+	47,  // 119: osmi.OsmiService.GetUserTickets:input_type -> osmi.GetUserTicketsRequest
+	17,  // 120: osmi.OsmiService.UpdateTicketStatus:input_type -> osmi.UpdateTicketStatusRequest
+	16,  // 121: osmi.OsmiService.UpdateTicket:input_type -> osmi.UpdateTicketRequest
+	18,  // 122: osmi.OsmiService.GetTicketDetails:input_type -> osmi.GetTicketRequest
+	19,  // 123: osmi.OsmiService.GetTicketStats:input_type -> osmi.GetTicketStatsRequest
+	4,   // 124: osmi.OsmiService.ExpireReservations:input_type -> osmi.Empty
+	77,  // 125: osmi.OsmiService.CreatePaymentIntent:output_type -> osmi.PaymentIntentResponse
+	79,  // 126: osmi.OsmiService.CreatePayment:output_type -> osmi.PaymentProcessingResponse
+	4,   // 127: osmi.OsmiService.HandleWebhook:output_type -> osmi.Empty
+	5,   // 128: osmi.OsmiService.HealthCheck:output_type -> osmi.HealthResponse
+	72,  // 129: osmi.OsmiService.CreateOrder:output_type -> osmi.OrderResponse
+	70,  // 130: osmi.OsmiService.CheckCheckoutAttemptRelease:output_type -> osmi.CheckCheckoutAttemptReleaseResponse
+	75,  // 131: osmi.OsmiService.GetOrderConfirmation:output_type -> osmi.OrderConfirmationResponse
+	89,  // 132: osmi.OsmiService.SubmitTicketRefund:output_type -> osmi.TicketRefundResponse
+	89,  // 133: osmi.OsmiService.GetTicketRefund:output_type -> osmi.TicketRefundResponse
+	4,   // 134: osmi.OsmiService.StartRefundGuestAccess:output_type -> osmi.Empty
+	103, // 135: osmi.OsmiService.VerifyRefundGuestAccess:output_type -> osmi.VerifyRefundGuestAccessResponse
+	92,  // 136: osmi.OsmiService.ListRefundEligibleTickets:output_type -> osmi.ListRefundEligibleTicketsResponse
+	89,  // 137: osmi.OsmiService.ApproveTicketRefund:output_type -> osmi.TicketRefundResponse
+	89,  // 138: osmi.OsmiService.RejectTicketRefund:output_type -> osmi.TicketRefundResponse
+	89,  // 139: osmi.OsmiService.ProcessTicketRefund:output_type -> osmi.TicketRefundResponse
+	96,  // 140: osmi.OsmiService.ListTicketRefundQueue:output_type -> osmi.ListTicketRefundQueueResponse
+	4,   // 141: osmi.OsmiService.ResolveExternalTicketRefund:output_type -> osmi.Empty
+	4,   // 142: osmi.OsmiService.ClaimExternalTicketRefundReview:output_type -> osmi.Empty
+	89,  // 143: osmi.OsmiService.ResolveLinkedTicketRefund:output_type -> osmi.TicketRefundResponse
+	51,  // 144: osmi.OsmiService.Login:output_type -> osmi.LoginResponse
+	4,   // 145: osmi.OsmiService.Logout:output_type -> osmi.Empty
+	54,  // 146: osmi.OsmiService.RefreshToken:output_type -> osmi.RefreshTokenResponse
+	49,  // 147: osmi.OsmiService.CreateUser:output_type -> osmi.UserResponse
+	49,  // 148: osmi.OsmiService.ConfirmCustomerRegistration:output_type -> osmi.UserResponse
+	49,  // 149: osmi.OsmiService.GetUser:output_type -> osmi.UserResponse
+	49,  // 150: osmi.OsmiService.UpdateUser:output_type -> osmi.UserResponse
+	4,   // 151: osmi.OsmiService.DeleteUser:output_type -> osmi.Empty
+	67,  // 152: osmi.OsmiService.ListUsers:output_type -> osmi.UserListResponse
+	82,  // 153: osmi.OsmiService.ListMyOrganizers:output_type -> osmi.MyOrganizerListResponse
+	38,  // 154: osmi.OsmiService.CreateCustomer:output_type -> osmi.CustomerResponse
+	38,  // 155: osmi.OsmiService.GetCustomer:output_type -> osmi.CustomerResponse
+	38,  // 156: osmi.OsmiService.UpdateCustomer:output_type -> osmi.CustomerResponse
+	39,  // 157: osmi.OsmiService.ListCustomers:output_type -> osmi.CustomerListResponse
+	40,  // 158: osmi.OsmiService.GetCustomerStats:output_type -> osmi.CustomerStatsResponse
+	21,  // 159: osmi.OsmiService.GetCustomerTickets:output_type -> osmi.TicketListResponse
+	60,  // 160: osmi.OsmiService.CreateEvent:output_type -> osmi.EventResponse
+	60,  // 161: osmi.OsmiService.GetEvent:output_type -> osmi.EventResponse
+	61,  // 162: osmi.OsmiService.ListEvents:output_type -> osmi.EventListResponse
+	60,  // 163: osmi.OsmiService.UpdateEvent:output_type -> osmi.EventResponse
+	64,  // 164: osmi.OsmiService.CreateCategory:output_type -> osmi.CategoryResponse
+	65,  // 165: osmi.OsmiService.GetEventCategories:output_type -> osmi.CategoryListResponse
+	29,  // 166: osmi.OsmiService.CreateTicketType:output_type -> osmi.TicketTypeResponse
+	29,  // 167: osmi.OsmiService.GetTicketType:output_type -> osmi.TicketTypeResponse
+	30,  // 168: osmi.OsmiService.ListTicketTypes:output_type -> osmi.TicketTypeListResponse
+	29,  // 169: osmi.OsmiService.UpdateTicketType:output_type -> osmi.TicketTypeResponse
+	4,   // 170: osmi.OsmiService.DeleteTicketType:output_type -> osmi.Empty
+	8,   // 171: osmi.OsmiService.ListCheckInEvents:output_type -> osmi.ListCheckInEventsResponse
+	10,  // 172: osmi.OsmiService.ValidateTicketCredential:output_type -> osmi.ValidateTicketCredentialResponse
+	20,  // 173: osmi.OsmiService.ReserveTicket:output_type -> osmi.TicketResponse
+	13,  // 174: osmi.OsmiService.CheckInTicket:output_type -> osmi.CheckInTicketResponse
+	20,  // 175: osmi.OsmiService.TransferTicket:output_type -> osmi.TicketResponse
+	21,  // 176: osmi.OsmiService.ListTickets:output_type -> osmi.TicketListResponse
+	21,  // 177: osmi.OsmiService.GetUserTickets:output_type -> osmi.TicketListResponse
+	20,  // 178: osmi.OsmiService.UpdateTicketStatus:output_type -> osmi.TicketResponse
+	20,  // 179: osmi.OsmiService.UpdateTicket:output_type -> osmi.TicketResponse
+	20,  // 180: osmi.OsmiService.GetTicketDetails:output_type -> osmi.TicketResponse
+	22,  // 181: osmi.OsmiService.GetTicketStats:output_type -> osmi.TicketStatsResponse
+	23,  // 182: osmi.OsmiService.ExpireReservations:output_type -> osmi.ExpireReservationsResponse
+	125, // [125:183] is the sub-list for method output_type
+	67,  // [67:125] is the sub-list for method input_type
 	67,  // [67:67] is the sub-list for extension type_name
 	67,  // [67:67] is the sub-list for extension extendee
 	0,   // [0:67] is the sub-list for field type_name
@@ -9275,15 +9334,15 @@ func file_osmi_proto_init() {
 		(*CustomerLookup_PublicId)(nil),
 		(*CustomerLookup_Email)(nil),
 	}
-	file_osmi_proto_msgTypes[40].OneofWrappers = []any{}
-	file_osmi_proto_msgTypes[52].OneofWrappers = []any{}
+	file_osmi_proto_msgTypes[41].OneofWrappers = []any{}
+	file_osmi_proto_msgTypes[53].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_osmi_proto_rawDesc), len(file_osmi_proto_rawDesc)),
 			NumEnums:      4,
-			NumMessages:   101,
+			NumMessages:   102,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

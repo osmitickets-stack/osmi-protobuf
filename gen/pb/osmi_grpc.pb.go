@@ -42,6 +42,7 @@ const (
 	OsmiService_Logout_FullMethodName                          = "/osmi.OsmiService/Logout"
 	OsmiService_RefreshToken_FullMethodName                    = "/osmi.OsmiService/RefreshToken"
 	OsmiService_CreateUser_FullMethodName                      = "/osmi.OsmiService/CreateUser"
+	OsmiService_ConfirmCustomerRegistration_FullMethodName     = "/osmi.OsmiService/ConfirmCustomerRegistration"
 	OsmiService_GetUser_FullMethodName                         = "/osmi.OsmiService/GetUser"
 	OsmiService_UpdateUser_FullMethodName                      = "/osmi.OsmiService/UpdateUser"
 	OsmiService_DeleteUser_FullMethodName                      = "/osmi.OsmiService/DeleteUser"
@@ -125,6 +126,7 @@ type OsmiServiceClient interface {
 	// USERS
 	// =========================
 	CreateUser(ctx context.Context, in *CreateUserRequest, opts ...grpc.CallOption) (*UserResponse, error)
+	ConfirmCustomerRegistration(ctx context.Context, in *ConfirmCustomerRegistrationRequest, opts ...grpc.CallOption) (*UserResponse, error)
 	GetUser(ctx context.Context, in *GetUserRequest, opts ...grpc.CallOption) (*UserResponse, error)
 	UpdateUser(ctx context.Context, in *UpdateUserRequest, opts ...grpc.CallOption) (*UserResponse, error)
 	DeleteUser(ctx context.Context, in *DeleteUserRequest, opts ...grpc.CallOption) (*Empty, error)
@@ -407,6 +409,16 @@ func (c *osmiServiceClient) CreateUser(ctx context.Context, in *CreateUserReques
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(UserResponse)
 	err := c.cc.Invoke(ctx, OsmiService_CreateUser_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *osmiServiceClient) ConfirmCustomerRegistration(ctx context.Context, in *ConfirmCustomerRegistrationRequest, opts ...grpc.CallOption) (*UserResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UserResponse)
+	err := c.cc.Invoke(ctx, OsmiService_ConfirmCustomerRegistration_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -800,6 +812,7 @@ type OsmiServiceServer interface {
 	// USERS
 	// =========================
 	CreateUser(context.Context, *CreateUserRequest) (*UserResponse, error)
+	ConfirmCustomerRegistration(context.Context, *ConfirmCustomerRegistrationRequest) (*UserResponse, error)
 	GetUser(context.Context, *GetUserRequest) (*UserResponse, error)
 	UpdateUser(context.Context, *UpdateUserRequest) (*UserResponse, error)
 	DeleteUser(context.Context, *DeleteUserRequest) (*Empty, error)
@@ -926,6 +939,9 @@ func (UnimplementedOsmiServiceServer) RefreshToken(context.Context, *RefreshToke
 }
 func (UnimplementedOsmiServiceServer) CreateUser(context.Context, *CreateUserRequest) (*UserResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method CreateUser not implemented")
+}
+func (UnimplementedOsmiServiceServer) ConfirmCustomerRegistration(context.Context, *ConfirmCustomerRegistrationRequest) (*UserResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ConfirmCustomerRegistration not implemented")
 }
 func (UnimplementedOsmiServiceServer) GetUser(context.Context, *GetUserRequest) (*UserResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetUser not implemented")
@@ -1460,6 +1476,24 @@ func _OsmiService_CreateUser_Handler(srv interface{}, ctx context.Context, dec f
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(OsmiServiceServer).CreateUser(ctx, req.(*CreateUserRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _OsmiService_ConfirmCustomerRegistration_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ConfirmCustomerRegistrationRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(OsmiServiceServer).ConfirmCustomerRegistration(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: OsmiService_ConfirmCustomerRegistration_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(OsmiServiceServer).ConfirmCustomerRegistration(ctx, req.(*ConfirmCustomerRegistrationRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -2174,6 +2208,10 @@ var OsmiService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "CreateUser",
 			Handler:    _OsmiService_CreateUser_Handler,
+		},
+		{
+			MethodName: "ConfirmCustomerRegistration",
+			Handler:    _OsmiService_ConfirmCustomerRegistration_Handler,
 		},
 		{
 			MethodName: "GetUser",

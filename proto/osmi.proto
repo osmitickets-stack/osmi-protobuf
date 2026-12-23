@@ -140,6 +140,12 @@ service OsmiService {
       body: "*"
     };
   }
+  rpc ConfirmCustomerRegistration(ConfirmCustomerRegistrationRequest) returns (UserResponse) {
+    option (google.api.http) = {
+      post: "/v1/users/confirm"
+      body: "*"
+    };
+  }
 
   rpc GetUser(GetUserRequest) returns (UserResponse) {
     option (google.api.http) = {
@@ -822,6 +828,11 @@ message CreateUserRequest {
   string password = 3;
   string role = 4;
   reserved 100 to 199;
+}
+
+message ConfirmCustomerRegistrationRequest {
+  string email = 1;
+  string code = 2;
 }
 
 message GetUserRequest {
