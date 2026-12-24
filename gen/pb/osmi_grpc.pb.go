@@ -19,49 +19,64 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	OsmiService_CreatePaymentIntent_FullMethodName      = "/osmi.OsmiService/CreatePaymentIntent"
-	OsmiService_CreatePayment_FullMethodName            = "/osmi.OsmiService/CreatePayment"
-	OsmiService_HandleWebhook_FullMethodName            = "/osmi.OsmiService/HandleWebhook"
-	OsmiService_HealthCheck_FullMethodName              = "/osmi.OsmiService/HealthCheck"
-	OsmiService_CreateOrder_FullMethodName              = "/osmi.OsmiService/CreateOrder"
-	OsmiService_GetOrderConfirmation_FullMethodName     = "/osmi.OsmiService/GetOrderConfirmation"
-	OsmiService_Login_FullMethodName                    = "/osmi.OsmiService/Login"
-	OsmiService_Logout_FullMethodName                   = "/osmi.OsmiService/Logout"
-	OsmiService_RefreshToken_FullMethodName             = "/osmi.OsmiService/RefreshToken"
-	OsmiService_CreateUser_FullMethodName               = "/osmi.OsmiService/CreateUser"
-	OsmiService_GetUser_FullMethodName                  = "/osmi.OsmiService/GetUser"
-	OsmiService_UpdateUser_FullMethodName               = "/osmi.OsmiService/UpdateUser"
-	OsmiService_DeleteUser_FullMethodName               = "/osmi.OsmiService/DeleteUser"
-	OsmiService_ListUsers_FullMethodName                = "/osmi.OsmiService/ListUsers"
-	OsmiService_CreateCustomer_FullMethodName           = "/osmi.OsmiService/CreateCustomer"
-	OsmiService_GetCustomer_FullMethodName              = "/osmi.OsmiService/GetCustomer"
-	OsmiService_UpdateCustomer_FullMethodName           = "/osmi.OsmiService/UpdateCustomer"
-	OsmiService_ListCustomers_FullMethodName            = "/osmi.OsmiService/ListCustomers"
-	OsmiService_GetCustomerStats_FullMethodName         = "/osmi.OsmiService/GetCustomerStats"
-	OsmiService_GetCustomerTickets_FullMethodName       = "/osmi.OsmiService/GetCustomerTickets"
-	OsmiService_CreateEvent_FullMethodName              = "/osmi.OsmiService/CreateEvent"
-	OsmiService_GetEvent_FullMethodName                 = "/osmi.OsmiService/GetEvent"
-	OsmiService_ListEvents_FullMethodName               = "/osmi.OsmiService/ListEvents"
-	OsmiService_UpdateEvent_FullMethodName              = "/osmi.OsmiService/UpdateEvent"
-	OsmiService_CreateCategory_FullMethodName           = "/osmi.OsmiService/CreateCategory"
-	OsmiService_GetEventCategories_FullMethodName       = "/osmi.OsmiService/GetEventCategories"
-	OsmiService_CreateTicketType_FullMethodName         = "/osmi.OsmiService/CreateTicketType"
-	OsmiService_GetTicketType_FullMethodName            = "/osmi.OsmiService/GetTicketType"
-	OsmiService_ListTicketTypes_FullMethodName          = "/osmi.OsmiService/ListTicketTypes"
-	OsmiService_UpdateTicketType_FullMethodName         = "/osmi.OsmiService/UpdateTicketType"
-	OsmiService_DeleteTicketType_FullMethodName         = "/osmi.OsmiService/DeleteTicketType"
-	OsmiService_ListCheckInEvents_FullMethodName        = "/osmi.OsmiService/ListCheckInEvents"
-	OsmiService_ValidateTicketCredential_FullMethodName = "/osmi.OsmiService/ValidateTicketCredential"
-	OsmiService_ReserveTicket_FullMethodName            = "/osmi.OsmiService/ReserveTicket"
-	OsmiService_CheckInTicket_FullMethodName            = "/osmi.OsmiService/CheckInTicket"
-	OsmiService_TransferTicket_FullMethodName           = "/osmi.OsmiService/TransferTicket"
-	OsmiService_ListTickets_FullMethodName              = "/osmi.OsmiService/ListTickets"
-	OsmiService_GetUserTickets_FullMethodName           = "/osmi.OsmiService/GetUserTickets"
-	OsmiService_UpdateTicketStatus_FullMethodName       = "/osmi.OsmiService/UpdateTicketStatus"
-	OsmiService_UpdateTicket_FullMethodName             = "/osmi.OsmiService/UpdateTicket"
-	OsmiService_GetTicketDetails_FullMethodName         = "/osmi.OsmiService/GetTicketDetails"
-	OsmiService_GetTicketStats_FullMethodName           = "/osmi.OsmiService/GetTicketStats"
-	OsmiService_ExpireReservations_FullMethodName       = "/osmi.OsmiService/ExpireReservations"
+	OsmiService_CreatePaymentIntent_FullMethodName             = "/osmi.OsmiService/CreatePaymentIntent"
+	OsmiService_CreatePayment_FullMethodName                   = "/osmi.OsmiService/CreatePayment"
+	OsmiService_HandleWebhook_FullMethodName                   = "/osmi.OsmiService/HandleWebhook"
+	OsmiService_HealthCheck_FullMethodName                     = "/osmi.OsmiService/HealthCheck"
+	OsmiService_CreateOrder_FullMethodName                     = "/osmi.OsmiService/CreateOrder"
+	OsmiService_CheckCheckoutAttemptRelease_FullMethodName     = "/osmi.OsmiService/CheckCheckoutAttemptRelease"
+	OsmiService_GetOrderConfirmation_FullMethodName            = "/osmi.OsmiService/GetOrderConfirmation"
+	OsmiService_SubmitTicketRefund_FullMethodName              = "/osmi.OsmiService/SubmitTicketRefund"
+	OsmiService_GetTicketRefund_FullMethodName                 = "/osmi.OsmiService/GetTicketRefund"
+	OsmiService_StartRefundGuestAccess_FullMethodName          = "/osmi.OsmiService/StartRefundGuestAccess"
+	OsmiService_VerifyRefundGuestAccess_FullMethodName         = "/osmi.OsmiService/VerifyRefundGuestAccess"
+	OsmiService_ListRefundEligibleTickets_FullMethodName       = "/osmi.OsmiService/ListRefundEligibleTickets"
+	OsmiService_ApproveTicketRefund_FullMethodName             = "/osmi.OsmiService/ApproveTicketRefund"
+	OsmiService_RejectTicketRefund_FullMethodName              = "/osmi.OsmiService/RejectTicketRefund"
+	OsmiService_ProcessTicketRefund_FullMethodName             = "/osmi.OsmiService/ProcessTicketRefund"
+	OsmiService_ListTicketRefundQueue_FullMethodName           = "/osmi.OsmiService/ListTicketRefundQueue"
+	OsmiService_ResolveExternalTicketRefund_FullMethodName     = "/osmi.OsmiService/ResolveExternalTicketRefund"
+	OsmiService_ClaimExternalTicketRefundReview_FullMethodName = "/osmi.OsmiService/ClaimExternalTicketRefundReview"
+	OsmiService_ResolveLinkedTicketRefund_FullMethodName       = "/osmi.OsmiService/ResolveLinkedTicketRefund"
+	OsmiService_Login_FullMethodName                           = "/osmi.OsmiService/Login"
+	OsmiService_Logout_FullMethodName                          = "/osmi.OsmiService/Logout"
+	OsmiService_RefreshToken_FullMethodName                    = "/osmi.OsmiService/RefreshToken"
+	OsmiService_CreateUser_FullMethodName                      = "/osmi.OsmiService/CreateUser"
+	OsmiService_ConfirmCustomerRegistration_FullMethodName     = "/osmi.OsmiService/ConfirmCustomerRegistration"
+	OsmiService_GetUser_FullMethodName                         = "/osmi.OsmiService/GetUser"
+	OsmiService_UpdateUser_FullMethodName                      = "/osmi.OsmiService/UpdateUser"
+	OsmiService_DeleteUser_FullMethodName                      = "/osmi.OsmiService/DeleteUser"
+	OsmiService_ListUsers_FullMethodName                       = "/osmi.OsmiService/ListUsers"
+	OsmiService_ListMyOrganizers_FullMethodName                = "/osmi.OsmiService/ListMyOrganizers"
+	OsmiService_CreateCustomer_FullMethodName                  = "/osmi.OsmiService/CreateCustomer"
+	OsmiService_GetCustomer_FullMethodName                     = "/osmi.OsmiService/GetCustomer"
+	OsmiService_UpdateCustomer_FullMethodName                  = "/osmi.OsmiService/UpdateCustomer"
+	OsmiService_ListCustomers_FullMethodName                   = "/osmi.OsmiService/ListCustomers"
+	OsmiService_GetCustomerStats_FullMethodName                = "/osmi.OsmiService/GetCustomerStats"
+	OsmiService_GetCustomerTickets_FullMethodName              = "/osmi.OsmiService/GetCustomerTickets"
+	OsmiService_CreateEvent_FullMethodName                     = "/osmi.OsmiService/CreateEvent"
+	OsmiService_GetEvent_FullMethodName                        = "/osmi.OsmiService/GetEvent"
+	OsmiService_ListEvents_FullMethodName                      = "/osmi.OsmiService/ListEvents"
+	OsmiService_UpdateEvent_FullMethodName                     = "/osmi.OsmiService/UpdateEvent"
+	OsmiService_CreateCategory_FullMethodName                  = "/osmi.OsmiService/CreateCategory"
+	OsmiService_GetEventCategories_FullMethodName              = "/osmi.OsmiService/GetEventCategories"
+	OsmiService_CreateTicketType_FullMethodName                = "/osmi.OsmiService/CreateTicketType"
+	OsmiService_GetTicketType_FullMethodName                   = "/osmi.OsmiService/GetTicketType"
+	OsmiService_ListTicketTypes_FullMethodName                 = "/osmi.OsmiService/ListTicketTypes"
+	OsmiService_UpdateTicketType_FullMethodName                = "/osmi.OsmiService/UpdateTicketType"
+	OsmiService_DeleteTicketType_FullMethodName                = "/osmi.OsmiService/DeleteTicketType"
+	OsmiService_ListCheckInEvents_FullMethodName               = "/osmi.OsmiService/ListCheckInEvents"
+	OsmiService_ValidateTicketCredential_FullMethodName        = "/osmi.OsmiService/ValidateTicketCredential"
+	OsmiService_ReserveTicket_FullMethodName                   = "/osmi.OsmiService/ReserveTicket"
+	OsmiService_CheckInTicket_FullMethodName                   = "/osmi.OsmiService/CheckInTicket"
+	OsmiService_TransferTicket_FullMethodName                  = "/osmi.OsmiService/TransferTicket"
+	OsmiService_ListTickets_FullMethodName                     = "/osmi.OsmiService/ListTickets"
+	OsmiService_GetUserTickets_FullMethodName                  = "/osmi.OsmiService/GetUserTickets"
+	OsmiService_UpdateTicketStatus_FullMethodName              = "/osmi.OsmiService/UpdateTicketStatus"
+	OsmiService_UpdateTicket_FullMethodName                    = "/osmi.OsmiService/UpdateTicket"
+	OsmiService_GetTicketDetails_FullMethodName                = "/osmi.OsmiService/GetTicketDetails"
+	OsmiService_GetTicketStats_FullMethodName                  = "/osmi.OsmiService/GetTicketStats"
+	OsmiService_ExpireReservations_FullMethodName              = "/osmi.OsmiService/ExpireReservations"
 )
 
 // OsmiServiceClient is the client API for OsmiService service.
@@ -82,7 +97,25 @@ type OsmiServiceClient interface {
 	// ORDERS
 	// =========================
 	CreateOrder(ctx context.Context, in *CreateOrderRequest, opts ...grpc.CallOption) (*OrderResponse, error)
+	// Discloses no purchase details. A separate limited recovery capability
+	// allows a browser to release its local checkout lock only after Server
+	// verifies that the earlier order and payment are terminal.
+	CheckCheckoutAttemptRelease(ctx context.Context, in *CheckCheckoutAttemptReleaseRequest, opts ...grpc.CallOption) (*CheckCheckoutAttemptReleaseResponse, error)
 	GetOrderConfirmation(ctx context.Context, in *GetOrderConfirmationRequest, opts ...grpc.CallOption) (*OrderConfirmationResponse, error)
+	// A5.1.22: only public order/ticket UUIDs enter this contract. Guest access
+	// requires the existing private checkout proof; responses are never cached.
+	SubmitTicketRefund(ctx context.Context, in *SubmitTicketRefundRequest, opts ...grpc.CallOption) (*TicketRefundResponse, error)
+	GetTicketRefund(ctx context.Context, in *GetTicketRefundRequest, opts ...grpc.CallOption) (*TicketRefundResponse, error)
+	StartRefundGuestAccess(ctx context.Context, in *StartRefundGuestAccessRequest, opts ...grpc.CallOption) (*Empty, error)
+	VerifyRefundGuestAccess(ctx context.Context, in *VerifyRefundGuestAccessRequest, opts ...grpc.CallOption) (*VerifyRefundGuestAccessResponse, error)
+	ListRefundEligibleTickets(ctx context.Context, in *ListRefundEligibleTicketsRequest, opts ...grpc.CallOption) (*ListRefundEligibleTicketsResponse, error)
+	ApproveTicketRefund(ctx context.Context, in *ApproveTicketRefundRequest, opts ...grpc.CallOption) (*TicketRefundResponse, error)
+	RejectTicketRefund(ctx context.Context, in *RejectTicketRefundRequest, opts ...grpc.CallOption) (*TicketRefundResponse, error)
+	ProcessTicketRefund(ctx context.Context, in *ProcessTicketRefundRequest, opts ...grpc.CallOption) (*TicketRefundResponse, error)
+	ListTicketRefundQueue(ctx context.Context, in *ListTicketRefundQueueRequest, opts ...grpc.CallOption) (*ListTicketRefundQueueResponse, error)
+	ResolveExternalTicketRefund(ctx context.Context, in *ResolveExternalTicketRefundRequest, opts ...grpc.CallOption) (*Empty, error)
+	ClaimExternalTicketRefundReview(ctx context.Context, in *ClaimExternalTicketRefundReviewRequest, opts ...grpc.CallOption) (*Empty, error)
+	ResolveLinkedTicketRefund(ctx context.Context, in *ResolveLinkedTicketRefundRequest, opts ...grpc.CallOption) (*TicketRefundResponse, error)
 	// =========================
 	// AUTH
 	// =========================
@@ -93,10 +126,13 @@ type OsmiServiceClient interface {
 	// USERS
 	// =========================
 	CreateUser(ctx context.Context, in *CreateUserRequest, opts ...grpc.CallOption) (*UserResponse, error)
+	ConfirmCustomerRegistration(ctx context.Context, in *ConfirmCustomerRegistrationRequest, opts ...grpc.CallOption) (*UserResponse, error)
 	GetUser(ctx context.Context, in *GetUserRequest, opts ...grpc.CallOption) (*UserResponse, error)
 	UpdateUser(ctx context.Context, in *UpdateUserRequest, opts ...grpc.CallOption) (*UserResponse, error)
 	DeleteUser(ctx context.Context, in *DeleteUserRequest, opts ...grpc.CallOption) (*Empty, error)
 	ListUsers(ctx context.Context, in *ListUsersRequest, opts ...grpc.CallOption) (*UserListResponse, error)
+	// Returns only the caller's currently approved organizer profiles.
+	ListMyOrganizers(ctx context.Context, in *Empty, opts ...grpc.CallOption) (*MyOrganizerListResponse, error)
 	// =========================
 	// CUSTOMERS
 	// =========================
@@ -199,10 +235,140 @@ func (c *osmiServiceClient) CreateOrder(ctx context.Context, in *CreateOrderRequ
 	return out, nil
 }
 
+func (c *osmiServiceClient) CheckCheckoutAttemptRelease(ctx context.Context, in *CheckCheckoutAttemptReleaseRequest, opts ...grpc.CallOption) (*CheckCheckoutAttemptReleaseResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CheckCheckoutAttemptReleaseResponse)
+	err := c.cc.Invoke(ctx, OsmiService_CheckCheckoutAttemptRelease_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *osmiServiceClient) GetOrderConfirmation(ctx context.Context, in *GetOrderConfirmationRequest, opts ...grpc.CallOption) (*OrderConfirmationResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(OrderConfirmationResponse)
 	err := c.cc.Invoke(ctx, OsmiService_GetOrderConfirmation_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *osmiServiceClient) SubmitTicketRefund(ctx context.Context, in *SubmitTicketRefundRequest, opts ...grpc.CallOption) (*TicketRefundResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TicketRefundResponse)
+	err := c.cc.Invoke(ctx, OsmiService_SubmitTicketRefund_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *osmiServiceClient) GetTicketRefund(ctx context.Context, in *GetTicketRefundRequest, opts ...grpc.CallOption) (*TicketRefundResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TicketRefundResponse)
+	err := c.cc.Invoke(ctx, OsmiService_GetTicketRefund_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *osmiServiceClient) StartRefundGuestAccess(ctx context.Context, in *StartRefundGuestAccessRequest, opts ...grpc.CallOption) (*Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Empty)
+	err := c.cc.Invoke(ctx, OsmiService_StartRefundGuestAccess_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *osmiServiceClient) VerifyRefundGuestAccess(ctx context.Context, in *VerifyRefundGuestAccessRequest, opts ...grpc.CallOption) (*VerifyRefundGuestAccessResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(VerifyRefundGuestAccessResponse)
+	err := c.cc.Invoke(ctx, OsmiService_VerifyRefundGuestAccess_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *osmiServiceClient) ListRefundEligibleTickets(ctx context.Context, in *ListRefundEligibleTicketsRequest, opts ...grpc.CallOption) (*ListRefundEligibleTicketsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListRefundEligibleTicketsResponse)
+	err := c.cc.Invoke(ctx, OsmiService_ListRefundEligibleTickets_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *osmiServiceClient) ApproveTicketRefund(ctx context.Context, in *ApproveTicketRefundRequest, opts ...grpc.CallOption) (*TicketRefundResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TicketRefundResponse)
+	err := c.cc.Invoke(ctx, OsmiService_ApproveTicketRefund_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *osmiServiceClient) RejectTicketRefund(ctx context.Context, in *RejectTicketRefundRequest, opts ...grpc.CallOption) (*TicketRefundResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TicketRefundResponse)
+	err := c.cc.Invoke(ctx, OsmiService_RejectTicketRefund_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *osmiServiceClient) ProcessTicketRefund(ctx context.Context, in *ProcessTicketRefundRequest, opts ...grpc.CallOption) (*TicketRefundResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TicketRefundResponse)
+	err := c.cc.Invoke(ctx, OsmiService_ProcessTicketRefund_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *osmiServiceClient) ListTicketRefundQueue(ctx context.Context, in *ListTicketRefundQueueRequest, opts ...grpc.CallOption) (*ListTicketRefundQueueResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListTicketRefundQueueResponse)
+	err := c.cc.Invoke(ctx, OsmiService_ListTicketRefundQueue_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *osmiServiceClient) ResolveExternalTicketRefund(ctx context.Context, in *ResolveExternalTicketRefundRequest, opts ...grpc.CallOption) (*Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Empty)
+	err := c.cc.Invoke(ctx, OsmiService_ResolveExternalTicketRefund_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *osmiServiceClient) ClaimExternalTicketRefundReview(ctx context.Context, in *ClaimExternalTicketRefundReviewRequest, opts ...grpc.CallOption) (*Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Empty)
+	err := c.cc.Invoke(ctx, OsmiService_ClaimExternalTicketRefundReview_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *osmiServiceClient) ResolveLinkedTicketRefund(ctx context.Context, in *ResolveLinkedTicketRefundRequest, opts ...grpc.CallOption) (*TicketRefundResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TicketRefundResponse)
+	err := c.cc.Invoke(ctx, OsmiService_ResolveLinkedTicketRefund_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -249,6 +415,16 @@ func (c *osmiServiceClient) CreateUser(ctx context.Context, in *CreateUserReques
 	return out, nil
 }
 
+func (c *osmiServiceClient) ConfirmCustomerRegistration(ctx context.Context, in *ConfirmCustomerRegistrationRequest, opts ...grpc.CallOption) (*UserResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UserResponse)
+	err := c.cc.Invoke(ctx, OsmiService_ConfirmCustomerRegistration_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *osmiServiceClient) GetUser(ctx context.Context, in *GetUserRequest, opts ...grpc.CallOption) (*UserResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(UserResponse)
@@ -283,6 +459,16 @@ func (c *osmiServiceClient) ListUsers(ctx context.Context, in *ListUsersRequest,
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(UserListResponse)
 	err := c.cc.Invoke(ctx, OsmiService_ListUsers_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *osmiServiceClient) ListMyOrganizers(ctx context.Context, in *Empty, opts ...grpc.CallOption) (*MyOrganizerListResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(MyOrganizerListResponse)
+	err := c.cc.Invoke(ctx, OsmiService_ListMyOrganizers_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -597,7 +783,25 @@ type OsmiServiceServer interface {
 	// ORDERS
 	// =========================
 	CreateOrder(context.Context, *CreateOrderRequest) (*OrderResponse, error)
+	// Discloses no purchase details. A separate limited recovery capability
+	// allows a browser to release its local checkout lock only after Server
+	// verifies that the earlier order and payment are terminal.
+	CheckCheckoutAttemptRelease(context.Context, *CheckCheckoutAttemptReleaseRequest) (*CheckCheckoutAttemptReleaseResponse, error)
 	GetOrderConfirmation(context.Context, *GetOrderConfirmationRequest) (*OrderConfirmationResponse, error)
+	// A5.1.22: only public order/ticket UUIDs enter this contract. Guest access
+	// requires the existing private checkout proof; responses are never cached.
+	SubmitTicketRefund(context.Context, *SubmitTicketRefundRequest) (*TicketRefundResponse, error)
+	GetTicketRefund(context.Context, *GetTicketRefundRequest) (*TicketRefundResponse, error)
+	StartRefundGuestAccess(context.Context, *StartRefundGuestAccessRequest) (*Empty, error)
+	VerifyRefundGuestAccess(context.Context, *VerifyRefundGuestAccessRequest) (*VerifyRefundGuestAccessResponse, error)
+	ListRefundEligibleTickets(context.Context, *ListRefundEligibleTicketsRequest) (*ListRefundEligibleTicketsResponse, error)
+	ApproveTicketRefund(context.Context, *ApproveTicketRefundRequest) (*TicketRefundResponse, error)
+	RejectTicketRefund(context.Context, *RejectTicketRefundRequest) (*TicketRefundResponse, error)
+	ProcessTicketRefund(context.Context, *ProcessTicketRefundRequest) (*TicketRefundResponse, error)
+	ListTicketRefundQueue(context.Context, *ListTicketRefundQueueRequest) (*ListTicketRefundQueueResponse, error)
+	ResolveExternalTicketRefund(context.Context, *ResolveExternalTicketRefundRequest) (*Empty, error)
+	ClaimExternalTicketRefundReview(context.Context, *ClaimExternalTicketRefundReviewRequest) (*Empty, error)
+	ResolveLinkedTicketRefund(context.Context, *ResolveLinkedTicketRefundRequest) (*TicketRefundResponse, error)
 	// =========================
 	// AUTH
 	// =========================
@@ -608,10 +812,13 @@ type OsmiServiceServer interface {
 	// USERS
 	// =========================
 	CreateUser(context.Context, *CreateUserRequest) (*UserResponse, error)
+	ConfirmCustomerRegistration(context.Context, *ConfirmCustomerRegistrationRequest) (*UserResponse, error)
 	GetUser(context.Context, *GetUserRequest) (*UserResponse, error)
 	UpdateUser(context.Context, *UpdateUserRequest) (*UserResponse, error)
 	DeleteUser(context.Context, *DeleteUserRequest) (*Empty, error)
 	ListUsers(context.Context, *ListUsersRequest) (*UserListResponse, error)
+	// Returns only the caller's currently approved organizer profiles.
+	ListMyOrganizers(context.Context, *Empty) (*MyOrganizerListResponse, error)
 	// =========================
 	// CUSTOMERS
 	// =========================
@@ -679,8 +886,47 @@ func (UnimplementedOsmiServiceServer) HealthCheck(context.Context, *Empty) (*Hea
 func (UnimplementedOsmiServiceServer) CreateOrder(context.Context, *CreateOrderRequest) (*OrderResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method CreateOrder not implemented")
 }
+func (UnimplementedOsmiServiceServer) CheckCheckoutAttemptRelease(context.Context, *CheckCheckoutAttemptReleaseRequest) (*CheckCheckoutAttemptReleaseResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method CheckCheckoutAttemptRelease not implemented")
+}
 func (UnimplementedOsmiServiceServer) GetOrderConfirmation(context.Context, *GetOrderConfirmationRequest) (*OrderConfirmationResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetOrderConfirmation not implemented")
+}
+func (UnimplementedOsmiServiceServer) SubmitTicketRefund(context.Context, *SubmitTicketRefundRequest) (*TicketRefundResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SubmitTicketRefund not implemented")
+}
+func (UnimplementedOsmiServiceServer) GetTicketRefund(context.Context, *GetTicketRefundRequest) (*TicketRefundResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetTicketRefund not implemented")
+}
+func (UnimplementedOsmiServiceServer) StartRefundGuestAccess(context.Context, *StartRefundGuestAccessRequest) (*Empty, error) {
+	return nil, status.Error(codes.Unimplemented, "method StartRefundGuestAccess not implemented")
+}
+func (UnimplementedOsmiServiceServer) VerifyRefundGuestAccess(context.Context, *VerifyRefundGuestAccessRequest) (*VerifyRefundGuestAccessResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method VerifyRefundGuestAccess not implemented")
+}
+func (UnimplementedOsmiServiceServer) ListRefundEligibleTickets(context.Context, *ListRefundEligibleTicketsRequest) (*ListRefundEligibleTicketsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListRefundEligibleTickets not implemented")
+}
+func (UnimplementedOsmiServiceServer) ApproveTicketRefund(context.Context, *ApproveTicketRefundRequest) (*TicketRefundResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ApproveTicketRefund not implemented")
+}
+func (UnimplementedOsmiServiceServer) RejectTicketRefund(context.Context, *RejectTicketRefundRequest) (*TicketRefundResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method RejectTicketRefund not implemented")
+}
+func (UnimplementedOsmiServiceServer) ProcessTicketRefund(context.Context, *ProcessTicketRefundRequest) (*TicketRefundResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ProcessTicketRefund not implemented")
+}
+func (UnimplementedOsmiServiceServer) ListTicketRefundQueue(context.Context, *ListTicketRefundQueueRequest) (*ListTicketRefundQueueResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListTicketRefundQueue not implemented")
+}
+func (UnimplementedOsmiServiceServer) ResolveExternalTicketRefund(context.Context, *ResolveExternalTicketRefundRequest) (*Empty, error) {
+	return nil, status.Error(codes.Unimplemented, "method ResolveExternalTicketRefund not implemented")
+}
+func (UnimplementedOsmiServiceServer) ClaimExternalTicketRefundReview(context.Context, *ClaimExternalTicketRefundReviewRequest) (*Empty, error) {
+	return nil, status.Error(codes.Unimplemented, "method ClaimExternalTicketRefundReview not implemented")
+}
+func (UnimplementedOsmiServiceServer) ResolveLinkedTicketRefund(context.Context, *ResolveLinkedTicketRefundRequest) (*TicketRefundResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ResolveLinkedTicketRefund not implemented")
 }
 func (UnimplementedOsmiServiceServer) Login(context.Context, *LoginRequest) (*LoginResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method Login not implemented")
@@ -694,6 +940,9 @@ func (UnimplementedOsmiServiceServer) RefreshToken(context.Context, *RefreshToke
 func (UnimplementedOsmiServiceServer) CreateUser(context.Context, *CreateUserRequest) (*UserResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method CreateUser not implemented")
 }
+func (UnimplementedOsmiServiceServer) ConfirmCustomerRegistration(context.Context, *ConfirmCustomerRegistrationRequest) (*UserResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ConfirmCustomerRegistration not implemented")
+}
 func (UnimplementedOsmiServiceServer) GetUser(context.Context, *GetUserRequest) (*UserResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetUser not implemented")
 }
@@ -705,6 +954,9 @@ func (UnimplementedOsmiServiceServer) DeleteUser(context.Context, *DeleteUserReq
 }
 func (UnimplementedOsmiServiceServer) ListUsers(context.Context, *ListUsersRequest) (*UserListResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListUsers not implemented")
+}
+func (UnimplementedOsmiServiceServer) ListMyOrganizers(context.Context, *Empty) (*MyOrganizerListResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListMyOrganizers not implemented")
 }
 func (UnimplementedOsmiServiceServer) CreateCustomer(context.Context, *CreateCustomerRequest) (*CustomerResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method CreateCustomer not implemented")
@@ -904,6 +1156,24 @@ func _OsmiService_CreateOrder_Handler(srv interface{}, ctx context.Context, dec 
 	return interceptor(ctx, in, info, handler)
 }
 
+func _OsmiService_CheckCheckoutAttemptRelease_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CheckCheckoutAttemptReleaseRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(OsmiServiceServer).CheckCheckoutAttemptRelease(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: OsmiService_CheckCheckoutAttemptRelease_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(OsmiServiceServer).CheckCheckoutAttemptRelease(ctx, req.(*CheckCheckoutAttemptReleaseRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _OsmiService_GetOrderConfirmation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(GetOrderConfirmationRequest)
 	if err := dec(in); err != nil {
@@ -918,6 +1188,222 @@ func _OsmiService_GetOrderConfirmation_Handler(srv interface{}, ctx context.Cont
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(OsmiServiceServer).GetOrderConfirmation(ctx, req.(*GetOrderConfirmationRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _OsmiService_SubmitTicketRefund_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SubmitTicketRefundRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(OsmiServiceServer).SubmitTicketRefund(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: OsmiService_SubmitTicketRefund_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(OsmiServiceServer).SubmitTicketRefund(ctx, req.(*SubmitTicketRefundRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _OsmiService_GetTicketRefund_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetTicketRefundRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(OsmiServiceServer).GetTicketRefund(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: OsmiService_GetTicketRefund_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(OsmiServiceServer).GetTicketRefund(ctx, req.(*GetTicketRefundRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _OsmiService_StartRefundGuestAccess_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(StartRefundGuestAccessRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(OsmiServiceServer).StartRefundGuestAccess(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: OsmiService_StartRefundGuestAccess_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(OsmiServiceServer).StartRefundGuestAccess(ctx, req.(*StartRefundGuestAccessRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _OsmiService_VerifyRefundGuestAccess_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(VerifyRefundGuestAccessRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(OsmiServiceServer).VerifyRefundGuestAccess(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: OsmiService_VerifyRefundGuestAccess_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(OsmiServiceServer).VerifyRefundGuestAccess(ctx, req.(*VerifyRefundGuestAccessRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _OsmiService_ListRefundEligibleTickets_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListRefundEligibleTicketsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(OsmiServiceServer).ListRefundEligibleTickets(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: OsmiService_ListRefundEligibleTickets_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(OsmiServiceServer).ListRefundEligibleTickets(ctx, req.(*ListRefundEligibleTicketsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _OsmiService_ApproveTicketRefund_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ApproveTicketRefundRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(OsmiServiceServer).ApproveTicketRefund(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: OsmiService_ApproveTicketRefund_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(OsmiServiceServer).ApproveTicketRefund(ctx, req.(*ApproveTicketRefundRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _OsmiService_RejectTicketRefund_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RejectTicketRefundRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(OsmiServiceServer).RejectTicketRefund(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: OsmiService_RejectTicketRefund_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(OsmiServiceServer).RejectTicketRefund(ctx, req.(*RejectTicketRefundRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _OsmiService_ProcessTicketRefund_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ProcessTicketRefundRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(OsmiServiceServer).ProcessTicketRefund(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: OsmiService_ProcessTicketRefund_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(OsmiServiceServer).ProcessTicketRefund(ctx, req.(*ProcessTicketRefundRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _OsmiService_ListTicketRefundQueue_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListTicketRefundQueueRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(OsmiServiceServer).ListTicketRefundQueue(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: OsmiService_ListTicketRefundQueue_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(OsmiServiceServer).ListTicketRefundQueue(ctx, req.(*ListTicketRefundQueueRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _OsmiService_ResolveExternalTicketRefund_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ResolveExternalTicketRefundRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(OsmiServiceServer).ResolveExternalTicketRefund(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: OsmiService_ResolveExternalTicketRefund_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(OsmiServiceServer).ResolveExternalTicketRefund(ctx, req.(*ResolveExternalTicketRefundRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _OsmiService_ClaimExternalTicketRefundReview_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ClaimExternalTicketRefundReviewRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(OsmiServiceServer).ClaimExternalTicketRefundReview(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: OsmiService_ClaimExternalTicketRefundReview_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(OsmiServiceServer).ClaimExternalTicketRefundReview(ctx, req.(*ClaimExternalTicketRefundReviewRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _OsmiService_ResolveLinkedTicketRefund_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ResolveLinkedTicketRefundRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(OsmiServiceServer).ResolveLinkedTicketRefund(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: OsmiService_ResolveLinkedTicketRefund_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(OsmiServiceServer).ResolveLinkedTicketRefund(ctx, req.(*ResolveLinkedTicketRefundRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -994,6 +1480,24 @@ func _OsmiService_CreateUser_Handler(srv interface{}, ctx context.Context, dec f
 	return interceptor(ctx, in, info, handler)
 }
 
+func _OsmiService_ConfirmCustomerRegistration_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ConfirmCustomerRegistrationRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(OsmiServiceServer).ConfirmCustomerRegistration(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: OsmiService_ConfirmCustomerRegistration_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(OsmiServiceServer).ConfirmCustomerRegistration(ctx, req.(*ConfirmCustomerRegistrationRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _OsmiService_GetUser_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(GetUserRequest)
 	if err := dec(in); err != nil {
@@ -1062,6 +1566,24 @@ func _OsmiService_ListUsers_Handler(srv interface{}, ctx context.Context, dec fu
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(OsmiServiceServer).ListUsers(ctx, req.(*ListUsersRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _OsmiService_ListMyOrganizers_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(Empty)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(OsmiServiceServer).ListMyOrganizers(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: OsmiService_ListMyOrganizers_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(OsmiServiceServer).ListMyOrganizers(ctx, req.(*Empty))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1616,8 +2138,60 @@ var OsmiService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _OsmiService_CreateOrder_Handler,
 		},
 		{
+			MethodName: "CheckCheckoutAttemptRelease",
+			Handler:    _OsmiService_CheckCheckoutAttemptRelease_Handler,
+		},
+		{
 			MethodName: "GetOrderConfirmation",
 			Handler:    _OsmiService_GetOrderConfirmation_Handler,
+		},
+		{
+			MethodName: "SubmitTicketRefund",
+			Handler:    _OsmiService_SubmitTicketRefund_Handler,
+		},
+		{
+			MethodName: "GetTicketRefund",
+			Handler:    _OsmiService_GetTicketRefund_Handler,
+		},
+		{
+			MethodName: "StartRefundGuestAccess",
+			Handler:    _OsmiService_StartRefundGuestAccess_Handler,
+		},
+		{
+			MethodName: "VerifyRefundGuestAccess",
+			Handler:    _OsmiService_VerifyRefundGuestAccess_Handler,
+		},
+		{
+			MethodName: "ListRefundEligibleTickets",
+			Handler:    _OsmiService_ListRefundEligibleTickets_Handler,
+		},
+		{
+			MethodName: "ApproveTicketRefund",
+			Handler:    _OsmiService_ApproveTicketRefund_Handler,
+		},
+		{
+			MethodName: "RejectTicketRefund",
+			Handler:    _OsmiService_RejectTicketRefund_Handler,
+		},
+		{
+			MethodName: "ProcessTicketRefund",
+			Handler:    _OsmiService_ProcessTicketRefund_Handler,
+		},
+		{
+			MethodName: "ListTicketRefundQueue",
+			Handler:    _OsmiService_ListTicketRefundQueue_Handler,
+		},
+		{
+			MethodName: "ResolveExternalTicketRefund",
+			Handler:    _OsmiService_ResolveExternalTicketRefund_Handler,
+		},
+		{
+			MethodName: "ClaimExternalTicketRefundReview",
+			Handler:    _OsmiService_ClaimExternalTicketRefundReview_Handler,
+		},
+		{
+			MethodName: "ResolveLinkedTicketRefund",
+			Handler:    _OsmiService_ResolveLinkedTicketRefund_Handler,
 		},
 		{
 			MethodName: "Login",
@@ -1636,6 +2210,10 @@ var OsmiService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _OsmiService_CreateUser_Handler,
 		},
 		{
+			MethodName: "ConfirmCustomerRegistration",
+			Handler:    _OsmiService_ConfirmCustomerRegistration_Handler,
+		},
+		{
 			MethodName: "GetUser",
 			Handler:    _OsmiService_GetUser_Handler,
 		},
@@ -1650,6 +2228,10 @@ var OsmiService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListUsers",
 			Handler:    _OsmiService_ListUsers_Handler,
+		},
+		{
+			MethodName: "ListMyOrganizers",
+			Handler:    _OsmiService_ListMyOrganizers_Handler,
 		},
 		{
 			MethodName: "CreateCustomer",
