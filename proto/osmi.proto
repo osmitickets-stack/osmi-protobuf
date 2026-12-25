@@ -69,6 +69,25 @@ service OsmiService {
 }
 
   // General guest recovery verifies the original mailbox before revealing data.
+  rpc StartBuyerSupport(StartBuyerSupportRequest) returns (BuyerSupportCase) {
+    option (google.api.http) = { post: "/v1/buyer-support/start" body: "*" };
+  }
+  rpc ReadBuyerSupport(BuyerSupportReceipt) returns (BuyerSupportCase) {
+    option (google.api.http) = { post: "/v1/buyer-support/status" body: "*" };
+  }
+  rpc RequestBuyerSupportContact(RequestBuyerSupportContactRequest) returns (Empty) {
+    option (google.api.http) = { post: "/v1/buyer-support/contact" body: "*" };
+  }
+  rpc VerifyBuyerSupportContact(VerifyBuyerSupportContactRequest) returns (GuestPurchaseRecoverySession) {
+    option (google.api.http) = { post: "/v1/buyer-support/verify" body: "*" };
+  }
+  rpc ListBuyerSupport(ListBuyerSupportRequest) returns (BuyerSupportQueue) {
+    option (google.api.http) = { post: "/v1/buyer-support/staff/queue" body: "*" };
+  }
+  rpc DecideBuyerSupport(DecideBuyerSupportRequest) returns (Empty) {
+    option (google.api.http) = { post: "/v1/buyer-support/staff/decision" body: "*" };
+  }
+
   rpc StartGuestPurchaseRecovery(StartGuestPurchaseRecoveryRequest) returns (Empty) {
     option (google.api.http) = { post: "/v1/guest-recovery/start" body: "*" };
   }
@@ -1382,4 +1401,100 @@ message VerifyRefundGuestAccessRequest {
 
 message VerifyRefundGuestAccessResponse {
   string access_token = 1;
+}
+
+message StartBuyerSupportRequest {
+  string reason = 1;
+  string order_hint = 2;
+  string purchase_day = 3;
+  int64 amount_hint_minor = 4;
+  bool event_soon = 5;
+}
+
+message BuyerSupportReceipt {
+  string receipt = 1;
+}
+
+message BuyerSupportCase {
+  string folio = 1;
+  string state = 2;
+  string outcome = 3;
+  string receipt = 4;
+  bool contact_unavailable = 5;
+  int32 expires_in_seconds = 6;
+  string meeting_starts_at = 7;
+  string meeting_ends_at = 8;
+  string meeting_url = 9;
+}
+
+message RequestBuyerSupportContactRequest {
+  string receipt = 1;
+  string email = 2;
+}
+
+message VerifyBuyerSupportContactRequest {
+  string receipt = 1;
+  string code = 2;
+}
+
+message ListBuyerSupportRequest {
+  int32 page = 1;
+  bool include_closed = 2;
+}
+
+message BuyerSupportQueue {
+  repeated BuyerSupportReview cases = 1;
+  int32 next_page = 2;
+  bool can_approve = 3;
+}
+
+message BuyerSupportReview {
+  string folio = 1;
+  string state = 2;
+  string reason = 3;
+  string order_hint = 4;
+  string purchase_day = 5;
+  int64 amount_hint_minor = 6;
+  bool event_soon_reported = 7;
+  string opened_at = 8;
+  string updated_at = 9;
+  bool assigned_to_me = 10;
+  string order_id = 11;
+  string payment_state = 12;
+  string delivery_state = 13;
+  string earliest_event = 14;
+  repeated BuyerSupportAudit audit = 15;
+  repeated string ticket_ids = 16;
+  string evidence_ref = 17;
+  string relation = 18;
+  string owner = 19;
+  string review_ref = 20;
+  string meeting_starts_at = 21;
+  repeated string candidate_order_ids = 22;
+  bool escalated = 23;
+}
+
+message BuyerSupportAudit {
+  string actor = 1;
+  string action = 2;
+  string reason = 3;
+  string occurred_at = 4;
+  string meeting_at = 5;
+  repeated string evidence_categories = 6;
+  string assigned_to = 7;
+}
+
+message DecideBuyerSupportRequest {
+  string folio = 1;
+  // claim, handoff, wait, schedule, escalate, recommend, approve, reject, revoke.
+  string action = 2;
+  string order_id = 3;
+  repeated string ticket_ids = 4;
+  string evidence_ref = 5;
+  string relation = 6;
+  string outcome = 7;
+  string meeting_starts_at = 8;
+  string meeting_url = 9;
+  repeated string evidence_categories = 10;
+  string assignee_id = 11;
 }

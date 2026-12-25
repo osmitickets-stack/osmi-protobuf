@@ -26,6 +26,12 @@ const (
 	OsmiService_CreateOrder_FullMethodName                     = "/osmi.OsmiService/CreateOrder"
 	OsmiService_CheckCheckoutAttemptRelease_FullMethodName     = "/osmi.OsmiService/CheckCheckoutAttemptRelease"
 	OsmiService_GetOrderConfirmation_FullMethodName            = "/osmi.OsmiService/GetOrderConfirmation"
+	OsmiService_StartBuyerSupport_FullMethodName               = "/osmi.OsmiService/StartBuyerSupport"
+	OsmiService_ReadBuyerSupport_FullMethodName                = "/osmi.OsmiService/ReadBuyerSupport"
+	OsmiService_RequestBuyerSupportContact_FullMethodName      = "/osmi.OsmiService/RequestBuyerSupportContact"
+	OsmiService_VerifyBuyerSupportContact_FullMethodName       = "/osmi.OsmiService/VerifyBuyerSupportContact"
+	OsmiService_ListBuyerSupport_FullMethodName                = "/osmi.OsmiService/ListBuyerSupport"
+	OsmiService_DecideBuyerSupport_FullMethodName              = "/osmi.OsmiService/DecideBuyerSupport"
 	OsmiService_StartGuestPurchaseRecovery_FullMethodName      = "/osmi.OsmiService/StartGuestPurchaseRecovery"
 	OsmiService_VerifyGuestPurchaseRecovery_FullMethodName     = "/osmi.OsmiService/VerifyGuestPurchaseRecovery"
 	OsmiService_ListRecoveredTickets_FullMethodName            = "/osmi.OsmiService/ListRecoveredTickets"
@@ -108,6 +114,12 @@ type OsmiServiceClient interface {
 	CheckCheckoutAttemptRelease(ctx context.Context, in *CheckCheckoutAttemptReleaseRequest, opts ...grpc.CallOption) (*CheckCheckoutAttemptReleaseResponse, error)
 	GetOrderConfirmation(ctx context.Context, in *GetOrderConfirmationRequest, opts ...grpc.CallOption) (*OrderConfirmationResponse, error)
 	// General guest recovery verifies the original mailbox before revealing data.
+	StartBuyerSupport(ctx context.Context, in *StartBuyerSupportRequest, opts ...grpc.CallOption) (*BuyerSupportCase, error)
+	ReadBuyerSupport(ctx context.Context, in *BuyerSupportReceipt, opts ...grpc.CallOption) (*BuyerSupportCase, error)
+	RequestBuyerSupportContact(ctx context.Context, in *RequestBuyerSupportContactRequest, opts ...grpc.CallOption) (*Empty, error)
+	VerifyBuyerSupportContact(ctx context.Context, in *VerifyBuyerSupportContactRequest, opts ...grpc.CallOption) (*GuestPurchaseRecoverySession, error)
+	ListBuyerSupport(ctx context.Context, in *ListBuyerSupportRequest, opts ...grpc.CallOption) (*BuyerSupportQueue, error)
+	DecideBuyerSupport(ctx context.Context, in *DecideBuyerSupportRequest, opts ...grpc.CallOption) (*Empty, error)
 	StartGuestPurchaseRecovery(ctx context.Context, in *StartGuestPurchaseRecoveryRequest, opts ...grpc.CallOption) (*Empty, error)
 	VerifyGuestPurchaseRecovery(ctx context.Context, in *VerifyGuestPurchaseRecoveryRequest, opts ...grpc.CallOption) (*GuestPurchaseRecoverySession, error)
 	ListRecoveredTickets(ctx context.Context, in *ListRecoveredTicketsRequest, opts ...grpc.CallOption) (*RecoveredTicketsResponse, error)
@@ -259,6 +271,66 @@ func (c *osmiServiceClient) GetOrderConfirmation(ctx context.Context, in *GetOrd
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(OrderConfirmationResponse)
 	err := c.cc.Invoke(ctx, OsmiService_GetOrderConfirmation_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *osmiServiceClient) StartBuyerSupport(ctx context.Context, in *StartBuyerSupportRequest, opts ...grpc.CallOption) (*BuyerSupportCase, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(BuyerSupportCase)
+	err := c.cc.Invoke(ctx, OsmiService_StartBuyerSupport_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *osmiServiceClient) ReadBuyerSupport(ctx context.Context, in *BuyerSupportReceipt, opts ...grpc.CallOption) (*BuyerSupportCase, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(BuyerSupportCase)
+	err := c.cc.Invoke(ctx, OsmiService_ReadBuyerSupport_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *osmiServiceClient) RequestBuyerSupportContact(ctx context.Context, in *RequestBuyerSupportContactRequest, opts ...grpc.CallOption) (*Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Empty)
+	err := c.cc.Invoke(ctx, OsmiService_RequestBuyerSupportContact_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *osmiServiceClient) VerifyBuyerSupportContact(ctx context.Context, in *VerifyBuyerSupportContactRequest, opts ...grpc.CallOption) (*GuestPurchaseRecoverySession, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GuestPurchaseRecoverySession)
+	err := c.cc.Invoke(ctx, OsmiService_VerifyBuyerSupportContact_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *osmiServiceClient) ListBuyerSupport(ctx context.Context, in *ListBuyerSupportRequest, opts ...grpc.CallOption) (*BuyerSupportQueue, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(BuyerSupportQueue)
+	err := c.cc.Invoke(ctx, OsmiService_ListBuyerSupport_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *osmiServiceClient) DecideBuyerSupport(ctx context.Context, in *DecideBuyerSupportRequest, opts ...grpc.CallOption) (*Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Empty)
+	err := c.cc.Invoke(ctx, OsmiService_DecideBuyerSupport_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -849,6 +921,12 @@ type OsmiServiceServer interface {
 	CheckCheckoutAttemptRelease(context.Context, *CheckCheckoutAttemptReleaseRequest) (*CheckCheckoutAttemptReleaseResponse, error)
 	GetOrderConfirmation(context.Context, *GetOrderConfirmationRequest) (*OrderConfirmationResponse, error)
 	// General guest recovery verifies the original mailbox before revealing data.
+	StartBuyerSupport(context.Context, *StartBuyerSupportRequest) (*BuyerSupportCase, error)
+	ReadBuyerSupport(context.Context, *BuyerSupportReceipt) (*BuyerSupportCase, error)
+	RequestBuyerSupportContact(context.Context, *RequestBuyerSupportContactRequest) (*Empty, error)
+	VerifyBuyerSupportContact(context.Context, *VerifyBuyerSupportContactRequest) (*GuestPurchaseRecoverySession, error)
+	ListBuyerSupport(context.Context, *ListBuyerSupportRequest) (*BuyerSupportQueue, error)
+	DecideBuyerSupport(context.Context, *DecideBuyerSupportRequest) (*Empty, error)
 	StartGuestPurchaseRecovery(context.Context, *StartGuestPurchaseRecoveryRequest) (*Empty, error)
 	VerifyGuestPurchaseRecovery(context.Context, *VerifyGuestPurchaseRecoveryRequest) (*GuestPurchaseRecoverySession, error)
 	ListRecoveredTickets(context.Context, *ListRecoveredTicketsRequest) (*RecoveredTicketsResponse, error)
@@ -956,6 +1034,24 @@ func (UnimplementedOsmiServiceServer) CheckCheckoutAttemptRelease(context.Contex
 }
 func (UnimplementedOsmiServiceServer) GetOrderConfirmation(context.Context, *GetOrderConfirmationRequest) (*OrderConfirmationResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetOrderConfirmation not implemented")
+}
+func (UnimplementedOsmiServiceServer) StartBuyerSupport(context.Context, *StartBuyerSupportRequest) (*BuyerSupportCase, error) {
+	return nil, status.Error(codes.Unimplemented, "method StartBuyerSupport not implemented")
+}
+func (UnimplementedOsmiServiceServer) ReadBuyerSupport(context.Context, *BuyerSupportReceipt) (*BuyerSupportCase, error) {
+	return nil, status.Error(codes.Unimplemented, "method ReadBuyerSupport not implemented")
+}
+func (UnimplementedOsmiServiceServer) RequestBuyerSupportContact(context.Context, *RequestBuyerSupportContactRequest) (*Empty, error) {
+	return nil, status.Error(codes.Unimplemented, "method RequestBuyerSupportContact not implemented")
+}
+func (UnimplementedOsmiServiceServer) VerifyBuyerSupportContact(context.Context, *VerifyBuyerSupportContactRequest) (*GuestPurchaseRecoverySession, error) {
+	return nil, status.Error(codes.Unimplemented, "method VerifyBuyerSupportContact not implemented")
+}
+func (UnimplementedOsmiServiceServer) ListBuyerSupport(context.Context, *ListBuyerSupportRequest) (*BuyerSupportQueue, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListBuyerSupport not implemented")
+}
+func (UnimplementedOsmiServiceServer) DecideBuyerSupport(context.Context, *DecideBuyerSupportRequest) (*Empty, error) {
+	return nil, status.Error(codes.Unimplemented, "method DecideBuyerSupport not implemented")
 }
 func (UnimplementedOsmiServiceServer) StartGuestPurchaseRecovery(context.Context, *StartGuestPurchaseRecoveryRequest) (*Empty, error) {
 	return nil, status.Error(codes.Unimplemented, "method StartGuestPurchaseRecovery not implemented")
@@ -1268,6 +1364,114 @@ func _OsmiService_GetOrderConfirmation_Handler(srv interface{}, ctx context.Cont
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(OsmiServiceServer).GetOrderConfirmation(ctx, req.(*GetOrderConfirmationRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _OsmiService_StartBuyerSupport_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(StartBuyerSupportRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(OsmiServiceServer).StartBuyerSupport(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: OsmiService_StartBuyerSupport_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(OsmiServiceServer).StartBuyerSupport(ctx, req.(*StartBuyerSupportRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _OsmiService_ReadBuyerSupport_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BuyerSupportReceipt)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(OsmiServiceServer).ReadBuyerSupport(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: OsmiService_ReadBuyerSupport_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(OsmiServiceServer).ReadBuyerSupport(ctx, req.(*BuyerSupportReceipt))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _OsmiService_RequestBuyerSupportContact_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RequestBuyerSupportContactRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(OsmiServiceServer).RequestBuyerSupportContact(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: OsmiService_RequestBuyerSupportContact_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(OsmiServiceServer).RequestBuyerSupportContact(ctx, req.(*RequestBuyerSupportContactRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _OsmiService_VerifyBuyerSupportContact_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(VerifyBuyerSupportContactRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(OsmiServiceServer).VerifyBuyerSupportContact(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: OsmiService_VerifyBuyerSupportContact_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(OsmiServiceServer).VerifyBuyerSupportContact(ctx, req.(*VerifyBuyerSupportContactRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _OsmiService_ListBuyerSupport_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListBuyerSupportRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(OsmiServiceServer).ListBuyerSupport(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: OsmiService_ListBuyerSupport_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(OsmiServiceServer).ListBuyerSupport(ctx, req.(*ListBuyerSupportRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _OsmiService_DecideBuyerSupport_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DecideBuyerSupportRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(OsmiServiceServer).DecideBuyerSupport(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: OsmiService_DecideBuyerSupport_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(OsmiServiceServer).DecideBuyerSupport(ctx, req.(*DecideBuyerSupportRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -2314,6 +2518,30 @@ var OsmiService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetOrderConfirmation",
 			Handler:    _OsmiService_GetOrderConfirmation_Handler,
+		},
+		{
+			MethodName: "StartBuyerSupport",
+			Handler:    _OsmiService_StartBuyerSupport_Handler,
+		},
+		{
+			MethodName: "ReadBuyerSupport",
+			Handler:    _OsmiService_ReadBuyerSupport_Handler,
+		},
+		{
+			MethodName: "RequestBuyerSupportContact",
+			Handler:    _OsmiService_RequestBuyerSupportContact_Handler,
+		},
+		{
+			MethodName: "VerifyBuyerSupportContact",
+			Handler:    _OsmiService_VerifyBuyerSupportContact_Handler,
+		},
+		{
+			MethodName: "ListBuyerSupport",
+			Handler:    _OsmiService_ListBuyerSupport_Handler,
+		},
+		{
+			MethodName: "DecideBuyerSupport",
+			Handler:    _OsmiService_DecideBuyerSupport_Handler,
 		},
 		{
 			MethodName: "StartGuestPurchaseRecovery",
