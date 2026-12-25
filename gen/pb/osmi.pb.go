@@ -1296,7 +1296,13 @@ type TicketResponse struct {
 	UsedAt        *timestamppb.Timestamp `protobuf:"bytes,15,opt,name=used_at,json=usedAt,proto3" json:"used_at,omitempty"`
 	// Returned only by an authenticated, ownership-checked individual ticket read.
 	// Never include this credential in public or paginated responses.
-	QrCredential  string `protobuf:"bytes,16,opt,name=qr_credential,json=qrCredential,proto3" json:"qr_credential,omitempty"`
+	QrCredential   string `protobuf:"bytes,16,opt,name=qr_credential,json=qrCredential,proto3" json:"qr_credential,omitempty"`
+	TicketTypeName string `protobuf:"bytes,17,opt,name=ticket_type_name,json=ticketTypeName,proto3" json:"ticket_type_name,omitempty"`
+	EventTimezone  string `protobuf:"bytes,18,opt,name=event_timezone,json=eventTimezone,proto3" json:"event_timezone,omitempty"`
+	// PNG encoded as base64, with the same authorization as qr_credential.
+	QrPngBase64   string `protobuf:"bytes,19,opt,name=qr_png_base64,json=qrPngBase64,proto3" json:"qr_png_base64,omitempty"`
+	AccessOnHold  bool   `protobuf:"varint,20,opt,name=access_on_hold,json=accessOnHold,proto3" json:"access_on_hold,omitempty"`
+	Currency      string `protobuf:"bytes,21,opt,name=currency,proto3" json:"currency,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1439,6 +1445,41 @@ func (x *TicketResponse) GetUsedAt() *timestamppb.Timestamp {
 func (x *TicketResponse) GetQrCredential() string {
 	if x != nil {
 		return x.QrCredential
+	}
+	return ""
+}
+
+func (x *TicketResponse) GetTicketTypeName() string {
+	if x != nil {
+		return x.TicketTypeName
+	}
+	return ""
+}
+
+func (x *TicketResponse) GetEventTimezone() string {
+	if x != nil {
+		return x.EventTimezone
+	}
+	return ""
+}
+
+func (x *TicketResponse) GetQrPngBase64() string {
+	if x != nil {
+		return x.QrPngBase64
+	}
+	return ""
+}
+
+func (x *TicketResponse) GetAccessOnHold() bool {
+	if x != nil {
+		return x.AccessOnHold
+	}
+	return false
+}
+
+func (x *TicketResponse) GetCurrency() string {
+	if x != nil {
+		return x.Currency
 	}
 	return ""
 }
@@ -8220,7 +8261,7 @@ const file_osmi_proto_rawDesc = "" +
 	"\x10GetTicketRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\"2\n" +
 	"\x15GetTicketStatsRequest\x12\x19\n" +
-	"\bevent_id\x18\x01 \x01(\tR\aeventId\"\xb4\x04\n" +
+	"\bevent_id\x18\x01 \x01(\tR\aeventId\"\xeb\x05\n" +
 	"\x0eTicketResponse\x12\x1b\n" +
 	"\tticket_id\x18\x01 \x01(\tR\bticketId\x12\x16\n" +
 	"\x06status\x18\x02 \x01(\tR\x06status\x12\x12\n" +
@@ -8242,7 +8283,12 @@ const file_osmi_proto_rawDesc = "" +
 	"\n" +
 	"created_at\x18\x0e \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x123\n" +
 	"\aused_at\x18\x0f \x01(\v2\x1a.google.protobuf.TimestampR\x06usedAt\x12#\n" +
-	"\rqr_credential\x18\x10 \x01(\tR\fqrCredentialJ\x05\bd\x10\xc8\x01\"\xbe\x01\n" +
+	"\rqr_credential\x18\x10 \x01(\tR\fqrCredential\x12(\n" +
+	"\x10ticket_type_name\x18\x11 \x01(\tR\x0eticketTypeName\x12%\n" +
+	"\x0eevent_timezone\x18\x12 \x01(\tR\reventTimezone\x12\"\n" +
+	"\rqr_png_base64\x18\x13 \x01(\tR\vqrPngBase64\x12$\n" +
+	"\x0eaccess_on_hold\x18\x14 \x01(\bR\faccessOnHold\x12\x1a\n" +
+	"\bcurrency\x18\x15 \x01(\tR\bcurrencyJ\x05\bd\x10\xc8\x01\"\xbe\x01\n" +
 	"\x12TicketListResponse\x12.\n" +
 	"\atickets\x18\x01 \x03(\v2\x14.osmi.TicketResponseR\atickets\x12\x1f\n" +
 	"\vtotal_count\x18\x02 \x01(\x05R\n" +

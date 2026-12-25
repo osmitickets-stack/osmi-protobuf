@@ -519,6 +519,12 @@ message TicketResponse {
   // Returned only by an authenticated, ownership-checked individual ticket read.
   // Never include this credential in public or paginated responses.
   string qr_credential = 16;
+  string ticket_type_name = 17;
+  string event_timezone = 18;
+  // PNG encoded as base64, with the same authorization as qr_credential.
+  string qr_png_base64 = 19;
+  bool access_on_hold = 20;
+  string currency = 21;
   reserved 100 to 199;
 }
 
