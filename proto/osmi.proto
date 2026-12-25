@@ -68,8 +68,24 @@ service OsmiService {
   };
 }
 
-  // A5.1.22: only public order/ticket UUIDs enter this contract. Guest access
-  // requires the existing private checkout proof; responses are never cached.
+  // General guest recovery verifies the original mailbox before revealing data.
+  rpc StartGuestPurchaseRecovery(StartGuestPurchaseRecoveryRequest) returns (Empty) {
+    option (google.api.http) = { post: "/v1/guest-recovery/start" body: "*" };
+  }
+  rpc VerifyGuestPurchaseRecovery(VerifyGuestPurchaseRecoveryRequest) returns (GuestPurchaseRecoverySession) {
+    option (google.api.http) = { post: "/v1/guest-recovery/verify" body: "*" };
+  }
+  rpc ListRecoveredTickets(ListRecoveredTicketsRequest) returns (RecoveredTicketsResponse) {
+    option (google.api.http) = { post: "/v1/guest-recovery/tickets" body: "*" };
+  }
+  rpc ReadRecoveredTicket(ReadRecoveredTicketRequest) returns (TicketResponse) {
+    option (google.api.http) = { post: "/v1/guest-recovery/ticket" body: "*" };
+  }
+  rpc EndGuestPurchaseRecovery(EndGuestPurchaseRecoveryRequest) returns (Empty) {
+    option (google.api.http) = { post: "/v1/guest-recovery/end" body: "*" };
+  }
+
+  // Refund requests keep their existing proof and independent scope.
   rpc SubmitTicketRefund(SubmitTicketRefundRequest) returns (TicketRefundResponse) {
     option (google.api.http) = { post: "/v1/refund-requests" body: "*" };
   }
@@ -1182,6 +1198,47 @@ message MyOrganizerListResponse {
 }
 
 // A5.1.22: ticket-level refund requests use public identifiers and exact minor units.
+message StartGuestPurchaseRecoveryRequest {
+  string email = 1;
+}
+
+message VerifyGuestPurchaseRecoveryRequest {
+  string email = 1;
+  string code = 2;
+}
+
+// A separate, read-only guest capability. The web relay places it in a
+// short-lived HttpOnly cookie; never treat it as an authenticated user token.
+message GuestPurchaseRecoverySession {
+  string access_token = 1;
+  int32 expires_in_seconds = 2;
+}
+
+message ListRecoveredTicketsRequest {
+  string access_token = 1;
+  string cursor = 2;
+}
+
+message RecoveredTicketSummary {
+  string order_id = 1;
+  TicketResponse ticket = 2;
+}
+
+message RecoveredTicketsResponse {
+  repeated RecoveredTicketSummary tickets = 1;
+  string next_cursor = 2;
+  int32 remaining_seconds = 3;
+}
+
+message ReadRecoveredTicketRequest {
+  string access_token = 1;
+  string ticket_id = 2;
+}
+
+message EndGuestPurchaseRecoveryRequest {
+  string access_token = 1;
+}
+
 message SubmitTicketRefundRequest {
   string order_id = 1;
   string checkout_proof = 2;

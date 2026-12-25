@@ -26,6 +26,11 @@ const (
 	OsmiService_CreateOrder_FullMethodName                     = "/osmi.OsmiService/CreateOrder"
 	OsmiService_CheckCheckoutAttemptRelease_FullMethodName     = "/osmi.OsmiService/CheckCheckoutAttemptRelease"
 	OsmiService_GetOrderConfirmation_FullMethodName            = "/osmi.OsmiService/GetOrderConfirmation"
+	OsmiService_StartGuestPurchaseRecovery_FullMethodName      = "/osmi.OsmiService/StartGuestPurchaseRecovery"
+	OsmiService_VerifyGuestPurchaseRecovery_FullMethodName     = "/osmi.OsmiService/VerifyGuestPurchaseRecovery"
+	OsmiService_ListRecoveredTickets_FullMethodName            = "/osmi.OsmiService/ListRecoveredTickets"
+	OsmiService_ReadRecoveredTicket_FullMethodName             = "/osmi.OsmiService/ReadRecoveredTicket"
+	OsmiService_EndGuestPurchaseRecovery_FullMethodName        = "/osmi.OsmiService/EndGuestPurchaseRecovery"
 	OsmiService_SubmitTicketRefund_FullMethodName              = "/osmi.OsmiService/SubmitTicketRefund"
 	OsmiService_GetTicketRefund_FullMethodName                 = "/osmi.OsmiService/GetTicketRefund"
 	OsmiService_StartRefundGuestAccess_FullMethodName          = "/osmi.OsmiService/StartRefundGuestAccess"
@@ -102,8 +107,13 @@ type OsmiServiceClient interface {
 	// verifies that the earlier order and payment are terminal.
 	CheckCheckoutAttemptRelease(ctx context.Context, in *CheckCheckoutAttemptReleaseRequest, opts ...grpc.CallOption) (*CheckCheckoutAttemptReleaseResponse, error)
 	GetOrderConfirmation(ctx context.Context, in *GetOrderConfirmationRequest, opts ...grpc.CallOption) (*OrderConfirmationResponse, error)
-	// A5.1.22: only public order/ticket UUIDs enter this contract. Guest access
-	// requires the existing private checkout proof; responses are never cached.
+	// General guest recovery verifies the original mailbox before revealing data.
+	StartGuestPurchaseRecovery(ctx context.Context, in *StartGuestPurchaseRecoveryRequest, opts ...grpc.CallOption) (*Empty, error)
+	VerifyGuestPurchaseRecovery(ctx context.Context, in *VerifyGuestPurchaseRecoveryRequest, opts ...grpc.CallOption) (*GuestPurchaseRecoverySession, error)
+	ListRecoveredTickets(ctx context.Context, in *ListRecoveredTicketsRequest, opts ...grpc.CallOption) (*RecoveredTicketsResponse, error)
+	ReadRecoveredTicket(ctx context.Context, in *ReadRecoveredTicketRequest, opts ...grpc.CallOption) (*TicketResponse, error)
+	EndGuestPurchaseRecovery(ctx context.Context, in *EndGuestPurchaseRecoveryRequest, opts ...grpc.CallOption) (*Empty, error)
+	// Refund requests keep their existing proof and independent scope.
 	SubmitTicketRefund(ctx context.Context, in *SubmitTicketRefundRequest, opts ...grpc.CallOption) (*TicketRefundResponse, error)
 	GetTicketRefund(ctx context.Context, in *GetTicketRefundRequest, opts ...grpc.CallOption) (*TicketRefundResponse, error)
 	StartRefundGuestAccess(ctx context.Context, in *StartRefundGuestAccessRequest, opts ...grpc.CallOption) (*Empty, error)
@@ -249,6 +259,56 @@ func (c *osmiServiceClient) GetOrderConfirmation(ctx context.Context, in *GetOrd
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(OrderConfirmationResponse)
 	err := c.cc.Invoke(ctx, OsmiService_GetOrderConfirmation_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *osmiServiceClient) StartGuestPurchaseRecovery(ctx context.Context, in *StartGuestPurchaseRecoveryRequest, opts ...grpc.CallOption) (*Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Empty)
+	err := c.cc.Invoke(ctx, OsmiService_StartGuestPurchaseRecovery_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *osmiServiceClient) VerifyGuestPurchaseRecovery(ctx context.Context, in *VerifyGuestPurchaseRecoveryRequest, opts ...grpc.CallOption) (*GuestPurchaseRecoverySession, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GuestPurchaseRecoverySession)
+	err := c.cc.Invoke(ctx, OsmiService_VerifyGuestPurchaseRecovery_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *osmiServiceClient) ListRecoveredTickets(ctx context.Context, in *ListRecoveredTicketsRequest, opts ...grpc.CallOption) (*RecoveredTicketsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RecoveredTicketsResponse)
+	err := c.cc.Invoke(ctx, OsmiService_ListRecoveredTickets_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *osmiServiceClient) ReadRecoveredTicket(ctx context.Context, in *ReadRecoveredTicketRequest, opts ...grpc.CallOption) (*TicketResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TicketResponse)
+	err := c.cc.Invoke(ctx, OsmiService_ReadRecoveredTicket_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *osmiServiceClient) EndGuestPurchaseRecovery(ctx context.Context, in *EndGuestPurchaseRecoveryRequest, opts ...grpc.CallOption) (*Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Empty)
+	err := c.cc.Invoke(ctx, OsmiService_EndGuestPurchaseRecovery_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -788,8 +848,13 @@ type OsmiServiceServer interface {
 	// verifies that the earlier order and payment are terminal.
 	CheckCheckoutAttemptRelease(context.Context, *CheckCheckoutAttemptReleaseRequest) (*CheckCheckoutAttemptReleaseResponse, error)
 	GetOrderConfirmation(context.Context, *GetOrderConfirmationRequest) (*OrderConfirmationResponse, error)
-	// A5.1.22: only public order/ticket UUIDs enter this contract. Guest access
-	// requires the existing private checkout proof; responses are never cached.
+	// General guest recovery verifies the original mailbox before revealing data.
+	StartGuestPurchaseRecovery(context.Context, *StartGuestPurchaseRecoveryRequest) (*Empty, error)
+	VerifyGuestPurchaseRecovery(context.Context, *VerifyGuestPurchaseRecoveryRequest) (*GuestPurchaseRecoverySession, error)
+	ListRecoveredTickets(context.Context, *ListRecoveredTicketsRequest) (*RecoveredTicketsResponse, error)
+	ReadRecoveredTicket(context.Context, *ReadRecoveredTicketRequest) (*TicketResponse, error)
+	EndGuestPurchaseRecovery(context.Context, *EndGuestPurchaseRecoveryRequest) (*Empty, error)
+	// Refund requests keep their existing proof and independent scope.
 	SubmitTicketRefund(context.Context, *SubmitTicketRefundRequest) (*TicketRefundResponse, error)
 	GetTicketRefund(context.Context, *GetTicketRefundRequest) (*TicketRefundResponse, error)
 	StartRefundGuestAccess(context.Context, *StartRefundGuestAccessRequest) (*Empty, error)
@@ -891,6 +956,21 @@ func (UnimplementedOsmiServiceServer) CheckCheckoutAttemptRelease(context.Contex
 }
 func (UnimplementedOsmiServiceServer) GetOrderConfirmation(context.Context, *GetOrderConfirmationRequest) (*OrderConfirmationResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetOrderConfirmation not implemented")
+}
+func (UnimplementedOsmiServiceServer) StartGuestPurchaseRecovery(context.Context, *StartGuestPurchaseRecoveryRequest) (*Empty, error) {
+	return nil, status.Error(codes.Unimplemented, "method StartGuestPurchaseRecovery not implemented")
+}
+func (UnimplementedOsmiServiceServer) VerifyGuestPurchaseRecovery(context.Context, *VerifyGuestPurchaseRecoveryRequest) (*GuestPurchaseRecoverySession, error) {
+	return nil, status.Error(codes.Unimplemented, "method VerifyGuestPurchaseRecovery not implemented")
+}
+func (UnimplementedOsmiServiceServer) ListRecoveredTickets(context.Context, *ListRecoveredTicketsRequest) (*RecoveredTicketsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListRecoveredTickets not implemented")
+}
+func (UnimplementedOsmiServiceServer) ReadRecoveredTicket(context.Context, *ReadRecoveredTicketRequest) (*TicketResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ReadRecoveredTicket not implemented")
+}
+func (UnimplementedOsmiServiceServer) EndGuestPurchaseRecovery(context.Context, *EndGuestPurchaseRecoveryRequest) (*Empty, error) {
+	return nil, status.Error(codes.Unimplemented, "method EndGuestPurchaseRecovery not implemented")
 }
 func (UnimplementedOsmiServiceServer) SubmitTicketRefund(context.Context, *SubmitTicketRefundRequest) (*TicketRefundResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method SubmitTicketRefund not implemented")
@@ -1188,6 +1268,96 @@ func _OsmiService_GetOrderConfirmation_Handler(srv interface{}, ctx context.Cont
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(OsmiServiceServer).GetOrderConfirmation(ctx, req.(*GetOrderConfirmationRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _OsmiService_StartGuestPurchaseRecovery_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(StartGuestPurchaseRecoveryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(OsmiServiceServer).StartGuestPurchaseRecovery(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: OsmiService_StartGuestPurchaseRecovery_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(OsmiServiceServer).StartGuestPurchaseRecovery(ctx, req.(*StartGuestPurchaseRecoveryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _OsmiService_VerifyGuestPurchaseRecovery_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(VerifyGuestPurchaseRecoveryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(OsmiServiceServer).VerifyGuestPurchaseRecovery(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: OsmiService_VerifyGuestPurchaseRecovery_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(OsmiServiceServer).VerifyGuestPurchaseRecovery(ctx, req.(*VerifyGuestPurchaseRecoveryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _OsmiService_ListRecoveredTickets_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListRecoveredTicketsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(OsmiServiceServer).ListRecoveredTickets(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: OsmiService_ListRecoveredTickets_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(OsmiServiceServer).ListRecoveredTickets(ctx, req.(*ListRecoveredTicketsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _OsmiService_ReadRecoveredTicket_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReadRecoveredTicketRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(OsmiServiceServer).ReadRecoveredTicket(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: OsmiService_ReadRecoveredTicket_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(OsmiServiceServer).ReadRecoveredTicket(ctx, req.(*ReadRecoveredTicketRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _OsmiService_EndGuestPurchaseRecovery_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EndGuestPurchaseRecoveryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(OsmiServiceServer).EndGuestPurchaseRecovery(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: OsmiService_EndGuestPurchaseRecovery_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(OsmiServiceServer).EndGuestPurchaseRecovery(ctx, req.(*EndGuestPurchaseRecoveryRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -2144,6 +2314,26 @@ var OsmiService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetOrderConfirmation",
 			Handler:    _OsmiService_GetOrderConfirmation_Handler,
+		},
+		{
+			MethodName: "StartGuestPurchaseRecovery",
+			Handler:    _OsmiService_StartGuestPurchaseRecovery_Handler,
+		},
+		{
+			MethodName: "VerifyGuestPurchaseRecovery",
+			Handler:    _OsmiService_VerifyGuestPurchaseRecovery_Handler,
+		},
+		{
+			MethodName: "ListRecoveredTickets",
+			Handler:    _OsmiService_ListRecoveredTickets_Handler,
+		},
+		{
+			MethodName: "ReadRecoveredTicket",
+			Handler:    _OsmiService_ReadRecoveredTicket_Handler,
+		},
+		{
+			MethodName: "EndGuestPurchaseRecovery",
+			Handler:    _OsmiService_EndGuestPurchaseRecovery_Handler,
 		},
 		{
 			MethodName: "SubmitTicketRefund",
