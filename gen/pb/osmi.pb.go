@@ -5702,8 +5702,11 @@ type CreateOrderRequest struct {
 	CheckoutProof string `protobuf:"bytes,6,opt,name=checkout_proof,json=checkoutProof,proto3" json:"checkout_proof,omitempty"`
 	// Separate from checkout_proof; never grants access to order details.
 	CheckoutRecoveryKey string `protobuf:"bytes,7,opt,name=checkout_recovery_key,json=checkoutRecoveryKey,proto3" json:"checkout_recovery_key,omitempty"`
-	unknownFields       protoimpl.UnknownFields
-	sizeCache           protoimpl.SizeCache
+	// Published bundle containing terms and the available privacy notice.
+	CheckoutPolicyVersion string `protobuf:"bytes,8,opt,name=checkout_policy_version,json=checkoutPolicyVersion,proto3" json:"checkout_policy_version,omitempty"`
+	CheckoutTermsAccepted bool   `protobuf:"varint,9,opt,name=checkout_terms_accepted,json=checkoutTermsAccepted,proto3" json:"checkout_terms_accepted,omitempty"`
+	unknownFields         protoimpl.UnknownFields
+	sizeCache             protoimpl.SizeCache
 }
 
 func (x *CreateOrderRequest) Reset() {
@@ -5783,6 +5786,20 @@ func (x *CreateOrderRequest) GetCheckoutRecoveryKey() string {
 		return x.CheckoutRecoveryKey
 	}
 	return ""
+}
+
+func (x *CreateOrderRequest) GetCheckoutPolicyVersion() string {
+	if x != nil {
+		return x.CheckoutPolicyVersion
+	}
+	return ""
+}
+
+func (x *CreateOrderRequest) GetCheckoutTermsAccepted() bool {
+	if x != nil {
+		return x.CheckoutTermsAccepted
+	}
+	return false
 }
 
 type CheckCheckoutAttemptReleaseRequest struct {
@@ -10036,7 +10053,7 @@ const file_osmi_proto_rawDesc = "" +
 	"\x04page\x18\x03 \x01(\x05R\x04page\x12\x1b\n" +
 	"\tpage_size\x18\x04 \x01(\x05R\bpageSize\x12\x1f\n" +
 	"\vtotal_pages\x18\x05 \x01(\x05R\n" +
-	"totalPagesJ\x05\bd\x10\xc8\x01\"\xb3\x02\n" +
+	"totalPagesJ\x05\bd\x10\xc8\x01\"\xa3\x03\n" +
 	"\x12CreateOrderRequest\x12\x1f\n" +
 	"\vcustomer_id\x18\x01 \x01(\tR\n" +
 	"customerId\x12%\n" +
@@ -10045,7 +10062,9 @@ const file_osmi_proto_rawDesc = "" +
 	"\rcustomer_name\x18\x04 \x01(\tR\fcustomerName\x12.\n" +
 	"\x13checkout_attempt_id\x18\x05 \x01(\tR\x11checkoutAttemptId\x12%\n" +
 	"\x0echeckout_proof\x18\x06 \x01(\tR\rcheckoutProof\x122\n" +
-	"\x15checkout_recovery_key\x18\a \x01(\tR\x13checkoutRecoveryKey\"\x88\x01\n" +
+	"\x15checkout_recovery_key\x18\a \x01(\tR\x13checkoutRecoveryKey\x126\n" +
+	"\x17checkout_policy_version\x18\b \x01(\tR\x15checkoutPolicyVersion\x126\n" +
+	"\x17checkout_terms_accepted\x18\t \x01(\bR\x15checkoutTermsAccepted\"\x88\x01\n" +
 	"\"CheckCheckoutAttemptReleaseRequest\x12.\n" +
 	"\x13checkout_attempt_id\x18\x01 \x01(\tR\x11checkoutAttemptId\x122\n" +
 	"\x15checkout_recovery_key\x18\x02 \x01(\tR\x13checkoutRecoveryKey\"P\n" +
