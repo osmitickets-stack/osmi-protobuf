@@ -59,6 +59,10 @@ const (
 	OsmiService_DeleteUser_FullMethodName                      = "/osmi.OsmiService/DeleteUser"
 	OsmiService_ListUsers_FullMethodName                       = "/osmi.OsmiService/ListUsers"
 	OsmiService_ListMyOrganizers_FullMethodName                = "/osmi.OsmiService/ListMyOrganizers"
+	OsmiService_ApplyOrganizer_FullMethodName                  = "/osmi.OsmiService/ApplyOrganizer"
+	OsmiService_GetMyOrganizerApplication_FullMethodName       = "/osmi.OsmiService/GetMyOrganizerApplication"
+	OsmiService_ListOrganizerApplications_FullMethodName       = "/osmi.OsmiService/ListOrganizerApplications"
+	OsmiService_ReviewOrganizerApplication_FullMethodName      = "/osmi.OsmiService/ReviewOrganizerApplication"
 	OsmiService_CreateCustomer_FullMethodName                  = "/osmi.OsmiService/CreateCustomer"
 	OsmiService_GetCustomer_FullMethodName                     = "/osmi.OsmiService/GetCustomer"
 	OsmiService_UpdateCustomer_FullMethodName                  = "/osmi.OsmiService/UpdateCustomer"
@@ -155,6 +159,11 @@ type OsmiServiceClient interface {
 	ListUsers(ctx context.Context, in *ListUsersRequest, opts ...grpc.CallOption) (*UserListResponse, error)
 	// Returns only the caller's currently approved organizer profiles.
 	ListMyOrganizers(ctx context.Context, in *Empty, opts ...grpc.CallOption) (*MyOrganizerListResponse, error)
+	// Management access is separate from the state of a submitted application.
+	ApplyOrganizer(ctx context.Context, in *ApplyOrganizerRequest, opts ...grpc.CallOption) (*OrganizerApplication, error)
+	GetMyOrganizerApplication(ctx context.Context, in *Empty, opts ...grpc.CallOption) (*MyOrganizerApplicationResponse, error)
+	ListOrganizerApplications(ctx context.Context, in *Empty, opts ...grpc.CallOption) (*OrganizerApplicationsResponse, error)
+	ReviewOrganizerApplication(ctx context.Context, in *ReviewOrganizerApplicationRequest, opts ...grpc.CallOption) (*OrganizerApplication, error)
 	// =========================
 	// CUSTOMERS
 	// =========================
@@ -607,6 +616,46 @@ func (c *osmiServiceClient) ListMyOrganizers(ctx context.Context, in *Empty, opt
 	return out, nil
 }
 
+func (c *osmiServiceClient) ApplyOrganizer(ctx context.Context, in *ApplyOrganizerRequest, opts ...grpc.CallOption) (*OrganizerApplication, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(OrganizerApplication)
+	err := c.cc.Invoke(ctx, OsmiService_ApplyOrganizer_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *osmiServiceClient) GetMyOrganizerApplication(ctx context.Context, in *Empty, opts ...grpc.CallOption) (*MyOrganizerApplicationResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(MyOrganizerApplicationResponse)
+	err := c.cc.Invoke(ctx, OsmiService_GetMyOrganizerApplication_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *osmiServiceClient) ListOrganizerApplications(ctx context.Context, in *Empty, opts ...grpc.CallOption) (*OrganizerApplicationsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(OrganizerApplicationsResponse)
+	err := c.cc.Invoke(ctx, OsmiService_ListOrganizerApplications_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *osmiServiceClient) ReviewOrganizerApplication(ctx context.Context, in *ReviewOrganizerApplicationRequest, opts ...grpc.CallOption) (*OrganizerApplication, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(OrganizerApplication)
+	err := c.cc.Invoke(ctx, OsmiService_ReviewOrganizerApplication_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *osmiServiceClient) CreateCustomer(ctx context.Context, in *CreateCustomerRequest, opts ...grpc.CallOption) (*CustomerResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(CustomerResponse)
@@ -962,6 +1011,11 @@ type OsmiServiceServer interface {
 	ListUsers(context.Context, *ListUsersRequest) (*UserListResponse, error)
 	// Returns only the caller's currently approved organizer profiles.
 	ListMyOrganizers(context.Context, *Empty) (*MyOrganizerListResponse, error)
+	// Management access is separate from the state of a submitted application.
+	ApplyOrganizer(context.Context, *ApplyOrganizerRequest) (*OrganizerApplication, error)
+	GetMyOrganizerApplication(context.Context, *Empty) (*MyOrganizerApplicationResponse, error)
+	ListOrganizerApplications(context.Context, *Empty) (*OrganizerApplicationsResponse, error)
+	ReviewOrganizerApplication(context.Context, *ReviewOrganizerApplicationRequest) (*OrganizerApplication, error)
 	// =========================
 	// CUSTOMERS
 	// =========================
@@ -1133,6 +1187,18 @@ func (UnimplementedOsmiServiceServer) ListUsers(context.Context, *ListUsersReque
 }
 func (UnimplementedOsmiServiceServer) ListMyOrganizers(context.Context, *Empty) (*MyOrganizerListResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListMyOrganizers not implemented")
+}
+func (UnimplementedOsmiServiceServer) ApplyOrganizer(context.Context, *ApplyOrganizerRequest) (*OrganizerApplication, error) {
+	return nil, status.Error(codes.Unimplemented, "method ApplyOrganizer not implemented")
+}
+func (UnimplementedOsmiServiceServer) GetMyOrganizerApplication(context.Context, *Empty) (*MyOrganizerApplicationResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetMyOrganizerApplication not implemented")
+}
+func (UnimplementedOsmiServiceServer) ListOrganizerApplications(context.Context, *Empty) (*OrganizerApplicationsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListOrganizerApplications not implemented")
+}
+func (UnimplementedOsmiServiceServer) ReviewOrganizerApplication(context.Context, *ReviewOrganizerApplicationRequest) (*OrganizerApplication, error) {
+	return nil, status.Error(codes.Unimplemented, "method ReviewOrganizerApplication not implemented")
 }
 func (UnimplementedOsmiServiceServer) CreateCustomer(context.Context, *CreateCustomerRequest) (*CustomerResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method CreateCustomer not implemented")
@@ -1962,6 +2028,78 @@ func _OsmiService_ListMyOrganizers_Handler(srv interface{}, ctx context.Context,
 	return interceptor(ctx, in, info, handler)
 }
 
+func _OsmiService_ApplyOrganizer_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ApplyOrganizerRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(OsmiServiceServer).ApplyOrganizer(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: OsmiService_ApplyOrganizer_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(OsmiServiceServer).ApplyOrganizer(ctx, req.(*ApplyOrganizerRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _OsmiService_GetMyOrganizerApplication_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(Empty)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(OsmiServiceServer).GetMyOrganizerApplication(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: OsmiService_GetMyOrganizerApplication_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(OsmiServiceServer).GetMyOrganizerApplication(ctx, req.(*Empty))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _OsmiService_ListOrganizerApplications_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(Empty)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(OsmiServiceServer).ListOrganizerApplications(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: OsmiService_ListOrganizerApplications_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(OsmiServiceServer).ListOrganizerApplications(ctx, req.(*Empty))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _OsmiService_ReviewOrganizerApplication_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReviewOrganizerApplicationRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(OsmiServiceServer).ReviewOrganizerApplication(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: OsmiService_ReviewOrganizerApplication_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(OsmiServiceServer).ReviewOrganizerApplication(ctx, req.(*ReviewOrganizerApplicationRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _OsmiService_CreateCustomer_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(CreateCustomerRequest)
 	if err := dec(in); err != nil {
@@ -2650,6 +2788,22 @@ var OsmiService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListMyOrganizers",
 			Handler:    _OsmiService_ListMyOrganizers_Handler,
+		},
+		{
+			MethodName: "ApplyOrganizer",
+			Handler:    _OsmiService_ApplyOrganizer_Handler,
+		},
+		{
+			MethodName: "GetMyOrganizerApplication",
+			Handler:    _OsmiService_GetMyOrganizerApplication_Handler,
+		},
+		{
+			MethodName: "ListOrganizerApplications",
+			Handler:    _OsmiService_ListOrganizerApplications_Handler,
+		},
+		{
+			MethodName: "ReviewOrganizerApplication",
+			Handler:    _OsmiService_ReviewOrganizerApplication_Handler,
 		},
 		{
 			MethodName: "CreateCustomer",
