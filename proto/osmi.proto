@@ -214,6 +214,23 @@ service OsmiService {
     };
   }
 
+  // Management access is separate from the state of a submitted application.
+  rpc ApplyOrganizer(ApplyOrganizerRequest) returns (OrganizerApplication) {
+    option (google.api.http) = { post: "/v1/organizers" body: "*" };
+  }
+
+  rpc GetMyOrganizerApplication(Empty) returns (MyOrganizerApplicationResponse) {
+    option (google.api.http) = { get: "/v1/organizers/application" };
+  }
+
+  rpc ListOrganizerApplications(Empty) returns (OrganizerApplicationsResponse) {
+    option (google.api.http) = { get: "/v1/organizers" };
+  }
+
+  rpc ReviewOrganizerApplication(ReviewOrganizerApplicationRequest) returns (OrganizerApplication) {
+    option (google.api.http) = { patch: "/v1/organizers/{public_uuid}" body: "*" };
+  }
+
   // =========================
   // CUSTOMERS
   // =========================
@@ -1213,6 +1230,35 @@ message WebhookRequest {
 
 message MyOrganizerResponse {
   string public_uuid = 1;
+}
+
+message ApplyOrganizerRequest {
+  string name = 1;
+}
+
+message ReviewOrganizerApplicationRequest {
+  string public_uuid = 1;
+  string approval_status = 2;
+  bool identity_verified = 3;
+}
+
+message OrganizerApplication {
+  string public_uuid = 1;
+  string name = 2;
+  string contact_email = 3;
+  string approval_status = 4;
+  bool is_active = 5;
+  bool is_verified = 6;
+  string verification_status = 7;
+  google.protobuf.Timestamp created_at = 8;
+}
+
+message MyOrganizerApplicationResponse {
+  OrganizerApplication application = 1;
+}
+
+message OrganizerApplicationsResponse {
+  repeated OrganizerApplication organizers = 1;
 }
 
 message MyOrganizerListResponse {
